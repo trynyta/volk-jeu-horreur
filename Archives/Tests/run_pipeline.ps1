@@ -8,7 +8,7 @@ param([string]$Method = "RebuildAndBuildTest", [switch]$NoTest, [int]$TimeoutMin
 $unity = "C:\Program Files\Unity\Hub\Editor\6000.6.10f1\Editor\Unity.exe"
 $proj  = "E:\jeu horeur\My project"
 $tests = "E:\jeu horeur\Tests"
-$exe   = "E:\jeu horeur\Build\Test\Maison.exe"
+$exe   = "E:\jeu horeur\Archives\Build\Test\Maison.exe"
 $batchLog = Join-Path $tests "batch.log"
 $report   = Join-Path $tests "rapport_test.txt"
 $playerLog = Join-Path $tests "player.log"
@@ -33,3 +33,4 @@ if (Test-Path $report) {
 } else {
     Write-Output "Pas de rapport. Fin du log :"; Get-Content $playerLog -Tail 30
 }
+

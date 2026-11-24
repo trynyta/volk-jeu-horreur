@@ -1,35 +1,57 @@
-# Volk — jeu d'horreur (Unity 6)
+# Volk — jeu d'horreur (Unity)
 
-Jeu d'horreur FPS solo. Maison de grands-parents abandonnée, folklore slave, un loup-esprit (Volk).
-Règles complètes : [CONSIGNES.md](CONSIGNES.md). Instructions pour Claude : [CLAUDE.md](CLAUDE.md).
+Un jeu d'horreur à la première personne. Tu reviens de nuit dans la maison de tes grands-parents. Un loup-esprit s'y réveille. Tu dois brûler 6 livres pour l'enfermer.
 
-## Reprendre le travail
+## Par où commencer ? (débutant)
 
-1. Cloner ce dépôt (GitHub Desktop, compte `trynyta`).
-2. Unity Hub → **Add** → dossier `My project` (Unity 6000.3.x / 6000.4.x). Première ouverture lente : Unity recrée `Library`.
-3. Scènes : `My project/Assets/Scenes/` (`Menu`, `Maison`).
-4. Ne pas travailler à deux sur la même scène ou le même `.blend` en même temps.
+1. **Lire** `CONSIGNES.md` : toutes les règles du jeu.
+2. **Récupérer le projet** : GitHub Desktop → *File → Clone repository* → `volk-jeu-horreur` (compte `trynyta`).
+3. **Ouvrir le jeu** : Unity Hub → *Add* → choisir le dossier `My project`. Version Unity : 6000.x. La première ouverture est lente, c'est normal.
+4. **Lancer** : ouvrir la scène `Assets/Scenes/Menu` puis appuyer sur Play.
+5. **Commandes** : voir `docs/GUIDE.md` (ZQSD, Maj = courir, E = interagir, F = lampe).
 
-## Dossiers
+## Les dossiers, du plus important au moins important
+
+| Dossier | À quoi il sert | Y toucher ? |
+| --- | --- | --- |
+| `My project/` | **Le jeu** (projet Unity) | Oui, c'est là qu'on travaille |
+| `Blender/` | Les modèles 3D (le monstre) et leurs rendus | Oui, pour les modèles |
+| `CONSIGNES.md` | Les règles du jeu | Lire, modifier seulement les règles |
+| `docs/` | Guides : commandes, comment brancher Unity | Lire |
+| `Archives/` | Vieilles versions, builds, captures, logs de test | Non, sauf pour retrouver quelque chose |
+| `CLAUDE.md`, `.mcp.json` | Réglages de l'assistant Claude | Non |
+
+## Dans `My project/Assets/` (le code et le contenu du jeu)
 
 | Dossier | Contenu |
 | --- | --- |
-| `My project/` | Projet Unity (Assets, Packages, ProjectSettings) |
-| `My project/Assets/Scripts/` | Code C# : Core, Player, Items, Interaction, Monster, World, Audio, UI, Tests |
-| `My project/Assets/Scenes/` | Scènes et NavMesh |
-| `My project/Assets/Monster/` | Modèle FBX du monstre et animations |
-| `Blender/` | Fichiers `.blend` (monstre), exports FBX, rendus, HDR |
-| `Captures/` | Captures d'écran du blockout (extérieur, étages, sous-sol) |
-| `Tests/` | Logs et scripts du test automatique (`GameSmokeTest`) |
-| `Sauvegardes/` | Sauvegarde du projet Unity du 24/11/2026 |
-| `docs/` | `GUIDE.md` (commandes, étape 1) et `CONNECTER_UNITY.md` |
+| `Scenes/` | Les niveaux : `Menu`, `Maison` |
+| `Scripts/` | Le code C#, un dossier par sujet : `Player` (joueur), `Items` (objets), `Interaction` (portes, coffres), `Monster` (monstre et clones), `World` (zones, apparitions), `Audio` (sons), `UI` (menus), `Core` (base), `Tests` |
+| `Monster/` | Le modèle 3D du monstre et ses animations |
+| `World/` | Éléments du décor |
 
-## Avancement (étapes de CONSIGNES.md §11)
+## Dans `Archives/`
 
-- Étapes 1 à 3 : validées (joueur, inventaire, zones et portes).
-- Étapes 4 à 10 : faites, tests automatiques OK, **à valider en jeu** (spawn, rituels, monstre, clones/pièges/croix/cachettes, progression, mort/victoire/menu, son et ambiance).
-- Rituel final à remplacer (photo, peluche ou terriers) : décision à prendre.
+| Dossier | Contenu |
+| --- | --- |
+| `Build/` | Versions jouables du jeu (`Jeu` et `Test`), à lancer avec `Maison.exe` |
+| `Backup_6000.3.14f1/` | Copie de sécurité du projet avant mise à jour d'Unity |
+| `Sauvegardes/` | Sauvegarde du 24/11/2026 |
+| `Captures/` | Images du plan de la maison (jardin, rez-de-chaussée, étages, sous-sol) |
+| `Tests/` | Test automatique du jeu et ses résultats |
 
-## Pas dans le dépôt (trop lourd ou régénérable)
+## Où en est-on ?
 
-`Library`, `Temp`, `Logs`, `build/`, `Build/` (builds jouables), `Backup_6000.3.14f1/`.
+- Étapes 1 à 3 : **validées** (joueur, inventaire, zones et portes).
+- Étapes 4 à 10 : **faites**, le test automatique passe, mais il faut encore **les valider en jouant** : objets qui apparaissent, rituels, monstre, clones et pièges, mort et victoire, sons.
+- À décider : le rituel final (photo du loup, peluche ou terriers).
+
+## Travailler à deux sans tout casser
+
+- Avant de commencer : **Fetch / Pull** dans GitHub Desktop.
+- Quand tu as fini : **Commit** (avec un message court), puis **Push origin**.
+- Ne modifiez pas la même scène Unity ou le même fichier `.blend` en même temps.
+
+## Pas dans le dépôt
+
+`Library`, `Temp`, `Logs`, `obj` : Unity les recrée tout seul à l'ouverture du projet.
