@@ -1,0 +1,101 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02b29e4cfa26b8843b04800e671ae0d8, type: 3}
+  m_Name: ProgressionMonstre
+  m_EditorClassIdentifier: Assembly-CSharp::MonsterProgression
+  levels:
+  - behaviour: Calme, erre, attrape si proche
+    speedMultiplier: 0.75
+    maxClones: 3
+    cloneLifetime: 6
+    crossStun: 30
+    mineStunAndTrapSlow: 20
+    hearingMultiplier: 0.7
+    patrolRunChance: 0
+    searchDuration: 6
+    alwaysHunt: 0
+    chaseOnSightChance: 0.25
+  - behaviour: Cherche plus souvent
+    speedMultiplier: 0.95
+    maxClones: 6
+    cloneLifetime: 8
+    crossStun: 24
+    mineStunAndTrapSlow: 15
+    hearingMultiplier: 0.9
+    patrolRunChance: 0.1
+    searchDuration: 10
+    alwaysHunt: 0
+    chaseOnSightChance: 0.45
+  - behaviour: Agressif, suit les bruits
+    speedMultiplier: 1.15
+    maxClones: 9
+    cloneLifetime: 10
+    crossStun: 18
+    mineStunAndTrapSlow: 10
+    hearingMultiplier: 1.1
+    patrolRunChance: 0.3
+    searchDuration: 14
+    alwaysHunt: 0
+    chaseOnSightChance: 0.7
+  - behaviour: "Tr\xE8s agressif, chasse"
+    speedMultiplier: 1.35
+    maxClones: 12
+    cloneLifetime: 12
+    crossStun: 11
+    mineStunAndTrapSlow: 6
+    hearingMultiplier: 1.4
+    patrolRunChance: 0.55
+    searchDuration: 20
+    alwaysHunt: 0
+    chaseOnSightChance: 0.9
+  - behaviour: "En p\xE9tard, chasse en permanence"
+    speedMultiplier: 1.6
+    maxClones: 15
+    cloneLifetime: 15
+    crossStun: 5
+    mineStunAndTrapSlow: 3
+    hearingMultiplier: 1.8
+    patrolRunChance: 0.8
+    searchDuration: 25
+    alwaysHunt: 1
+    chaseOnSightChance: 1
+  trapSlowFactor: 0.5
+  cloneSpeedFactor: 1.4
+  cloneInterval: {x: 15, y: 35}
+  moods:
+  - mood: 0
+    speedMultiplier: 1.15
+    hearingMultiplier: 1.3
+    cloneDelta: -1
+    cloneLifetimeMultiplier: 1
+    maxHideTime: 0
+    patrolsHidingSpots: 0
+    howlInterval: {x: 25, y: 45}
+    doubledSounds: 0
+  - mood: 1
+    speedMultiplier: 0.9
+    hearingMultiplier: 1
+    cloneDelta: 0
+    cloneLifetimeMultiplier: 1
+    maxHideTime: 40
+    patrolsHidingSpots: 1
+    howlInterval: {x: 0, y: 0}
+    doubledSounds: 0
+  - mood: 2
+    speedMultiplier: 1
+    hearingMultiplier: 1
+    cloneDelta: 2
+    cloneLifetimeMultiplier: 1.5
+    maxHideTime: 0
+    patrolsHidingSpots: 0
+    howlInterval: {x: 0, y: 0}
+    doubledSounds: 1

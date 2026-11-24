@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 926174c90a8d2ee48a0a435cf6e65497, type: 3}
+  m_Name: PiegeALoup
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  displayName: "Pi\xE8ge \xE0 loup"
+  description: "Pos\xE9 au sol, ralentit le monstre."
+  icon: {fileID: 0}
+  type: 8
+  worldPrefab: {fileID: 7126395295226587088, guid: 43f175651f4f615498f7a33bbb0f95d0, type: 3}
+  value: 0
+  duration: 0
+  range: 10
+  isFake: 0
+  fakeNoiseRadius: 20
+  fakeMessage: "...ce n'\xE9tait pas ce que tu croyais."

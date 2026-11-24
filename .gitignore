@@ -1,13 +1,7 @@
 ﻿My project/Library/
 My project/Temp/
-My project/Logs/
-My project/UserSettings/
-My project/build/
 My project/obj/
-Build/
-Backup_*/
-Sauvegardes/
-*.blend1
+My project/UserSettings/
 *.csproj
 *.sln
 .vs/

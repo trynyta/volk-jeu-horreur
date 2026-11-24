@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 926174c90a8d2ee48a0a435cf6e65497, type: 3}
+  m_Name: Croix_Fausse
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  displayName: Croix
+  description: "Objet rituel. \xC0 d\xE9poser sur l'autel."
+  icon: {fileID: 21300000, guid: 8f71bbf4bf9aafa4e85c23f4ca45f0ab, type: 3}
+  type: 0
+  worldPrefab: {fileID: 5118544524878338773, guid: ebdd9a0a7b80bc34baa20b3c8086e8c5, type: 3}
+  value: 0
+  duration: 0
+  range: 0
+  isFake: 1
+  fakeNoiseRadius: 20
+  fakeMessage: "...ce n'\xE9tait pas ce que tu croyais."

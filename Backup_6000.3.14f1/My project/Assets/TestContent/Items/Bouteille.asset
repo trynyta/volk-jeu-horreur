@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 926174c90a8d2ee48a0a435cf6e65497, type: 3}
+  m_Name: Bouteille
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  displayName: Bouteille
+  description: "\xC0 lancer : fait du bruit l\xE0 o\xF9 elle se brise."
+  icon: {fileID: 21300000, guid: c9e815d3f97dee841874ac34b7f814fc, type: 3}
+  type: 4
+  worldPrefab: {fileID: 187195789612218019, guid: 3ca661240ea73e34a959c114862e5d78, type: 3}
+  value: 15
+  duration: 0
+  range: 0
+  isFake: 0
+  fakeNoiseRadius: 20
+  fakeMessage: "...ce n'\xE9tait pas ce que tu croyais."

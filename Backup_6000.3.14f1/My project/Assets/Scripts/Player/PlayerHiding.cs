@@ -1,0 +1,147 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+/// <summary>
+/// Le joueur se cache dans une armoire ou sous un lit (consignes section 8) :
+/// - caché = le monstre ne le voit plus ;
+/// - caché plus de 1 minute d'affilée → le monstre le trouve et l'attrape ;
+/// - en sortant, le chrono repart à zéro, avec 10 s avant de pouvoir se recacher.
+/// </summary>
+public class PlayerHiding : MonoBehaviour
+{
+    public static bool IsHidden { get; private set; }
+
+    [SerializeField] private float maxHideTime = 60f;
+    [SerializeField] private float rehideCooldown = 10f;
+    [Tooltip("Avertissement (battements de cœur) avant d'être trouvé")]
+    [SerializeField] private float warningBefore = 15f;
+    [Tooltip("Bruit d'une armoire qu'on ouvre (moyen)")]
+    [SerializeField] private float openNoiseRadius = 8f;
+
+    [Header("Vue depuis la cachette (caches noirs du HUD)")]
+    [SerializeField] private GameObject wardrobeOverlay;
+    [SerializeField] private GameObject bedOverlay;
+
+    private PlayerController controller;
+    private CharacterController cc;
+    private Transform cam;
+    private HidingSpot current;
+    private float hiddenTime;
+    private float cooldown;
+    private bool warned;
+    private bool hunterSent;
+    private Vector3 savedCamLocal;
+    private int hideFrame;
+
+    public HidingSpot Current => current;
+    public float HiddenTime => hiddenTime;
+    public float Cooldown => cooldown;
+    public float MaxHideTime => maxHideTime;
+    /// <summary>Valeur réglée dans l'Inspector (1 min), avant l'humeur du monstre.</summary>
+    public float DefaultMaxHideTime { get; private set; }
+
+    /// <summary>Humeur « Rôdeur » : le monstre trouve plus vite les cachettes. 0 = valeur par défaut.</summary>
+    public void SetMaxHideTime(float seconds) => maxHideTime = seconds > 0f ? seconds : DefaultMaxHideTime;
+
+    private void Awake()
+    {
+        DefaultMaxHideTime = maxHideTime;
+        controller = GetComponent<PlayerController>();
+        cc = GetComponent<CharacterController>();
+        cam = Camera.main != null ? Camera.main.transform : null;
+        IsHidden = false;
+        SetOverlays(null);
+    }
+
+    private void OnDestroy()
+    {
+        if (current != null) IsHidden = false;
+    }
+
+    public bool CanHide => current == null && cooldown <= 0f;
+
+    public void Hide(HidingSpot spot)
+    {
+        if (current != null) return;
+        if (cooldown > 0f)
+        {
+            HUD.Message($"Trop tôt pour te recacher ({Mathf.CeilToInt(cooldown)} s).");
+            return;
+        }
+        current = spot;
+        IsHidden = true;
+        hiddenTime = 0f;
+        hideFrame = Time.frameCount;
+        warned = hunterSent = false;
+
+        cc.enabled = false;
+        controller.CanMove = false;
+        transform.SetPositionAndRotation(spot.HidePosition, Quaternion.Euler(0, spot.LookYaw, 0));
+        if (cam != null)
+        {
+            savedCamLocal = cam.localPosition;
+            cam.localPosition = new Vector3(0, spot.EyeHeight, 0);
+            cam.localRotation = Quaternion.Euler(spot.LookPitch, 0, 0);
+        }
+        SetOverlays(spot);
+        SoundManager.Play(Sfx.ChestCreak, spot.transform.position + Vector3.up, .6f, 10f);
+        NoiseSystem.MakeNoise(spot.transform.position, spot.IsBed ? openNoiseRadius * .5f : openNoiseRadius, gameObject);
+    }
+
+    public void Exit()
+    {
+        if (current == null) return;
+        var spot = current;
+        current = null;
+        IsHidden = false;
+        cooldown = rehideCooldown;
+        hiddenTime = 0f;
+
+        transform.SetPositionAndRotation(spot.ExitPosition, Quaternion.Euler(0, spot.LookYaw, 0));
+        if (cam != null) { cam.localPosition = savedCamLocal; cam.localRotation = Quaternion.identity; }
+        cc.enabled = true;
+        controller.CanMove = true;
+        SetOverlays(null);
+        SoundManager.Play(Sfx.ChestCreak, spot.transform.position + Vector3.up, .6f, 10f);
+        NoiseSystem.MakeNoise(spot.transform.position, spot.IsBed ? openNoiseRadius * .5f : openNoiseRadius, gameObject);
+    }
+
+    private void Update()
+    {
+        if (cooldown > 0f && current == null) cooldown -= Time.deltaTime;
+        if (current == null) return;
+
+        // E = sortir (on ne vise plus rien depuis l'intérieur de la cachette)
+        Keyboard kb = Keyboard.current;
+        bool canAct = (GameManager.Instance == null || !GameManager.Instance.IsGameOver)
+                      && (Cursor.lockState == CursorLockMode.Locked || GameInput.TestMode);
+        if (canAct && kb != null && kb.eKey.wasPressedThisFrame && Time.frameCount > hideFrame)
+        {
+            Exit();
+            return;
+        }
+        HUD.Prompt("[E] Sortir de la cachette");
+
+        hiddenTime += Time.deltaTime;
+        var monster = MonsterDirector.Instance != null ? MonsterDirector.Instance.Current : null;
+        bool monsterHere = monster != null && monster.isActiveAndEnabled && !monster.IsDead;
+
+        if (monsterHere && !warned && hiddenTime >= maxHideTime - warningBefore)
+        {
+            warned = true;
+            HUD.Message("Tu entends quelque chose approcher...", 3f);
+            SoundManager.Play2D(Sfx.Heartbeat, .8f);
+        }
+        if (monsterHere && !hunterSent && hiddenTime >= maxHideTime)
+        {
+            hunterSent = true;
+            monster.HuntHidden(current.transform.position);
+        }
+    }
+
+    private void SetOverlays(HidingSpot spot)
+    {
+        if (wardrobeOverlay != null) wardrobeOverlay.SetActive(spot != null && !spot.IsBed);
+        if (bedOverlay != null) bedOverlay.SetActive(spot != null && spot.IsBed);
+    }
+}

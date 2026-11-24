@@ -1,0 +1,112 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.AI;
+
+/// <summary>
+/// Clone du monstre (leurre, consignes section 8) :
+/// court PLUS VITE que le monstre, se déplace au hasard, N'A PAS D'OMBRE (seul moyen de le reconnaître),
+/// ne fait aucun dégât, disparaît quand il traverse le joueur ou au bout de sa durée de vie.
+/// Mêmes sons que le monstre (pas, souffle).
+/// </summary>
+[RequireComponent(typeof(NavMeshAgent))]
+public class MonsterClone : MonoBehaviour
+{
+    public static readonly List<MonsterClone> All = new List<MonsterClone>();
+
+    [SerializeField] private float wanderRadius = 12f;
+    [SerializeField] private float touchDistance = .8f;
+    [Tooltip("Mêmes pas que le monstre (distance d'audition)")]
+    [SerializeField] private float stepDistance = 35f;
+    [SerializeField] private float strideLength = 1.6f;
+
+    public float Lifetime { get; private set; } = 6f;
+    public float Age { get; private set; }
+
+    private NavMeshAgent agent;
+    private Animator animator;
+    private Transform player;
+    private AudioSource breath;
+    private Vector3 lastPos;
+    private float stepAcc;
+    private float retarget;
+    private static readonly int SpeedId = Animator.StringToHash("Speed");
+    private static readonly int ChasingId = Animator.StringToHash("Chasing");
+
+    /// <summary>Configure vitesse et durée de vie (MonsterProgression).</summary>
+    public void Setup(float speed, float lifetime)
+    {
+        if (agent == null) agent = GetComponent<NavMeshAgent>();
+        agent.speed = speed;
+        agent.acceleration = 30f;
+        Lifetime = lifetime;
+    }
+
+    private void Awake()
+    {
+        agent = GetComponent<NavMeshAgent>();
+        animator = GetComponentInChildren<Animator>();
+        // Pas d'ombre : c'est ainsi qu'on le reconnaît
+        foreach (var r in GetComponentsInChildren<Renderer>(true))
+            r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+    }
+
+    private void OnEnable() => All.Add(this);
+    private void OnDisable() => All.Remove(this);
+
+    private void Start()
+    {
+        var pc = FindAnyObjectByType<PlayerController>();
+        if (pc != null) player = pc.transform;
+        breath = SoundManager.CreateLoop(Sfx.MonsterBreath, gameObject, .7f, true, 14f);
+        breath.pitch = 1.3f;
+        breath.Play();
+        lastPos = transform.position;
+        NewDestination();
+    }
+
+    private void Update()
+    {
+        Age += Time.deltaTime;
+        if (Age >= Lifetime) { Vanish(); return; }
+
+        // Traverse le joueur : disparaît, sans aucun dégât
+        if (player != null)
+        {
+            Vector3 d = player.position - transform.position; d.y = 0f;
+            if (d.magnitude <= touchDistance && Mathf.Abs(player.position.y - transform.position.y) < 1.5f) { Vanish(); return; }
+        }
+
+        retarget -= Time.deltaTime;
+        if (agent.isOnNavMesh && (retarget <= 0f || (!agent.pathPending && agent.remainingDistance < .5f))) NewDestination();
+
+        if (animator != null)
+        {
+            animator.SetFloat(SpeedId, agent.velocity.magnitude);
+            animator.SetBool(ChasingId, true);
+        }
+
+        Vector3 delta = transform.position - lastPos; delta.y = 0f;
+        stepAcc += delta.magnitude; lastPos = transform.position;
+        if (stepAcc >= strideLength) { stepAcc = 0f; SoundManager.Play(Sfx.MonsterStep, transform.position, .9f, stepDistance); }
+    }
+
+    /// <summary>Déplacement complètement aléatoire.</summary>
+    private void NewDestination()
+    {
+        retarget = Random.Range(1.5f, 3.5f);
+        for (int i = 0; i < 8; i++)
+        {
+            Vector2 o = Random.insideUnitCircle * wanderRadius;
+            if (NavMesh.SamplePosition(transform.position + new Vector3(o.x, 0, o.y), out NavMeshHit hit, 2f, NavMesh.AllAreas))
+            {
+                agent.SetDestination(hit.position);
+                return;
+            }
+        }
+    }
+
+    public void Vanish()
+    {
+        Destroy(gameObject);
+    }
+}

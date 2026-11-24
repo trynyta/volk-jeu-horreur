@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 926174c90a8d2ee48a0a435cf6e65497, type: 3}
+  m_Name: BougieAllumee
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  displayName: "Bougie allum\xE9e"
+  description: "Br\xFBle un livre maudit (E sur le livre)."
+  icon: {fileID: 0}
+  type: 11
+  worldPrefab: {fileID: 5264447337900778426, guid: 66650c09b1be9d64a93bca737aa68912, type: 3}
+  value: 0
+  duration: 0
+  range: 10
+  isFake: 0
+  fakeNoiseRadius: 20
+  fakeMessage: "...ce n'\xE9tait pas ce que tu croyais."

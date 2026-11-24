@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 926174c90a8d2ee48a0a435cf6e65497, type: 3}
+  m_Name: BoissonEndurance
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  displayName: Boisson endurance
+  description: Recharge l'endurance. Vitesse +20 % pendant 10 s.
+  icon: {fileID: 0}
+  type: 2
+  worldPrefab: {fileID: 2004570067676961494, guid: dc1dc4251629ab64e90a255465cb965a, type: 3}
+  value: 1.2
+  duration: 10
+  range: 10
+  isFake: 0
+  fakeNoiseRadius: 20
+  fakeMessage: "...ce n'\xE9tait pas ce que tu croyais."
