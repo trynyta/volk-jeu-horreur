@@ -1,0 +1,347 @@
+TEST COMPLET — 2026-11-24 14:08  (build)
+Réussis : 298  Échecs : 0  Erreurs console : 0
+
+
+== Mise en place ==
+  OK     Joueur présent 
+  OK     Caméra principale 
+  OK     Références de test 
+  OK     Composants joueur 
+  OK     ZoneManager 
+  OK     Pavé à code dans le HUD 
+  OK     Point de visée présent 
+  OK     Joueur au sol au départ 
+  OK     Monstre absent au départ 
+  OK     Humeur du monstre tirée en début de partie (Chasseur)
+  OK     Signaux de danger présents 
+  OK     Miroirs dans la maison (au moins 6) (6)
+  OK     Portes verrouillées = obstacles pour le monstre (18/18)
+
+== Étape 1 — Déplacements ==
+  OK     Marche (Z) vitesse 2,50 m/s (attendu ≈ 2,5)
+  OK     Course (Maj + Z) vitesse 5,00 m/s (attendu ≈ 5)
+  OK     Course consomme l'endurance endurance 70 ٪
+  OK     Endurance remonte au repos endurance 100 ٪
+  OK     Endurance vide → retour à la marche endurance 30 ٪, vitesse 2,50
+  OK     Pas de sprint pour le joueur 
+  OK     Accroupi (C + Z) vitesse 1,50 m/s (attendu ≈ 1,5)
+  OK     Se relève après accroupi hauteur 1,80
+  OK     Saut (Espace) hauteur 0,95 m
+  OK     Retombe au sol 
+
+== Étape 1 — Lampe torche ==
+  OK     Allumée au départ 
+  OK     F éteint 
+  OK     F rallume 
+  OK     Batterie à mi-course après 2 min 30 batterie 41 ٪
+  OK     Lampe encore allumée 
+  OK     S'éteint après 5 min batterie 0 ٪, allumée False
+  OK     Ne se rallume pas batterie vide 
+
+== Étape 2 — Inventaire et items ==
+  OK     2 cases (demande de l'auteur) 
+  OK     Vise TEST_Pile 
+  OK     Ramasse TEST_Pile cases 1/3
+  OK     Vise TEST_BoissonEndurance 
+  OK     Ramasse TEST_BoissonEndurance cases 2/3
+  OK     Vise TEST_Allumette 
+  OK     Refuse TEST_Allumette (inventaire plein) cases 2/3
+  OK     Lampe hors inventaire 
+  OK     Touche 1 sélectionne la case 1 case 1
+  OK     Pile recharge la lampe batterie 0 ٪ → 50 ٪
+  OK     Pile consommée 
+  OK     Lampe se rallume après la pile 
+  OK     Boisson recharge l'endurance 50 ٪ → 100 ٪
+  OK     Boisson donne le boost 
+  OK     Boisson consommée 
+  OK     Marche boostée (+20 %) vitesse 3,00 m/s (attendu ≈ 3)
+  OK     Vise TEST_Allumette 
+  OK     Ramasse TEST_Allumette cases 1/3
+  OK     G lâche l'objet 
+  OK     Vise TEST_Bougie 
+  OK     Ramasse TEST_Bougie cases 1/3
+
+== Étape 3 — Portes et zones ==
+  OK     Zones ouvertes au départ = Jardin, Entrée, Salon (3)
+  OK     Porte d'entrée fermée au départ 
+  OK     Porte fermée bloque le passage 
+  OK     Vise la porte 
+  OK     E ouvre la porte 
+  OK     Porte ouverte laisse passer 
+  OK     Sans clé : reste verrouillée 
+  OK     Clé de la salle à manger apparue au départ 
+  OK     Vise clé salle à manger 
+  OK     Ramasse clé salle à manger (hors inventaire) cases 1/3
+  OK     Clé dans le trousseau, pas dans l'inventaire 
+  OK     Avec clé : déverrouillée et ouverte 
+  OK     Zone ajoutée aux zones d'apparition 16 → 21 points
+  OK     Autre porte de la même zone déverrouillée 
+  OK     Vise le battant ouvert 
+  OK     E referme la porte 
+  OK     Code à 4 chiffres tiré au hasard (0846)
+  OK     Vise la porte de la cuisine 
+  OK     E ouvre le pavé à code 
+  OK     Joueur bloqué pendant le pavé 
+  OK     Mauvais code refusé 
+  OK     Bon code : déverrouillée et ouverte 
+  OK     Pavé fermé, joueur libre 
+  OK     Pavé étage 1 ouvert 
+  OK     Échap ferme le pavé sans ouvrir 
+
+== Étape 4 — Coffres et pièges ==
+  OK     ≈20 % de coffres piégés (71/300)
+  OK     Coffre non piégé jamais vide (0 vides)
+  OK     Coffre normal : ouvert en maintenant E 
+  OK     Coffre normal : donne un objet 
+  OK     Coffre lampe coupée : ouvert en maintenant E 
+  OK     Lampe coupée 
+  OK     Lampe coupée : F ne la rallume pas 
+  OK     Lampe revient après 10 s 
+  OK     Coffre jambes lourdes : ouvert en maintenant E 
+  OK     Jambes lourdes : course impossible 
+  OK     Jambes lourdes : Maj = vitesse de marche vitesse 2,50 m/s (attendu ≈ 2,5)
+  OK     Course revient après 10 s 
+  OK     Coffre chauves-souris : ouvert en maintenant E 
+  OK     Chauves-souris : screamer lancé 
+  OK     Chauves-souris : disparaissent 
+
+== Étape 4 — Apparitions aléatoires ==
+  OK     SpawnManager présent 
+  OK     Livre dans une zone ouverte (Salon) 
+  OK     Livre dans une zone ouverte (Salon) 
+  OK     2 livres au départ (2)
+  OK     6 bougies dans les pièces fermées (6)
+  OK     Coffres dans les zones ouvertes (5)
+  OK     Jamais bloqué : toutes les zones s'ouvrent en suivant clés et codes (14 zones)
+  OK     cle de Salle à manger : apparu dans une zone déjà ouverte (Entrée) 
+  OK     cle de Salle à manger : jamais derrière sa propre porte 
+  OK     code de Cuisine : apparu dans une zone déjà ouverte (Salon) 
+  OK     code de Cuisine : jamais derrière sa propre porte 
+  OK     code de Étage 1 : apparu dans une zone déjà ouverte (Salle à manger) 
+  OK     code de Étage 1 : jamais derrière sa propre porte 
+  OK     cle de Abri de jardin : apparu dans une zone déjà ouverte (Cuisine) 
+  OK     cle de Abri de jardin : jamais derrière sa propre porte 
+  OK     cle de Chambre 3 : apparu dans une zone déjà ouverte (Étage 1) 
+  OK     cle de Chambre 3 : jamais derrière sa propre porte 
+  OK     cle de Débarras : apparu dans une zone déjà ouverte (Cuisine) 
+  OK     cle de Débarras : jamais derrière sa propre porte 
+  OK     coffre_code de Sous-sol : apparu dans une zone déjà ouverte (Étage 1) 
+  OK     coffre_code de Sous-sol : jamais derrière sa propre porte 
+  OK     code de Sous-sol : apparu dans une zone déjà ouverte (Étage 1) 
+  OK     code de Sous-sol : jamais derrière sa propre porte 
+  OK     cle de Sous-sol : apparu dans une zone déjà ouverte (Étage 1) 
+  OK     cle de Sous-sol : jamais derrière sa propre porte 
+  OK     code de Étage 2 : apparu dans une zone déjà ouverte (Débarras) 
+  OK     code de Étage 2 : jamais derrière sa propre porte 
+  OK     cle de Chaufferie : apparu dans une zone déjà ouverte (Sous-sol) 
+  OK     cle de Chaufferie : jamais derrière sa propre porte 
+  OK     cle de Placard : apparu dans une zone déjà ouverte (Étage 2) 
+  OK     cle de Placard : jamais derrière sa propre porte 
+  OK     cle de Grenier : apparu dans une zone déjà ouverte (Étage 1) 
+  OK     cle de Grenier : jamais derrière sa propre porte 
+  OK     Chaque zone verrouillée a eu sa clé ou son code (13 objets)
+  OK     Assez de croix : 2 dès le départ, d'autres au fil du temps (max 10) (10)
+  OK     Pas plus de 1 livre dehors (0)
+  OK     Meubles : aucun point d'apparition bloqué 
+
+== Étape 5 — Rituels ==
+  OK     RitualManager présent 
+  OK     Aucun livre brûlé au départ 
+  OK     Vise TEST_Allumette 
+  OK     Ramasse TEST_Allumette cases 1/3
+  OK     Vise TEST_Bougie 
+  OK     Ramasse TEST_Bougie cases 2/3
+  OK     Allumette + bougie → bougie allumée 
+  OK     Allumer la bougie fait un bruit très fort (rayon 30 m)
+  OK     Bougie allumée en main = lumière 
+  OK     Monstre absent avant le 1er livre 
+  OK     Livre 1 brûlé (1/6)
+  OK     Le monstre apparaît au 1er livre brûlé 
+  OK     Il apparaît loin du joueur (16,3 m)
+  OK     Il apparaît dans la maison (pas au jardin) ((8.54, -3.00, 2.55))
+  OK     Réveil : il ne poursuit pas tout de suite (24 s, état Patrol)
+  OK     Brûler un livre fait un bruit très fort (rayon 40 m)
+  OK     La bougie allumée est consommée 
+  OK     Un nouveau livre apparaît ailleurs (2 → 3)
+  OK     Sans bougie allumée : le livre ne brûle pas 
+  OK     Livre 2 brûlé (2/6)
+  OK     Livre 3 brûlé (3/6)
+  OK     Livre 4 brûlé (4/6)
+  OK     Livre 5 brûlé (5/6)
+  OK     6 livres apparus au total, pas plus (6)
+  OK     Après 5 rituels : il reste 1 livre (1 restants)
+  OK     Toujours pas plus de 1 livre dehors (0)
+
+== Navigation — toutes les portes et escaliers ==
+  OK     Toutes les zones ouvrables 
+  OK     Traverse Porte_Jardin_vers_Cuisine (3,30 m)
+  OK     Traverse Porte_Palier2_vers_Grenier (2,42 m)
+  OK     Traverse Porte_Cuisine_vers_SalleAManger (3,30 m)
+  OK     Traverse Porte_Entree_vers_SalleAManger (3,28 m)
+  OK     Traverse Porte_Palier1_vers_SalleDeBain (3,30 m)
+  OK     Traverse Porte_Palier2_vers_Placard (3,30 m)
+  OK     Traverse Porte_Entree_vers_Cuisine (2,71 m)
+  OK     Traverse Porte_Etage1_vers_Etage2 (3,30 m)
+  OK     Traverse Porte_Jardin_vers_Entree (3,32 m)
+  OK     Traverse Porte_Cave_vers_Chaufferie (3,30 m)
+  OK     Traverse Porte_Entree_vers_Etage1 (3,30 m)
+  OK     Traverse Porte_SalleDeBain_vers_Debarras (3,30 m)
+  OK     Traverse Porte_Palier2_vers_ChambreEnfant (3,30 m)
+  OK     Traverse Porte_Palier1_vers_Chambre1 (2,42 m)
+  OK     Traverse Porte_Entree_vers_Salon (2,97 m)
+  OK     Traverse Porte_Cuisine_vers_Cellier (2,38 m)
+  OK     Traverse Porte_Jardin_vers_Abri (2,86 m)
+  OK     Traverse Porte_Chambre1_vers_Chambre3 (3,30 m)
+  OK     Traverse Porte_Salon_vers_SalleAManger (2,01 m)
+  OK     Traverse Porte_Palier1_vers_Chambre2 (2,42 m)
+  OK     Escalier RDC → étage 1 (y = 3,04)
+  OK     Escalier étage 1 → étage 2 (y = 6,04)
+  OK     Escalier cave (descente) (y = -2,96)
+  OK     Escalier cave (montée) (y = 0,04)
+  OK     Pas de chute à travers le sol (jardin) 
+
+== Étape 10 — Bruits (section 10) ==
+  OK     Marche : bruit faible (entendu de près) (rayon 3 m)
+  OK     Course : bruit fort (entendu de loin) (rayon 14 m)
+  OK     Accroupi < marche < course (0 < 3 < 14)
+  OK     Planches qui craquent dans la maison (30)
+  OK     Planche qui craque : bruit moyen (rayon 8 m)
+  OK     Ouvrir / fermer une porte : bruit moyen (rayon 8 m)
+  OK     Ouvrir un coffre : bruit moyen (rayon 8 m)
+  OK     Ouvrir une armoire / se cacher : bruit moyen (rayon 8 m)
+  OK     Rituel : bruit très fort (testé à l'étape 5) 
+
+== Étape 10 — Ambiance ==
+  OK     Un interrupteur par pièce (18)
+  OK     Chaque interrupteur commande la lumière de sa pièce (18/18)
+  OK     Lumières éteintes au départ 
+  OK     E sur l'interrupteur : la lumière s'allume 
+  OK     Clic de l'interrupteur : petit bruit (entendu de près) (rayon 3 m)
+  OK     E à nouveau : elle s'éteint 
+  OK     Télé allumée qui grésille 
+  OK     Ambiance sonore (fond, grincements, cœur) 
+  OK     Nuit : vignettage sombre et léger grain 
+  OK     Monstre : sons (pas, souffle) 
+
+== Demandes de l'auteur — lumière, meubles, jardin ==
+  OK     Maison sombre de base (lumière ambiante très faible) (RGBA(0.018, 0.022, 0.035, 1.000))
+  OK     Lampe de pièce allumée = on y voit nettement mieux 
+  OK     Pièces remplies (meubles, objets, jouets) (161 objets, 26 pièces)
+  OK     Jardin : forêt et pierres (68 arbres, 30 pierres)
+  OK     Jardin : portails, grillage, puits, balançoire, serre, potager, cimetière, voiture 
+
+== Étape 6 — Monstre ==
+  OK     NavMesh présent en (0.00, 0.00, -3.00) 
+  OK     NavMesh présent en (0.00, 3.00, -2.00) 
+  OK     NavMesh présent en (-6.00, 6.00, 0.00) 
+  OK     NavMesh présent en (4.00, -3.00, 0.00) 
+  OK     NavMesh présent en (0.00, 0.00, -25.00) 
+  OK     Monstre posé sur le NavMesh 
+  OK     Petit bruit lointain : pas entendu (état Patrol)
+  OK     Gros bruit (rituel) : il va voir (état Investigate)
+  OK     Il se dirige vers le bruit (30,2 → 15,2 m)
+  OK     Course vers le bruit (plus rapide que la marche) (3,6 m/s)
+  OK     Il ouvre les portes sur son chemin 
+  OK     Il entre dans la maison par la porte (z = -3,0)
+  OK     Composant murs/plafond présent 
+  OK     Il part vers un mur 
+  OK     Il grimpe (mur / plafond) (hauteur max 2,99 m)
+  OK     Il redescend au sol (y = 0,00)
+
+== Étape 8 — Progression par livre (ScriptableObject) ==
+  OK     Table chargée depuis un ScriptableObject 
+  OK     Valeurs = table des consignes (vitesse, clones, durée de vie, croix, mine/piège) 
+  OK     Piège à loup : -50 % 
+  OK     Niveau 1 : poursuit rarement quand il voit, niveau 5 toujours 
+  OK     Niveau appliqué au monstre après 5 livres = niveau 5 (vitesse poursuite 7,04)
+  OK     Croix : toujours un peu efficace au niveau 5 
+
+== Humeur du monstre ==
+  OK     Trompeur : 2 clones de plus, durée de vie x1,5 (17 clones, 22,5 s)
+  OK     Trompeur : cachette 1 min (60 s)
+  OK     Chasseur : +15 % de vitesse (8,10 vs 7,04)
+  OK     Chasseur : entend 30 % plus loin, 1 clone de moins 
+  OK     Rôdeur : -10 % de vitesse (6,34)
+  OK     Rôdeur : trouve une cachette en 40 s (40 s)
+  OK     Retour à l'humeur des tests 
+
+== Signaux de danger ==
+  OK     Monstre loin : aucun signal (proximité 0,00)
+  OK     Lumière du salon : réagit au monstre 
+  OK     Monstre proche : proximité forte (0,91)
+  OK     Monstre proche : les lumières faiblissent (x0,03)
+  OK     Monstre proche : la lampe vacille 
+  OK     Monstre proche : respiration proche (volume 0,29)
+  OK     Monstre proche : bords d'écran sombres (0,23)
+  OK     Monstre proche : la télé grésille plus fort (danger 0,83, volume 0,78)
+  OK     Poursuite : signaux actifs 
+  OK     Poursuite : musique de poursuite (volume 0,45)
+  OK     Poursuite : bords d'écran qui pulsent (0,59)
+  OK     Clone proche : la lumière et la lampe ne réagissent pas (indice) (x1,00)
+  OK     Monstre parti : les signaux s'arrêtent 
+
+== Étape 7 — Clones ==
+  OK     CloneSpawner présent 
+  OK     Le monstre crée un clone 
+  OK     Le clone n'a pas d'ombre, le monstre si 
+  OK     Le clone court plus vite que le monstre (9,9 > 7,0)
+  OK     Le clone se déplace (au hasard) 
+  OK     Le clone disparaît en traversant le joueur 
+  OK     Le clone ne fait aucun dégât 
+  OK     Durée de vie du clone = table x humeur (22,5 s)
+  OK     Le clone disparaît au bout de sa durée de vie 
+  OK     Pas plus de clones que le maximum (table + humeur) (12/17)
+
+== Étape 7 — Piège à loup, mine, croix ==
+  OK     Piège à loup posé au sol 
+  OK     Le monstre pris au piège est ralenti 
+  OK     Joueur sur un piège à loup : bloqué 
+  OK     Libéré après 5 s 
+  OK     Mine posée au sol 
+  OK     Mine : le monstre est étourdi 
+  OK     Mine : étourdi 3 s puis repart 
+  OK     Joueur sur une mine : plus de course 
+  OK     Croix sans monstre en face : pas utilisée 
+  OK     Croix face au monstre : il est étourdi 
+  OK     La croix brûle après 1 utilisation 
+  OK     Croix : étourdi 5 s (niveau 5) puis repart 
+
+== Étape 7 — Cachettes ==
+  OK     Cachettes (armoires et lits) présentes 
+  OK     E : se cacher dans l'armoire 
+  OK     Caché : le monstre ne le voit pas (état Patrol)
+  OK     E : sortir de la cachette 
+  OK     En sortant, le chrono repart à zéro 
+  OK     Cooldown de 10 s avant de se recacher (9,4 s)
+
+== Miroirs (clones sans reflet) ==
+  OK     Miroir : reflet calculé quand on le regarde 
+  OK     Miroir : le monstre s'y reflète, pas les clones 
+  OK     Miroir : un clone est exclu du reflet 
+  OK     Miroir loin : reflet coupé (économie) 
+  OK     Il voit le joueur (lampe allumée) et le poursuit (état Chase)
+  OK     Il attrape le joueur (mort) 
+  OK     Joueur bloqué après la capture 
+
+== Étape 9 — Mort ==
+  OK     Mort instantanée : gros plan, le monstre mange le visage (screamer) (phase screamer, distance 1,00 m)
+  OK     Puis le monstre dévore le cadavre (phase devour)
+
+== Étape 7 — Caché trop longtemps ==
+  OK     Caché à nouveau après le cooldown 
+  OK     Pas trouvé avant 1 minute (45 s)
+  OK     Après 1 minute, le monstre vient le chercher 
+  OK     Caché > 1 min = attrapé 
+  OK     Mort : retour au menu principal à la fin 
+
+== Étape 9 — Victoire ==
+  OK     Le 6e livre est là 
+  OK     6e livre brûlé → victoire 
+  OK     Silence total (plus aucun son d'ambiance ni du monstre) (0 sons)
+  OK     Le monstre est au sol, immobile 
+  OK     Quelque part dans la maison ((8.50, 6.05, 5.50))
+  OK     Plus aucun clone 
+  OK     Le joueur peut encore bouger 
+  OK     Vise le monstre : « Arracher la tête » 
+  OK     E : le joueur arrache la tête 
+  OK     Fin de partie puis retour au menu 

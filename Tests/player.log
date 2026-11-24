@@ -1,0 +1,128 @@
+Mono path[0] = 'E:/jeu horeur/Build/Test/Maison_Data/Managed'
+Mono config path = 'E:/jeu horeur/Build/Test/MonoBleedingEdge/etc'
+CodeReloadManager initialized
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.6.10f1 (40e81493c67d)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=262144, entitiesPerBlock=1024, blocksPerSlotPage=0, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path E:/jeu horeur/Build/Test/Maison_Data/UnitySubsystems
+Forcing GfxDevice: Null
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+NullGfxDevice:
+    Version:  NULL 1.0 [1.0]
+    Renderer: Null Device
+    Vendor:   Unity Technologies
+Begin MonoManager ReloadAssembly
+- Finished resetting the current domain, in  0.015 seconds
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Microsoft Media Foundation video decoding to texture disabled: graphics device is Null, only Direct3D 11 and Direct3D 12 (only on desktop) are supported for hardware-accelerated video decoding.
+UnloadTime: 0.810600 ms
+[Zones][TEST] Code Étage 2 = 4551
+[Zones][TEST] Code Étage 1 = 7816
+[Zones][TEST] Code Cuisine = 0846
+[Zones] Départ : 3 zones ouvertes, 16 points d'apparition.
+[Spawn] bougie → Chambre 3
+[Spawn] bougie → Placard
+[Spawn] bougie → Débarras
+[Spawn] bougie → Chaufferie
+[Spawn] bougie → Grenier
+[Spawn] bougie → Abri de jardin
+[Spawn] coffre → Jardin
+[Spawn] coffre → Salon
+[Spawn] coffre → Entrée
+[Spawn] allumette → Jardin
+[Spawn] allumette → Jardin
+[Spawn] croix → Jardin
+[Spawn] croix → Jardin
+[Spawn] livre → Salon
+[Spawn] livre → Salon
+[Spawn] cle (Salle à manger) → Entrée
+[Spawn] code (Cuisine) → Salon
+[Spawn] Départ : 17 objets placés.
+[Monstre] Humeur : Chasseur
+[Monstre] Humeur : Trompeur
+[Spawn] croix → Entrée
+[Spawn] croix → Jardin
+[Spawn] croix → Salon
+[Spawn] croix → Jardin
+[Spawn] croix → Jardin
+[Zones] Zone ouverte : Salle à manger (+5 points, total 21).
+[Spawn] coffre → Salle à manger
+[Spawn] allumette → Salle à manger
+[Spawn] code (Étage 1) → Salle à manger
+[Zones] Zone ouverte : Cuisine (+4 points, total 25).
+[Spawn] coffre → Cuisine
+[Spawn] allumette → Salle à manger
+[Spawn] cle (Abri de jardin) → Cuisine
+[Spawn] croix → Salle à manger
+[Zones] Zone ouverte : Étage 1 (+14 points, total 39).
+[Spawn] coffre → Étage 1
+[Spawn] allumette → Étage 1
+[Spawn] croix → Étage 1
+[Spawn] cle (Chambre 3) → Étage 1
+[Spawn] cle (Débarras) → Cuisine
+[Spawn] coffre_code (Sous-sol) → Étage 1
+[Spawn] code (Sous-sol) → Étage 1
+[Zones] Zone ouverte : Abri de jardin (+1 points, total 40).
+[Spawn] allumette → Étage 1
+[Zones] Zone ouverte : Chambre 3 (+5 points, total 45).
+[Spawn] coffre → Chambre 3
+[Spawn] allumette → Chambre 3
+[Spawn] croix → Chambre 3
+[Zones] Zone ouverte : Débarras (+5 points, total 50).
+[Spawn] coffre → Débarras
+[Spawn] allumette → Étage 1
+[Spawn] cle (Sous-sol) → Étage 1
+[Zones] Zone ouverte : Sous-sol (+9 points, total 59).
+[Spawn] coffre → Sous-sol
+[Spawn] allumette → Sous-sol
+[Spawn] code (Étage 2) → Débarras
+[Spawn] cle (Chaufferie) → Sous-sol
+[Zones] Zone ouverte : Étage 2 (+7 points, total 66).
+[Spawn] coffre → Étage 2
+[Spawn] allumette → Étage 2
+[Spawn] cle (Placard) → Étage 2
+[Spawn] cle (Grenier) → Étage 1
+[Zones] Zone ouverte : Chaufferie (+5 points, total 71).
+[Spawn] coffre → Chaufferie
+[Spawn] allumette → Débarras
+[Zones] Zone ouverte : Placard (+4 points, total 75).
+[Spawn] coffre → Placard
+[Spawn] allumette → Étage 2
+[Zones] Zone ouverte : Grenier (+4 points, total 79).
+[Spawn] coffre → Grenier
+[Spawn] allumette → Grenier
+[Rituel] Livre brûlé : 1/6
+[Monstre] Apparition à (8.80, -3.00, 2.00)
+[Monstre] Niveau 1 : Calme, erre, attrape si proche (vitesse x0,75, clones 3)
+[Spawn] livre → Chaufferie
+[Rituel] Livre brûlé : 2/6
+[Monstre] Niveau 2 : Cherche plus souvent (vitesse x0,95, clones 6)
+[Spawn] livre → Grenier
+[Rituel] Livre brûlé : 3/6
+[Monstre] Niveau 3 : Agressif, suit les bruits (vitesse x1,15, clones 9)
+[Spawn] livre → Étage 2
+[Rituel] Livre brûlé : 4/6
+[Monstre] Niveau 4 : Très agressif, chasse (vitesse x1,35, clones 12)
+[Spawn] livre → Sous-sol
+[Rituel] Livre brûlé : 5/6
+[Monstre] Niveau 5 : En pétard, chasse en permanence (vitesse x1,6, clones 15)
+[Monstre] Humeur : Trompeur
+[Monstre] Humeur : Chasseur
+[Monstre] Humeur : Rodeur
+[Monstre] Humeur : Trompeur
+[Rituel] Livre brûlé : 6/6
+[Monstre] Vaincu, au sol en (8.50, 6.05, 5.50)
+[TEST] Fini : 298 OK, 0 échecs, 0 erreurs console → E:\jeu horeur\Tests\rapport_test.txt
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+CodeReloadManager destroyed

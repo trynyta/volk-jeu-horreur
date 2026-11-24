@@ -1,4 +1,4 @@
-My project/Library/
+﻿My project/Library/
 My project/Temp/
 My project/Logs/
 My project/UserSettings/
@@ -6,9 +6,6 @@ My project/build/
 My project/obj/
 Build/
 Backup_*/
-Captures/
-Tests/
-_sauvegarde_avant_unity_cli/
 Sauvegardes/
 *.blend1
 *.csproj
