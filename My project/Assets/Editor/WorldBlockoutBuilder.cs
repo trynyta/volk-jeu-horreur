@@ -102,6 +102,7 @@ public static partial class WorldBlockoutBuilder
         BuildMirrors();
         SetupZonesAndDoors();
         BuildTestPlayer();
+        PropsDressing.Dress();  // modèles Blender à la place des cubes de décor (PropsDressing.cs)
 
         // Supprime les sous-groupes vides
         foreach (var z in zones.Values)
