@@ -104,6 +104,8 @@ public static class ItemAssetsBuilder
         }
         BuildWorldObjects();
         AssetDatabase.SaveAssets();
+        // apparence : modèles Blender (Assets/Props) à la place des formes simples, s'ils existent
+        PropsImporter.HookItemModels();
         Debug.Log("[Items] Fiches et prefabs créés.");
     }
 
