@@ -1,0 +1,11 @@
+EXPORT Chambre/Armoire_Sculptee tris=6952 res=2048
+EXPORT Lore/Autel_Rituel tris=25024 res=1024
+EXPORT Lore/Billot_Boucher tris=15072 res=1024
+EXPORT Sous_Sol/Cage_Animal tris=3568 res=1024
+EXPORT Lore/Chaines_Mur tris=24992 res=1024
+EXPORT Lore/Crane_Loup tris=23584 res=1024
+EXPORT Lore/Griffures_Mur tris=2252 res=2048
+EXPORT Cuisine/Hachoir_Viande tris=920 res=1024
+EXPORT Structure/Porte_Entree tris=5704 res=2048
+MODULE lore tris 108068
+FIN

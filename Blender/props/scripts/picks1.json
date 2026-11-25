@@ -1,0 +1,6 @@
+{"wood_dark":["wood_dark",2],"wood_walnut":["wood_dark",1],"wood_antique":["wood_dark",3],"wood_floor":["wood_floor",3],"wood_peel_dark":["wood_peel",1],"wood_peel_green":["wood_peel",3],"wood_black_varnish":["wood_varnish",0],
+"metal_rust":["metal_rust",0],"metal_rust_iron":["metal_rust",3],"enamel_green":["metal_enamel",0],"enamel_white":["metal_enamel",3],"brass":["brass",0],"iron":["iron",1],
+"fabric_floral":["fabric_floral",3],"fabric_floral_pale":["fabric_floral",2],"velvet_red":["fabric_velvet",2],"fabric_dirty":["fabric_dirty",0],"fabric_grey":["fabric_dirty",3],"carpet":["carpet",0],
+"leather":["leather",2],"paper":["paper",1],"paper_crumpled":["paper",3],"cardboard":["cardboard",1],"porcelain":["porcelain",0],"tiles_floral":["tiles",0],"tiles_beige":["tiles",2],
+"wallpaper_dark":["wallpaper",0],"wallpaper_red":["wallpaper",1],"plaster":["plaster",3],"wax":["wax",0],"wicker":["wicker",2],"wool":["wool",3],"plastic_black":["plastic",1],"plastic_blue":["plastic",0],
+"concrete":["concrete",0],"rope":["rope",2],"chrome":["chrome",0],"stone":["stone",1]}

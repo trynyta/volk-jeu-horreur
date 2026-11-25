@@ -6,3 +6,9 @@ My project/UserSettings/
 *.sln
 .vs/
 My project/Logs/
+
+# Blender auto-backups et caches Python
+*.blend1
+*.blend2
+__pycache__/
+*.pyc

@@ -1,0 +1,1617 @@
+{
+ "wood_dark": [
+  {
+   "name": "Smart Old Dark Wood",
+   "id": "4ab35016-dcb7-4397-b535-caada3497d29",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/3be45313-4110-4945-8d46-9e9437260fc8/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/7ce0bda1-73f4-4f5f-a3ff-c9bac20d1706/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/54778e58-5c8d-4a3d-8081-c452eccfca29/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/842ccba5-8eb7-4f11-8b96-af30088af7b5/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/249fb880-8f65-4f85-93b8-f4065e2c7ab1/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/de12347e-cf28-4921-bd16-00363804666f/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\wood_dark_0.jpg"
+  },
+  {
+   "name": "Wood Floor Old Dark Walnut",
+   "id": "dfe0d46f-a14d-4a5a-9452-58a5cf90a6c2",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/87536a39-ba2c-4321-9406-81114b184cf2/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/1adcd803-03e4-47fa-bb0a-cb0e35baa6a5/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/8e22a6c3-5cd9-45dc-95b5-6ece1f50fdce/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/cc90895f-7c92-44e7-a212-cae76ce702c8/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/66130f43-518c-40c9-baf5-8e408f13512a/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/42e992b9-0089-4122-b18d-287e25fbb118/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\wood_dark_1.jpg"
+  },
+  {
+   "name": "Wood",
+   "id": "3f9584a6-b586-45be-897a-d0a48bd15455",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/9543cff5-bf4f-4472-9ced-1b77d41fb1c3/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/c3548973-c4f7-4d9e-90b9-e0e128e02a69/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/8763ecc8-740a-4e48-a341-bc639fcba216/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/fad02180-71a9-48d5-92a9-101777dda989/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/61ce1b4f-dc9c-4412-b896-5090512ea78e/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\wood_dark_2.jpg"
+  },
+  {
+   "name": "Antique Wood",
+   "id": "6d4f6a72-0a55-48e4-8ca2-160bbc42b10f",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/f8c63c9f-45aa-4d15-9770-381c3cd56e41/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/adfd8074-7e28-4495-ad14-db84c1159574/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/9679599f-2025-4f71-a73e-411f0c6a61f4/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/768c0014-138e-4cce-80b1-2c9b853a9016/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/b2727dc2-10d6-4569-89a6-2b886985a0ed/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\wood_dark_3.jpg"
+  }
+ ],
+ "wood_floor": [
+  {
+   "name": "Old Wood Floor",
+   "id": "328fb620-b5fc-4606-a818-11bd2f109dd2",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/3f674da0-7388-45db-8a68-0dec40b7cded/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/533405e1-99eb-428c-9f29-48e710c68b01/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/3b05b07e-80ff-4dda-b826-b5cd3125795d/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/a38f4f7a-1fcf-4913-993c-5324b53e12dc/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/c3f5f9c7-3a5f-4599-a315-8fc985591898/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/fed5091c-852c-4b1b-a60b-56b49db8b612/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\wood_floor_0.jpg"
+  },
+  {
+   "name": "Old Wood Floor",
+   "id": "c2557946-6337-4125-8f33-eb432ba9a06b",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/cc01e93a-fa7d-43d1-bf94-57bd8e0ce068/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/ce4cfa85-e06c-4199-a85d-c5290ae0a247/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/f96a6533-cc6e-4e3b-8402-7ad09c9396f8/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/2ac4c319-4738-4887-b9de-9ef5a5ede118/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/5ddac917-9270-4a2b-9c3c-c2e96d2450ae/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/2b3b33cd-6fca-4cc0-9258-ade8ad5122b7/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\wood_floor_1.jpg"
+  },
+  {
+   "name": "Old Wood Floor",
+   "id": "7185c8cf-aa7b-4006-b219-a14ef41386f3",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/82aa2dbb-60a6-42b9-9133-c0b55db6724e/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/0431eb17-1ba7-4524-809f-c92df26746de/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/8cf3838f-cdb3-4fe6-a821-877fc9acb371/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/3088e6e8-481a-46f2-bba5-3017bbcc532c/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/173b4822-28b1-4598-af40-3413a7c0bb61/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/79927351-17e2-4e77-bf16-4fedd6b97a75/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\wood_floor_2.jpg"
+  },
+  {
+   "name": "Old Wood Floor",
+   "id": "c92aad55-6ab5-48f6-bc5a-116d139f5a25",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/34dd19c9-b894-4888-acbf-5430dc897500/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/898230a9-5cb4-4f03-91dd-e779a8b41cbb/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/60a42603-ad6b-4091-89ea-d2cf549d5eeb/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/b4424ec8-8ec2-4df8-acd9-b2b8d0923b9c/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/a7040497-e5bf-4d25-947d-1d85afe73405/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/dea44063-0313-4fa8-be1c-f71b86944fbb/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\wood_floor_3.jpg"
+  }
+ ],
+ "wood_peel": [
+  {
+   "name": "Wood Peeling Paint",
+   "id": "f226ee33-2741-45fd-8e8e-5730c7c6f949",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/a864990c-e86d-459a-aa83-0b13c2a7d1c8/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/6a0daf1d-81a7-4bdd-acd7-b4808b6db8e9/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/46d09ebb-0a73-45d6-a985-e07091651a28/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/cb920113-fba7-4f61-9a95-205020c7ed0a/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/1665e64f-8835-45ee-a87d-c746cdf73858/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\wood_peel_0.jpg"
+  },
+  {
+   "name": "Wood Peeling Paint Weathered",
+   "id": "8b9144a3-9a5e-4818-a774-e491560e91f3",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/7d0032ff-9415-4d2d-b19f-0de6183e8862/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/b879201b-0623-4e75-9588-4eda9a3dfab7/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/e0f51e4d-64fe-4596-96bc-fd78e5b62eb4/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/7ffac34f-721f-4a67-a161-f4527012a750/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/3fe2c86b-9676-48f0-9167-5bf49a2aea78/",
+    "resolution_8K": "https://www.blenderkit.com/api/v1/downloads/bab9cbfa-3b12-489e-8bad-9628b6a3243a/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/285de19d-133b-4504-95bf-71c5af0fa600/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\wood_peel_1.jpg"
+  },
+  {
+   "name": "Wood",
+   "id": "23bf5934-c06a-4036-b3aa-87af9dcb4e94",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/015ccc40-7d99-46c6-b8a6-fc3e37ed2d91/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/b84252ff-b21a-490a-a8a7-bff1529a0df2/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/b1fcdf6e-a0a0-4eed-b915-a134c31f0bee/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/84dcb394-3f54-47a6-a7e5-5dc562d1fee1/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/a44619ba-786b-4c79-8bdf-21da7b49ce8a/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\wood_peel_2.jpg"
+  },
+  {
+   "name": "Wood",
+   "id": "e328eb8c-6a30-411c-bea0-d8e661b618b6",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/52ba400d-f178-4eee-a150-0ef19bfa6595/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/92afd3c5-aed0-4efa-865d-2d79e167dff8/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/186ae30b-6067-414a-bc44-022d2031ff94/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/670f4255-5c62-489f-9aae-6dc226ca3508/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/33108a1b-b375-449e-9999-09de0ea01e1e/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\wood_peel_3.jpg"
+  }
+ ],
+ "wood_varnish": [
+  {
+   "name": "Faded Black Varnished Wood",
+   "id": "baed4080-eb4e-4c6d-8090-59f460eb2d2c",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/2abdc5bd-8883-4c36-a115-1369b59e0d79/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/70fab079-e06d-4f60-938e-691a887c3319/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\wood_varnish_0.jpg"
+  },
+  {
+   "name": "Wood Plank Wall",
+   "id": "d8f0913a-e318-440c-8c65-9f095cc92e06",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/9a4d482c-97be-43d4-92a8-514155f60919/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/b803b8f7-20b8-4d4e-a4e9-63564227f9be/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/5cecc8a0-9aee-433e-bd4c-785ea1588288/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/a8e62939-47fa-47ba-939d-a7110a56ce99/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/d8c1853a-a88c-43fc-8ee0-3ea9c9ee2a40/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/45baf271-dfc7-4145-94ce-fcffe98834df/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\wood_varnish_1.jpg"
+  },
+  {
+   "name": "Wood Floor Worn",
+   "id": "648af356-e247-47dd-8d72-e383bcbe083b",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/28f7d1d0-8511-4c16-995c-44b5a042c515/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/fbf50e2d-8c30-4e3d-a5e5-c7c19f573e1e/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/99101167-7fff-448a-8d85-dd7533a4799f/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/dceee81d-0332-42af-a4fb-24caa70e58a3/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/6ff4acd7-f41e-4e68-80cc-34d203cda498/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/4106ad12-8fbc-4be1-aadf-6fe72fc82d42/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\wood_varnish_2.jpg"
+  },
+  {
+   "name": "Wood Floor Deck",
+   "id": "d354abd8-6d9a-4265-a9e4-ef88eb251b0e",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/b0d43c72-2c1b-41fa-98ca-02273bbf7778/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/46f5dcfb-e6f0-4897-bb4c-15c88ef58c1a/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/ef682d5b-3e02-4edf-acaa-067da87fa999/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/d17b5eb4-7920-42c6-8521-641e37fc4fb5/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/c0046797-0b62-41ee-9b00-9d20e5cb3967/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/90e7166d-6898-4f7f-91ac-f052e93d27e2/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\wood_varnish_3.jpg"
+  }
+ ],
+ "metal_rust": [
+  {
+   "name": "Rusty Metal",
+   "id": "88b5fda3-b9ec-41d7-89ad-64e97092b1c4",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/cb2cf257-d6ca-4e12-a3e7-75b4b7ea88e6/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/77c55dfa-a1ea-4952-b959-7df584f93f23/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\metal_rust_0.jpg"
+  },
+  {
+   "name": "Rusty Metal",
+   "id": "bf0215ea-1dee-4098-82d5-f0354011336f",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/45e3ac10-24c1-443a-b768-e26bf1cf1937/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/6c57088e-2b62-461c-b66f-a3456babbbbf/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\metal_rust_1.jpg"
+  },
+  {
+   "name": "Rusty Metal",
+   "id": "656b3c15-3d56-4f29-874b-7edae2e0ec4e",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/4ce398db-2e82-4e57-8eb7-3ee03a8a1003/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/9d0ef9b0-b688-4666-8fcd-54a32a5a5f38/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/c0769178-ff16-4f07-a222-8835ccc89e13/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/9b657034-480e-48d9-8f78-84968c28a2b6/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/7d763634-6a58-43ed-99df-98c916fc50ce/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\metal_rust_2.jpg"
+  },
+  {
+   "name": "Rusty Iron (Old Iron)",
+   "id": "6af488aa-3f3a-457f-8f4d-01593d6ed191",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/351a8788-7cc6-41b3-a3fe-8617a58205cd/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/53ccadca-5f98-4435-9132-7445ff1ceb93/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/6cae9ca7-d172-43f0-b319-78d8cdf21f17/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/4f58df5b-15fd-492b-b447-b775cd16fc50/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/51de5c1e-41a8-4f96-99b6-2273a0ef01e0/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\metal_rust_3.jpg"
+  }
+ ],
+ "metal_enamel": [
+  {
+   "name": "Chipped Painted Metal",
+   "id": "607e512b-fec5-4452-bc24-ef5a5f48e1cc",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/5ec54d28-9d93-4a3d-b149-05d3216a706f/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/cd36062f-9a43-4a98-91d2-1aea6a034ba6/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\metal_enamel_0.jpg"
+  },
+  {
+   "name": "Chipped Enamel Painted Metal",
+   "id": "e73c25f4-2992-47f2-9ef5-9c7663587f37",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/893a5874-1189-46db-9e86-8a4500cc692c/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/25ab8cb3-75f5-459c-bc73-8cff266362d6/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\metal_enamel_1.jpg"
+  },
+  {
+   "name": "Chipped Blue Painted Metal",
+   "id": "ec2e44be-5665-4403-8795-decacda616cb",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/f1d3baa9-b082-480e-818e-daefe9f7b7f6/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/0e9655e1-edb1-434f-b759-1603e4f64936/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\metal_enamel_2.jpg"
+  },
+  {
+   "name": "Chipped Painted Galvanized Metal",
+   "id": "0293c13f-fbf0-43ba-b1d2-8313d88a5b8d",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/f6b18698-07bd-44c9-b218-1f6bb3ff981b/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/95dfd809-3d26-4c5f-8706-72a1069538ef/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/51825393-8d8d-485a-ac97-b63f8c11b090/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/5cad4459-2961-41e7-a6c4-b88a360df8e3/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/caeb998e-0a03-45a5-8bae-90bc6f43b303/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/eef1fa21-039e-4b8a-b79b-812c336098df/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\metal_enamel_3.jpg"
+  }
+ ],
+ "brass": [
+  {
+   "name": "Tarnished Brass (Procedural)",
+   "id": "5d4158fa-71ee-45d5-938c-f11e8be985ab",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/8c2fb42d-350c-4060-9e01-bf115c057646/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/b0c7b7cb-7d40-4f8e-b97b-52a61916136d/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\brass_0.jpg"
+  },
+  {
+   "name": "Tarnished Brass",
+   "id": "b900157b-2fd5-4bf9-b192-c73db9379e9a",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/d847a5c9-7510-47c0-a57c-80e72cff1990/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/7065ff23-d02e-48ff-bd60-a88ee3eff9a6/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/beb9a4fa-0e6a-497d-9fba-ad25f983a074/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/107e701b-21b6-40e6-b46a-4ebe2ad88ed3/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/ac590db4-9abe-49b8-a0c7-e381e03d37e5/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/746a54a2-b452-4ec9-bf67-b70719f94efe/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\brass_1.jpg"
+  },
+  {
+   "name": "Copper Verdigris",
+   "id": "5b28a0f5-97f8-425e-8d1c-374716d6d846",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/a461c3b0-b36b-40c1-94d6-66f3d64f5797/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/a10ebec5-3cff-41c5-a9d3-0d3cf420f8af/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/1fc1ebd9-cb45-4df9-98c5-d3b8ceca1db5/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/67e89ce3-cc50-4bd4-9f64-8712ad61bd88/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/2a12ab3e-247e-4d19-8fbf-f6f62d89c6df/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\brass_2.jpg"
+  },
+  {
+   "name": "Bronze",
+   "id": "5ae819e8-25bf-4b45-9c4a-4c358d5204f2",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/e9afeb9c-132e-4777-bae0-c268d9ab14df/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/dbcd1299-46b4-4889-8a60-c788b0007ff6/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/d0117be1-5bf6-4f11-a182-8f21733afa5c/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/e5e9368c-ef88-406d-8764-138d39d91df3/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/96a146bd-a466-444f-8b62-404821bcacd9/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/091325cc-2791-40a7-bd0f-2b2a7e80e4da/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\brass_3.jpg"
+  }
+ ],
+ "iron": [
+  {
+   "name": "Cast Iron",
+   "id": "e231e3de-78ac-4a98-9d3d-12b8bc2f4d23",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/8280cfb0-9fea-48f7-bed7-3340b427c14c/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/ce17972a-2cc1-4566-94c4-b058285ffe4f/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\iron_0.jpg"
+  },
+  {
+   "name": "Cast Iron",
+   "id": "840ba424-a250-452c-a499-c27cb1f0b976",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/808506ea-57d4-41c4-8569-219351b7f090/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/a4458da9-ccde-4046-bbf0-206e7b67c5be/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/018fed27-e81f-44ae-8d4b-1df1a3ab2475/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/55f1bc45-0e84-4eba-ab43-38fae02fcd90/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/a8f5e73b-5598-489e-8b35-98411a06623f/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/dfc545cc-1aaf-4c5b-abe9-97b6006d7c7d/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\iron_1.jpg"
+  },
+  {
+   "name": "Cast Iron",
+   "id": "79c8e8f6-5225-4969-b1e4-df2e8a007e92",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/d2326b9f-1ab8-4ecc-9dd3-1920463d9351/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/9b7a0aad-5ccb-4ca8-9c52-aed84fc17d40/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\iron_2.jpg"
+  },
+  {
+   "name": "Cast iron",
+   "id": "f494715c-af09-4979-babe-47ea31128395",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/f0d37b4b-07b7-4fcd-be7c-dc82a74b37cb/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/0692ba40-2a58-4589-81a0-6d4b312da7c8/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/f3633ddb-d53d-486e-99d2-4b58e3f49a67/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/ca9e31f8-485e-4571-911f-45518d50fc63/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/c1d693cf-cc55-44e2-9785-6311a51f3ba0/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/308e0b11-06aa-4713-854a-49fae7c7d3b1/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\iron_3.jpg"
+  }
+ ],
+ "fabric_floral": [
+  {
+   "name": "Vintage Floral Damask Fabric",
+   "id": "bc433971-2180-4553-9030-dab905824d1b",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/e930e00d-c5c7-490c-8a06-70f970424009/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/63613fe1-7948-4ba5-b2ba-59b44f941a07/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/733428db-a911-4559-ac9a-2855f1e17aea/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/86c5e09a-9b59-4e05-868e-62a54719786c/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/6bf2d2b4-f719-4302-b58d-15f5d8312777/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\fabric_floral_0.jpg"
+  },
+  {
+   "name": "Old vintage floral pattern white cloth",
+   "id": "90506264-faf4-482f-8584-07539f8f771c",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/fb9d7c8c-6754-4223-9e86-8a76feab7373/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/2fc48646-f542-46ad-98b3-75feb341e153/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/a2d0a29b-9d4c-490a-a6a8-0ff599d5a623/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/d7a2f579-6cd7-41c3-be29-19a002df6b67/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/fd375035-a3c7-45e7-a9bb-6e8e5d0cf074/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\fabric_floral_1.jpg"
+  },
+  {
+   "name": "Vintage floral textile wallpaper",
+   "id": "dd296ea0-13e2-4e18-8f9c-3816726f1d82",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/cbb8778e-312d-4ead-9106-821730935579/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/d3ed3518-7ddb-45a8-b66f-8dcd65e04351/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/8974e66a-142d-4279-b23e-bbc9187176ea/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/9fb334d0-f190-4ec2-96f6-af945812ce77/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\fabric_floral_2.jpg"
+  },
+  {
+   "name": "Vintage Japanese Kimono Fabric",
+   "id": "d3a3a90b-769f-4f16-af05-e1852e39b9f4",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/092341cb-d700-4d8d-88c9-d09d20847d14/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/8b5011ce-f51e-4674-865e-dd698978eb09/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/01fb5a39-aa6f-49b2-94cd-30827d2eaffd/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/f60c8192-a7fb-4b92-8399-810dab3f4dec/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/d88583bb-7b70-490c-9186-23ff8204d5f2/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/1ecbe02e-d73c-46ae-9207-b301a50425b0/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\fabric_floral_3.jpg"
+  }
+ ],
+ "fabric_velvet": [
+  {
+   "name": "Fluffy Velvet",
+   "id": "1995ff6a-0f29-4be0-8c2d-5b6eba6e9242",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/17141967-b029-4c9e-b29c-3a5202a1977e/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/620052cc-6c7a-4208-8e47-4c0fa734383c/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\fabric_velvet_0.jpg"
+  },
+  {
+   "name": "Velvet Whisper",
+   "id": "7613a664-3bd5-43ee-8f21-d2a9b9a60485",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/dba3e692-eaad-4c4c-946a-5f4eadb5077b/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/85aef9e6-d476-4811-a796-25eeda3ab380/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\fabric_velvet_1.jpg"
+  },
+  {
+   "name": "Red Velvet Fabric",
+   "id": "285ef6c0-17f0-4d3f-b9d2-309f715a54bf",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/48a1af51-784a-4a97-9e7e-c3e97d41753f/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/4bf6cd9d-3ba7-467e-a63e-e47dc66c39c7/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/05e9f2d5-5808-4efd-bdc8-63e422c81ff6/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/f95746cf-2d51-4812-a253-9d98b5bf5c59/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/490ebf60-e950-4bf5-8bd2-1a785b776978/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/664b84a8-9527-496f-a9ac-1ebf6e9d571c/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\fabric_velvet_2.jpg"
+  },
+  {
+   "name": "Velvet Fabric",
+   "id": "357595e5-7996-446a-9b4e-b755b46d349c",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/ced83c5a-509c-463b-a691-80f46013d701/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/e03eb160-d0d9-40bd-8f81-42c344da1ffe/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/a714ac8e-c641-4a8d-aa5f-81576a3f6c0c/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/f679fe5a-4371-4cfe-ad63-7af4b067a879/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/49339f51-7b19-484c-a40e-9f0ebaae1bc1/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/7c306ec0-e149-4bae-a491-4a850a16c8ac/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\fabric_velvet_3.jpg"
+  }
+ ],
+ "fabric_dirty": [
+  {
+   "name": "Dirty fabric",
+   "id": "30c221eb-b049-4e31-9a38-64310a1dbf9a",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/e63fb8fd-dc2b-4bc0-a96c-95dc480dca5b/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/b3d2a96e-ad7b-4c8e-b229-4751a4c98b8f/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/c92dd8b5-4a37-431e-8573-513d7ebc003f/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/4e9cf5a1-4ffe-42cb-b159-8455762df5a3/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/5e8adbb6-76c6-4a53-a93b-eb4cb01e476d/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/65a91df3-cfdc-46c1-984f-72a3eff63d8a/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\fabric_dirty_0.jpg"
+  },
+  {
+   "name": "Dirty Wrinkled Fabric",
+   "id": "e6291627-ed66-443d-8ccc-4b21756b7c08",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/f16b298d-8793-4dad-9b43-68ac4032bc03/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/7c1dc729-9b44-4c1d-a941-074fd2f3fb86/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/5cb514cb-9da6-442c-a30b-149bde4f0394/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/b3fd2e42-e7f2-455e-8aae-45bc1367f7d4/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/784f3faf-0733-4b85-b464-71b6db9f3288/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/2f70d4e2-12dc-49c7-8959-0beeae83da36/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\fabric_dirty_1.jpg"
+  },
+  {
+   "name": "Fabric - Dirty Gray",
+   "id": "a9402828-83f6-4399-9fce-50304dece145",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/9c585fba-575f-41e3-9f9c-d6faf6e6ca54/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/0326e7e2-4fde-49f4-b8ec-23e3bada80f9/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\fabric_dirty_2.jpg"
+  },
+  {
+   "name": "Dirty grey fabric",
+   "id": "24c5bed0-89f2-471f-a268-aeefba6a5068",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/1d7f282c-e14e-41ab-8350-8c6bb7abffcb/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/8fbf8d00-945f-4273-810d-c7a4abd28da1/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/89636f41-06cc-44ea-bbbe-85ca095387a9/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/8c67109b-3fbe-40fa-bd81-4abb3566bff4/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/08139c88-78ed-415b-8813-2cffbcc4f35b/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\fabric_dirty_3.jpg"
+  }
+ ],
+ "carpet": [
+  {
+   "name": "Persian Rug Carpet 2",
+   "id": "27b46ea7-bae0-4efb-8006-0dce41b60157",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/1548c08c-ed57-4322-88ec-bf79de0cf079/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/a386c1cb-f9d5-44b8-a7f5-a5c812c6aed6/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/1df363e8-70eb-4dc0-ba41-3670538dfb45/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/aa5b38d1-68d4-4a9c-bcca-ccc48afe9069/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/eeec9cc0-0d65-44bf-a709-1ab529436582/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/3d72bf74-0a08-4c67-bf7a-59926cda2649/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\carpet_0.jpg"
+  },
+  {
+   "name": "Persian Rug Carpet 1",
+   "id": "28f835f9-a566-49e8-b6ff-98e0a7355a8d",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/2ae17a78-d9de-4062-a1a6-d922b41b06ad/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/8e756ceb-dc87-4d61-9bce-0f256097c66e/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/770ff7e3-8044-466b-adb8-38aa110b7631/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/81122ec3-2a37-4477-b99a-fa3a84a04696/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/cb9d42ef-e9e7-4a9b-8523-c77d3354edf6/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/0b9e99c6-9c73-483f-99bf-ef60a1bb841e/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\carpet_1.jpg"
+  },
+  {
+   "name": "Persian Rug Carpet 3",
+   "id": "6a72fc97-fb84-4e5e-89cc-14a3e7daa97f",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/35ca1ad1-389b-46f3-832a-0a633c0a6bdd/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/596983d6-5bcc-482a-b20b-5f7f7378ed0b/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/f8972da2-8751-405b-a43b-be63086ef692/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/0b9d3d38-2b3a-4ce7-b56f-17f3ffe88490/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/4ec2963b-b02f-4588-bd3a-4fa8ed2a4f8d/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/051cd69c-f864-4a69-8562-9295085923d3/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\carpet_2.jpg"
+  },
+  {
+   "name": "Persian Rug Carpet 4",
+   "id": "45323c0a-0464-4f45-8ba5-1c374b49da2e",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/063b86c2-2f0a-4690-b089-2f124a9408ff/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/f879cd93-147d-40b4-970e-0aa79cdf4626/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/7018fb09-1ef1-4a9a-977a-2bf279f946a8/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/480d09de-c1b2-4c51-90e3-9c7d2009e28e/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/1ce068f5-27b5-4461-b6b2-e981d0e680ab/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/2fa0b6a1-39e0-46a7-bc60-8a9f3985c163/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\carpet_3.jpg"
+  }
+ ],
+ "leather": [
+  {
+   "name": "Old Leather Red",
+   "id": "1226dbe8-d805-441c-b6dd-0314c570400d",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/b0b176a6-38c8-4f78-8109-4b907f4841cc/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/9aa26509-8413-4d77-a43c-0061738ec7e0/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/e0e26711-3306-44e7-9ee9-d9c0fc9089be/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/cf9f7831-9bf3-42cc-a041-c5d460adbadb/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/0abaa41c-53ec-4250-8cf4-d1772b460d8f/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\leather_0.jpg"
+  },
+  {
+   "name": "Old Leather Pale",
+   "id": "cb8f9577-b37e-47a9-887d-d7df7daa40a7",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/0fe67607-b932-4318-8a99-0b097dfd37e9/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/79375d0a-fcef-499a-8535-17e14f935637/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/5ed7ac52-388a-4172-ae02-010e1ecbabbe/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/2e7df12d-5f11-4aa9-87a4-fea782bb478f/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/0ca2c00b-6ad9-4d0d-a051-11dbb46286cf/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\leather_1.jpg"
+  },
+  {
+   "name": "Old Leather Brown",
+   "id": "843c853f-39c2-4a20-90f6-72a2b409ccea",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/8893c443-85a3-429c-a16e-d92f1268fb82/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/58cd762a-9e8a-49ec-9f6b-db461154ec82/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/8af31aee-3bf2-4690-a0f3-f79cdb25a600/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/87892cc9-892d-4c44-9996-92d3d2ecca11/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/400f20ea-9311-499c-ab8b-28db7d99b5ab/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\leather_2.jpg"
+  },
+  {
+   "name": "Old Leather Orange",
+   "id": "53b4404a-fad3-4d36-b3a2-93de3d37080e",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/dc96e90c-5027-4be9-87ec-24d180b20c43/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/a266f04a-c44f-4ee5-9e1c-da2fec21eb5b/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/827a92e5-975a-4701-907b-4d97b41e2db2/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/65a413d1-1335-4a5a-abbc-7eb78e441a6e/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/84c08f23-c299-4348-9e6e-febfd7550964/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\leather_3.jpg"
+  }
+ ],
+ "paper": [
+  {
+   "name": "Procedural Old Paper",
+   "id": "0e56bc04-11f5-431f-a2af-ba91f2b94d71",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/f8083de2-0b8b-4480-9dcf-6397f8ede7bd/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/87b694da-890a-4953-8e74-4c09c09057e2/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\paper_0.jpg"
+  },
+  {
+   "name": "Old Paper",
+   "id": "53088ddd-78df-4855-a7a6-baee8dd8c60e",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/097acb31-5ddb-44c8-b3e4-d670312367ce/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/83474afb-4f9b-42e4-8881-dcb2ead3348c/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\paper_1.jpg"
+  },
+  {
+   "name": "Procedural Old Paper",
+   "id": "5db6d603-0516-4634-b602-abb92a4570a3",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/a0bba0c8-fc24-4538-aeec-aa205f0382d6/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/bd906d21-d3a4-4a16-9ce2-584e20ae9f81/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\paper_2.jpg"
+  },
+  {
+   "name": "Old Crumpled Paper",
+   "id": "838a1f85-5853-498b-8b0d-76fdbdd803a7",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/37e5acf0-d1a1-41f8-9d11-43ec036621e1/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/2182bb97-01d2-4cd0-91d8-438b633e53cf/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/d153c07f-3fb6-45b9-a392-30725b8692ff/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/739676f6-d52f-4b84-8228-95855b5bbab7/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/6222bf2c-f35a-47f7-aaf0-0d9116156dd8/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/cf154c02-c28f-4637-8b0a-1e795f7475d8/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\paper_3.jpg"
+  }
+ ],
+ "cardboard": [
+  {
+   "name": "Procedural damaged cardboard",
+   "id": "93ac3e3a-d981-4c81-978e-3614b07d956c",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/8cde9ad7-0fcf-4d9e-a1b6-73c5868de7cb/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/959ac9f5-d145-4d36-b7ad-9f89f5ca80fd/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\cardboard_0.jpg"
+  },
+  {
+   "name": "Cardboard",
+   "id": "ae5b0729-c62e-4c60-b0e5-e52ec13f6d42",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/a6ada226-2fb3-422d-bb66-c548d8dab625/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/2c9afeb4-27c7-4d02-9a34-89a373253683/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/42848bf9-4a08-4529-9cf6-daefaed2bef4/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/77991f96-b2b1-4f03-80fc-3b300c8b37e0/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/76b47704-c4c9-4e89-b8f9-3c38ff501680/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\cardboard_1.jpg"
+  },
+  {
+   "name": "Cardboard gray",
+   "id": "712e3227-64b2-41d7-a25f-98fb6f6e8ba1",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/416e3f68-0812-40a6-bd19-359f37882121/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/23b4ade7-3e86-4dfb-9bde-11ff562e38ea/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/d1238d52-c732-4d55-9328-b59bb6de2b2a/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/95ce3d3d-386b-478a-8b33-925525c7d5af/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/f7f6734f-29e0-4850-a2b8-e4853a8f5bef/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\cardboard_2.jpg"
+  },
+  {
+   "name": "Damaged Cardboard",
+   "id": "29add32c-acee-4acb-9a49-c2f18ccb7f57",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/a43ac4d2-7fe1-47c1-9d18-c02cab44da37/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/d0f04750-49db-4258-b4ad-987b47ba26a5/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\cardboard_3.jpg"
+  }
+ ],
+ "porcelain": [
+  {
+   "name": "Ceramic  WHITE",
+   "id": "2ce6522c-b34e-45ca-b03a-4b7bacdd22e8",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/24f87750-857f-455d-9f89-a669e2b824c5/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/d0c9071e-79da-4b8c-9feb-018b63ea96cf/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/b8fe95c1-258f-4609-b7dc-9d2925edc763/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/86a40ca1-6b76-4ff6-b28f-72ccbbc0bebd/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/d74e77bb-bc5b-4e89-9baa-69cec42406b7/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\porcelain_0.jpg"
+  },
+  {
+   "name": "Dirty Industrial Ceramic Tiles",
+   "id": "a4a6ad27-1626-4c80-8c4d-215f6c327d86",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/0b1e943e-12bf-4c68-888b-6fd0e151dc8c/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/44654f57-8a3e-4a4b-8475-c2f1956790e9/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/f2480c4a-f2bb-4eee-86a5-b656c998fd71/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/04c2f8cc-b126-4547-8c69-9045e79d7c9e/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\porcelain_1.jpg"
+  },
+  {
+   "name": "AR3DMat PBR Ceramic White",
+   "id": "0b788c35-0434-4cf7-9566-a50a51ffb489",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/44220d91-71f9-4ca9-a31d-8728cecac5a4/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/7fbea437-91c2-4e31-a0c4-a3b76faf83d9/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/96949da8-1b72-4d41-a566-0aff569a70ad/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/d1d0966c-a50b-4bdd-ad7e-33eb8cd25d69/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/6c3f1f11-0094-4df9-8906-e1fe3e962aa7/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/99343f06-b4f7-439d-9680-6a7ccecb4770/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\porcelain_2.jpg"
+  },
+  {
+   "name": "Glazed Ceramic White",
+   "id": "125e98c1-d1ee-4cde-8507-d0b3516787a6",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/8aa4494f-541e-4341-869a-d605c3db81a4/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/48e27350-3180-49ff-937a-7af2ba5c7c8b/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\porcelain_3.jpg"
+  }
+ ],
+ "tiles": [
+  {
+   "name": "Old, dirty tiled wall",
+   "id": "5e20d4c6-d20d-4f87-a98e-c7e7d54696ca",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/74c1f489-3fdb-4388-bbdd-220ef265909d/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/ef99d82a-4c8f-4815-a70a-0411848bb808/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/779b41a9-f2df-4d28-832c-fc007f7fdfbf/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/02d9348e-212d-45db-82f9-3c9cbc175720/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/74d90698-7e67-452e-af73-0df4ee7f31fe/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\tiles_0.jpg"
+  },
+  {
+   "name": "Aged Dirty Tiled Floor",
+   "id": "119812c5-4544-4d3f-9e2e-20ddd35a1390",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/10f8d898-c2d4-4baf-a09f-1eef18b917b1/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/754fc3e0-25ef-474d-abdb-a6be96483279/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/286e49ee-3ee6-4182-b153-c1e16eb1991c/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/137b1e42-4a02-43b3-bb3e-4d5aff92817b/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\tiles_1.jpg"
+  },
+  {
+   "name": "Old Dirty Tiles",
+   "id": "0026fbb7-8870-428d-89a4-ea32b709ad2a",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/029ca57f-a264-4683-a0e9-ed1a01ff2e83/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/24770745-a25b-41ac-be05-acf894717beb/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/7aab8fe0-7a6b-4300-a25b-1468805456cb/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/e04f1709-2561-41d0-9327-781a4553d89f/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/3d1995cf-65c9-41f8-9951-4da01380de3d/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\tiles_2.jpg"
+  },
+  {
+   "name": "Dirty Tiles",
+   "id": "16c64961-d68e-445e-912b-5a64150ceed4",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/711cf460-d331-4cd3-8971-04bb90adf3ac/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/8bbde5ba-a3ce-4e4a-be9e-f4a7c7a1c40b/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/3f1649c8-8510-488f-8525-35c2aaf96bd6/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/b89e48c3-3d51-45d3-959d-e3bd7d536d49/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/42b00486-6e89-4f06-9f6e-e22d70f8494f/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/d2eab437-923a-4e37-a249-13686b421172/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\tiles_3.jpg"
+  }
+ ],
+ "wallpaper": [
+  {
+   "name": "Very old vintage wallpaper",
+   "id": "96af03e5-770a-43be-a6c5-2bdc07eec8a7",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/48d6ac18-4ded-402a-a6fe-eaed1b14b04b/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/4c18603b-cda5-464e-bcdd-acbc3416d4da/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/69a371d8-77fb-4dbb-b6a5-2fd32b9323be/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/0d88c347-9c0c-474b-b26d-60e538f1875a/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/837e315c-3cb9-4b7d-9b02-9a4550ceb6da/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\wallpaper_0.jpg"
+  },
+  {
+   "name": "Wallpaper wood wall rough 4k",
+   "id": "949bffcd-c4ed-40e8-b4be-e091ef02fa99",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/6432ad94-dc78-4227-9822-300e44ed70d8/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/2e0a5d9e-8ed0-49db-8a17-60534c49b2a7/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/2229757f-560a-4d99-8ccf-33348fed7830/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/07639f26-4ece-4c88-b136-63725dbbf079/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/41bf791e-343e-4287-be9f-7e55054e4d6c/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/6ff8afc4-dcc9-4c7c-9907-f2c056b83a75/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\wallpaper_1.jpg"
+  },
+  {
+   "name": "Backrooms Wallpaper",
+   "id": "e76f65b0-fd19-4748-9a09-e45f7459cc7a",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/ddbf1816-68ec-4f94-876e-c111d68781df/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/c0392e5b-aadf-42a1-941c-198a85e0ada5/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/791508e6-9c0f-4dd8-a7a3-6e25077a9888/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/be93de79-6598-492f-8029-7e22d5d2bdcf/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\wallpaper_2.jpg"
+  },
+  {
+   "name": "Backrooms Wallpaper",
+   "id": "c9880128-348e-4b46-840e-2d5a404a535a",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/0f6df4c2-558f-468d-aed4-d34b3504752e/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/78b1f057-8555-47b9-af80-b59ad57644a7/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/d8733d85-8a18-4157-b936-82cb6ff598b2/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/b4310748-ca78-459b-8e35-6a61fef65e9b/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\wallpaper_3.jpg"
+  }
+ ],
+ "plaster": [
+  {
+   "name": "Dirty Plaster",
+   "id": "98bd17a7-75c2-488d-8d2d-03807ddf5b07",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/1a5d7fa1-e5e1-4988-992e-3f1dc20d7517/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/5e5af929-489f-4713-a73d-4d5cb1d45689/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/2e142eaa-4e6f-43a4-baed-5646edc66e6c/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/3af8ed97-4590-4175-983e-848d7a12450b/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/6aeda66c-c0cb-4d58-ac67-64316a5d3e1a/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\plaster_0.jpg"
+  },
+  {
+   "name": "Dirty Plaster",
+   "id": "1ea83774-1fc2-44ba-a202-755639b22977",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/44af1f69-cead-4438-8421-2775e19dd4ce/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/49fba910-e50a-4dd8-a43c-f7a50fbc962b/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/2b4c9125-4d17-4034-9699-00dcdc6a2bf1/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/c186e0ad-4f8a-4781-b759-ea4818d55dc8/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/e3090c05-b27f-4111-8f11-7da3d2ef93ec/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\plaster_1.jpg"
+  },
+  {
+   "name": "Dirty Plaster",
+   "id": "b2a6146e-74b9-494c-9b65-1f32f7e2580a",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/53351f40-29d1-4153-b09b-d24fc5c3359c/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/640d1261-84f6-463d-b96b-540339022a33/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/56355486-4073-46a3-93eb-5a3901c73715/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/44614323-1966-4ddf-bcf9-f0fa6a97d631/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/900b79b7-a14d-408b-bf1f-3b51e1ce94b9/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/d740cd77-d30e-40af-b44e-9541797c35d6/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\plaster_2.jpg"
+  },
+  {
+   "name": "Dirty Plaster Wall",
+   "id": "a62137ce-5677-4980-9a94-8471a6594e47",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/0bcb3943-ca56-48fb-8b19-d8ab6145322f/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/8a576ff9-81c3-4f11-8015-97d5db71d38e/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/4b2444a6-1241-4dfc-8879-2ba8b8695c7e/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/2cfdce3b-71a6-44a2-9197-6e712e22a15d/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\plaster_3.jpg"
+  }
+ ],
+ "wax": [
+  {
+   "name": "Candle Wax",
+   "id": "6b82537d-3fea-438d-9ba6-d4f007e6f890",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/7eaa2cdd-4607-40b0-944a-6c440c183eb0/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/56697281-c1a0-4143-9fa1-7dae3a45b5aa/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\wax_0.jpg"
+  },
+  {
+   "name": "Candle Wax Burgundy",
+   "id": "40544c7d-ed52-41f5-a586-c3b732c7248d",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/62b85d45-9053-4362-98dc-3721d7804399/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/5f780442-b1f2-4327-af59-5912b883bd31/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\wax_1.jpg"
+  },
+  {
+   "name": "Candle Wax Charcoal",
+   "id": "585125b1-c188-45db-8bf0-5d3b3aaba540",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/ba922ec0-928f-47f0-ad94-8438a0179fdf/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/8e552a04-9cac-4cd7-8cb6-6ca44a6aadd5/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\wax_2.jpg"
+  },
+  {
+   "name": "Candle Wax Terracotta",
+   "id": "66b98e50-825b-4f92-9f60-c7b507152ef9",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/147de098-dbe9-4554-8754-08a01d4ad29a/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/661dd5cb-5478-49e4-b60b-73668fd64fef/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\wax_3.jpg"
+  }
+ ],
+ "mattress": [
+  {
+   "name": "Stained Glass Floral",
+   "id": "08fed1e1-5681-4ca7-8fd0-967f68100116",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/d5afde62-6451-42c7-b775-4fe0b8ad1a77/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/7c12815d-cfad-41c2-becf-6ce70807b52e/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/7c8dfe3a-68e4-4317-aa13-2f1614077428/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/a6fb6525-3acb-480a-abae-07fb54b506f3/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/eaeac7ef-7f1f-469e-aef4-7d5928f0e4c2/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\mattress_0.jpg"
+  },
+  {
+   "name": "Stained Glass",
+   "id": "356f7cf2-42c7-40ac-b885-6cd85c79198e",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/485ab281-a4a5-45a9-924b-b283439efe76/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/83acd7a5-d5d3-46e0-866d-8821ae69235f/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\mattress_1.jpg"
+  },
+  {
+   "name": "Image to Stained Glass",
+   "id": "2ba5c523-a8e5-4c38-812e-0483a594bd56",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/75b6a2fa-4e87-4693-a9bc-f2ba107969e2/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/2becb2a6-1335-4e89-a773-cc8c6ec14ec2/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/a15a0c3d-3150-4f92-8385-523b397c9edd/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/021a6a51-8baa-49e0-a605-012c3268dc8a/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/53d10bfc-7d6e-4e75-b770-ec812ab4fa6e/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\mattress_2.jpg"
+  },
+  {
+   "name": "Stained Glass",
+   "id": "d210ae38-7602-404e-ac8b-f1fef20d10cf",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/c040199e-8254-4d17-a3af-f040b79d51b7/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/b3c7ce7d-e815-46e7-be7d-6ef2cf7177f8/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/e4f56f37-d9ef-4b47-b36f-79613968ad15/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/b188a7ab-9726-469b-9264-f90a19a86819/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/3ca33e7c-8ee1-46d4-98a4-d706e6dde688/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\mattress_3.jpg"
+  }
+ ],
+ "wicker": [
+  {
+   "name": "Wicker Rattan Weave Seamless",
+   "id": "2d0192df-5851-4a83-a5b3-4ac6d73cbbfd",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/4dfbf4d4-c872-4bdf-8c24-4b16e4ea1051/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/b34d07bb-4a5e-41d0-9716-7f4910b6cd59/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/f50c4551-0cc9-42fd-b5a0-e7717cfae2f9/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/3730ff11-ce1c-4ec3-ae35-a53dbcbfe2bb/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/3a17f14e-636f-4989-883e-d035b786a658/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/e0d04469-64cf-4266-9af2-7144a3809bc6/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\wicker_0.jpg"
+  },
+  {
+   "name": "Wicker rattan furniture flower var",
+   "id": "8a9a9142-3ada-4cf5-9587-c8cb00c977bc",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/e9de3e71-df3a-42e0-bc52-355888eccd34/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/17728b2d-681a-49e7-a106-6174b502bb11/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/0faa0f4d-0d0e-4029-9bbb-27beb2ff58b4/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/97d79ca0-3e63-4547-8385-f3b70cc8dad0/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\wicker_1.jpg"
+  },
+  {
+   "name": "Wicker Rattan",
+   "id": "deddb952-f899-420c-98ab-0b172741d23a",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/90a7d789-17d4-4e6c-956e-2ea82e7d3285/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/d6908282-c776-448b-a64c-b3815669d430/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/2067b887-a607-4004-a8bf-0602f9e210c9/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/7d184d7d-9798-447f-9c19-e72998bce1bb/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/91684d5b-c8fd-44fa-a28f-151834755476/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\wicker_2.jpg"
+  },
+  {
+   "name": "Bamboo Rattan Wicker",
+   "id": "ddbad84c-4d9a-4b00-b84d-2c2b02292878",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/e9a440e8-7c31-4cdb-9629-247a303cdd3a/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/a99f89f3-6b33-47c3-ae29-723d948643ab/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/24319933-302e-40af-919d-7c3d0dcba751/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/3eab15f4-8f25-493c-b853-b36e8a78dc42/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/99263ca4-40dd-4dbb-90cd-f1ff5014eaf7/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\wicker_3.jpg"
+  }
+ ],
+ "wool": [
+  {
+   "name": "Knitted wool",
+   "id": "164cfb52-49a2-4ac4-b486-8fa43c60d8e3",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/3ae5bfac-10ad-41ac-b051-11823f51938e/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/5791208c-fb15-4202-9d42-129275001953/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/83215edb-97b6-4085-a901-63993529b57a/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/3fccd9ac-be0e-4360-aaf5-28a7a0e8a924/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\wool_0.jpg"
+  },
+  {
+   "name": "Knitted Wool",
+   "id": "c3266810-3a62-4730-9651-2a779e7f28a4",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/37b31d44-0796-47ed-8765-b4c0d04d7334/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/12c07f74-03bd-43ed-8b48-02ec46702a81/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/137f9a1f-37b1-448a-86f3-bebc4356846b/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/0b4be913-a676-4f76-a8d5-bb3783374ad7/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/16a5a0f7-d05d-4f15-bf0f-72f302fc5300/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\wool_1.jpg"
+  },
+  {
+   "name": "Knitted Wool",
+   "id": "e7812da5-2579-47b0-bc2d-0b1ee3cc3d9b",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/db653382-ee8b-45a3-b731-1fa351b33c10/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/5e2b5d5e-27c0-45c5-9121-73358f7a0bca/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/279cfc5c-c639-44f9-ada9-155762c114e4/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/01b60a76-acb5-4a93-bd80-868fffb68a4b/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/23f7b522-d025-47b5-994a-74162620085b/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\wool_2.jpg"
+  },
+  {
+   "name": "Knitted Wool",
+   "id": "c9d28ade-ea42-48f9-8541-7f8c93eef0ac",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/459de48a-8e3c-45e2-befc-065c8f06c664/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/f6925222-1a51-4ae2-94d7-2c68ace3e26d/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/62b918f5-c0e9-4826-ac0e-952ffb505b18/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/38880e1f-0c81-4332-948e-ab9a207ffffa/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/e1094c8a-3545-4f27-99e9-85fdb6e43274/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\wool_3.jpg"
+  }
+ ],
+ "plastic": [
+  {
+   "name": "Edge Wear Plastic (Worn Blue Plastic)",
+   "id": "96f507b4-7c22-4722-8439-bb9a3097192b",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/12061d18-da7b-45fb-8361-8e1509b27d32/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/116fe564-f091-45a1-a654-d9f7e6d754eb/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/0cc8adfd-abd9-41b4-93b2-7c86f2617847/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/77311ff9-f5f2-4d26-9d6a-2f052ececc8c/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/1c058895-ac2b-4010-84fb-782e7d196f97/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\plastic_0.jpg"
+  },
+  {
+   "name": "Black plastic (old plastic)",
+   "id": "58ddfb0f-5ecb-45a6-83d1-7896c2b3b531",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/e5624ba8-b41b-4041-8915-586d5464ad87/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/4f45799d-f7ac-40dd-815b-9ec0427bc542/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/d51f92ee-588b-47c5-b1fa-58f67d63efe1/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/7f31a030-5872-4a68-b99b-b0b903ce0a1b/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/92e37a8e-6578-4b29-a6dc-58d84baa20a6/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/e4d38668-a557-4aad-aed9-712c17e4e5ab/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\plastic_1.jpg"
+  },
+  {
+   "name": "Blue Plastic (Old Plastic) edge wear",
+   "id": "5074211c-abab-462e-a4a4-97f4631ec74b",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/766059f7-f673-47d2-9b73-77fd4f78fc20/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/0b01648c-5977-49df-b930-24b6112b2646/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/f2d8b765-c010-4cfc-918c-443d668a784d/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/8c19d19a-13c1-411a-9bc2-b47001def4bc/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/2df24282-d558-49b2-999a-4813ec01a7ff/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/b90daf14-33b8-4a94-a4d5-1871ed0e17ba/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\plastic_2.jpg"
+  },
+  {
+   "name": "Old and new plastic",
+   "id": "0aad02a6-0f4d-4d65-9c1f-74cdc02a7328",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/0682328b-db01-4b15-b30f-d7f7ada25374/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/4bc718b9-20ba-406e-8c89-81a2d81b2951/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\plastic_3.jpg"
+  }
+ ],
+ "concrete": [
+  {
+   "name": "Dirty Concrete",
+   "id": "1480c7a5-9598-4acd-b3b2-aa70c0e73171",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/d9bca7db-2bc5-4998-a8e8-bf92de087d2b/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/53e8b46d-b50a-4db1-9452-adcde69271cf/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/291fb1ed-d11f-4648-8bae-207ff5dbdc6a/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/96550c42-9d56-4eb6-a988-b6da36981604/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/25bb4e23-d322-44fb-9c11-0cfe88c5e985/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/59f4f46b-f479-4b22-8dfd-42c830d5220c/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\concrete_0.jpg"
+  },
+  {
+   "name": "Dirty Concrete",
+   "id": "04c8fd98-c24d-4d9e-8d21-80cc9da2304e",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/22eee9d8-ee43-4633-bfeb-99180d9592f6/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/f3036790-4654-44e5-b52c-c2bf385258b0/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/d20816fc-d1a4-4cfc-be59-e99edf79ffa7/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/f2ebe58c-7636-4cc6-b513-d7dec3856521/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/d151d8fe-9925-475b-8f5b-11e0080f4801/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/975abc76-64c4-438c-94a2-7ed990bbebdc/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\concrete_1.jpg"
+  },
+  {
+   "name": "Dirty concrete",
+   "id": "cb98696c-19c1-4b76-90d2-059fd6cbf764",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/7e70eeef-7e00-46c0-9c32-931c27c937cc/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/23f2c98b-1276-4307-a577-380b7241e03c/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/7b82f067-3676-46c4-b4d3-ec3980afe65c/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/14fa3a2a-9e4e-424f-97cc-aa9798c55304/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/8c9c26bb-93c8-48d0-be82-92cc8efceb62/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/fc9258d7-4ac2-4b23-85af-ec9114a7388c/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\concrete_2.jpg"
+  },
+  {
+   "name": "Dirty concrete wall",
+   "id": "7a645546-8a07-4977-924e-6fc5f66dba69",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/32ac65cb-e91d-42bf-a639-c630c0c18033/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/1c7215f5-2d7e-43c7-8adb-dcc7a3386cfe/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/130180f8-3a1e-4d40-a2c4-dfba93a3e94d/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/c9e35087-0d74-4d4e-9ea4-479c7ad461d9/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/c72f5311-094e-4da1-a2da-30464b192033/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/9dcfc5d5-7d11-4bef-8a14-7a869a44e19e/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\concrete_3.jpg"
+  }
+ ],
+ "rope": [
+  {
+   "name": "Rope",
+   "id": "66f4be3d-267d-4ba9-b942-149d5389a341",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/e2442fb1-dc98-456b-8503-0c2438fc84b8/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/6a81370c-660f-4927-a132-f00a629e0bb0/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/d32def00-460b-45e1-827d-4a7db7059b2a/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/89f1f430-9415-4cc3-89da-0a0260f20a47/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/402bf7ab-8af7-4f86-b54f-f387c45dfe03/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\rope_0.jpg"
+  },
+  {
+   "name": "Sisal Rope",
+   "id": "5e5e6d6d-46e5-46bc-8b26-1955261edda9",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/3c1c6a28-278b-4a16-9b75-8d8c348eeb48/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/ba0048e4-956c-4412-b852-6a1e46789da7/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/1f6df35d-94ec-46e4-a953-613731240ddc/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/89d94dd8-bcd2-4482-a3ac-b871a103bec1/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\rope_1.jpg"
+  },
+  {
+   "name": "Hemp Rope Wound",
+   "id": "b14d617b-562e-4ef5-b946-c2892dec637d",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/1a767de5-718e-425a-a343-31289bb52955/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/f416733f-a930-4287-a8ac-e6950d043f10/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/ceb075f5-6c40-40ad-971e-0dc7b05db3df/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/ba7d232b-aca4-4e8c-9ae6-84bdbdda71b6/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/aff39c67-de7a-4470-aa44-9427f0ad2508/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\rope_2.jpg"
+  },
+  {
+   "name": "White rope",
+   "id": "b8287060-8f56-4d84-9655-7269920a5ce2",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/5e4a9b76-c61d-4515-8b88-1254959c6ad9/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/f5ac2161-12e4-4707-8e5e-2b662299164c/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/74218a81-ea0f-47cd-889e-839da7b838f6/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/85cba07d-f84a-4fea-869e-19834059038c/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/ac6f65f0-8c57-4992-b0ae-423273350957/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\rope_3.jpg"
+  }
+ ],
+ "chrome": [
+  {
+   "name": "Scratched Chrome Metal",
+   "id": "30d40fd1-f9fe-431e-a2bd-11f9310dafb3",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/8b57cd1c-fcbb-4490-be8d-8b35bc3da2fe/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/a5103d39-3e66-43c6-a1c3-661c21d61c0c/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/3ca4b8d2-61b3-445f-bd71-114622d01dd0/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/22d16009-8a15-4bad-b268-86e125aba11f/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/f083fa15-1da0-46ae-ab21-a1f1a84578bf/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/18d9ebc3-7cca-45ed-bcf8-03cce2ce2f76/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\chrome_0.jpg"
+  },
+  {
+   "name": "Polished Scratched Chrome",
+   "id": "a3279008-ccc1-47ca-ab47-a15c00a32a32",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/398e4b06-3855-4f77-9896-db576ea100de/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/c6a4b51d-b7d3-42e3-b9fc-7564686d552d/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/131a7153-049f-4e2b-9cb9-2f11beff8986/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/392f5297-95eb-42a4-a7ff-db46043931fc/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/cae3bca2-b5c3-49b0-841e-d919e00033ae/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/e38264e2-439b-4c9e-923b-b68cc29aaa91/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\chrome_1.jpg"
+  },
+  {
+   "name": "AR3DMat Procedural Rusty Metals",
+   "id": "27d52284-264d-4819-aa51-58c77ccae89a",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/8fd52110-8865-42e3-aaa3-ebc1de231f76/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/9892bce1-427e-458d-aaed-5fb2cd0762cf/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\chrome_2.jpg"
+  },
+  {
+   "name": "Clean chrome",
+   "id": "dd94b407-51c6-481b-9546-99571d101e8f",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/83d11314-c366-4a8c-8e1a-3428cfcdbd57/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/bb455faa-28cb-4504-b4f8-b7e8d849e8cd/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/acfd20db-a1e9-484b-ad99-d3d8e0af78da/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/4cdda831-5b0a-47f1-a06f-ad237afff2a0/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/6bee0882-0343-45a6-9a93-364ec63aa51e/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\chrome_3.jpg"
+  }
+ ],
+ "stone": [
+  {
+   "name": "Stone Wall",
+   "id": "15b93a25-1163-4cad-93d3-0ce0ebe8ad36",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/c818a7a4-94fc-4d70-b64a-0081f65ddc63/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/62ae2d01-41f8-43f9-a995-77421d453a43/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/5b870067-295f-4817-a8cf-0cf21b374fd4/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/b1dcdf03-7385-4dc2-9d0f-8b1a9f6a6224/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/3eca3f08-14fa-40a6-83a6-63ec5d269724/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\stone_0.jpg"
+  },
+  {
+   "name": "Scaned Stone Wall",
+   "id": "e5db2ea3-f116-44ec-acb6-56db6aebd7b1",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/adb524fc-b68f-46e0-834c-69da3eed5703/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/176baeb5-4009-47a7-afef-34d2ac2c5445/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/9d73855b-1327-43ab-996a-7be56d4692da/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/888410b3-b8a5-45ac-a3a3-89277b628523/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/3125b895-a27c-4a6f-ab71-f1497cf01632/",
+    "resolution_8K": "https://www.blenderkit.com/api/v1/downloads/3715a6d0-f3c1-4b6a-8e41-c6ab73e77889/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/3521509d-90bb-4755-a411-cd8d6ece1676/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\stone_1.jpg"
+  },
+  {
+   "name": "Stone Wall",
+   "id": "c57ca649-e396-488c-a5fc-7c3fc0561b39",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/44538977-7622-44b7-9a18-9d1b67b66951/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/39e8ef5a-d1cf-43c8-8391-9a7f84c914f3/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/2de41fb0-0499-4c52-be58-2bf51fe55343/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/a5f25179-5ee8-4c8e-a2ac-88b188d4295d/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/ed962c37-1c7b-4c55-9711-30c6116651bc/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\stone_2.jpg"
+  },
+  {
+   "name": "Stone Wall",
+   "id": "23b2cb14-bd53-4f2e-97f4-74dec707698a",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/89432246-d260-43bd-819c-0c19c0e902b6/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/c75eb1b2-fd65-489e-87d0-8e04ffd8dee1/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/1c6e129e-9ed6-4f17-89f2-1ce61b54b157/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/b8a3efd0-5051-4e02-bcc4-4ac6a01417f4/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/e74341ad-0e83-4e21-add0-80af65457fcb/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\stone_3.jpg"
+  }
+ ],
+ "bark": [
+  {
+   "name": "Tree Bark",
+   "id": "4c7375a4-092a-4bb3-addf-1b0a831648ae",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/d783a3aa-a0a9-4e37-a394-030ba721d075/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/a7192b2a-16be-4884-a58d-8d0e0b3cbd97/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/a5f65e1b-662e-4a38-bfec-8f4398761f9d/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/1e96d5f3-a14b-47d6-8ae5-68bbda87fa3d/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/e89d2e0c-7ecb-42ac-94f6-2df28870e5bd/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\bark_0.jpg"
+  },
+  {
+   "name": "Tree Bark",
+   "id": "f3cf682c-c4c0-4bfc-8841-ef9a08180f7e",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/72f6cd7b-2188-49b1-87b2-42694feba01a/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/951255f6-6e88-41fb-a1a8-6bd92a0184c6/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/54c6ce0e-c922-4579-a79b-3197a182a73c/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/f9d1ce64-cd3e-48eb-a555-f035ff734881/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/dabdd0f2-4d13-4074-aea7-f6a7f01b33e6/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\bark_1.jpg"
+  },
+  {
+   "name": "Tree Bark",
+   "id": "9612897b-31af-48e6-9085-99f90d371314",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/ea06afc1-3c6d-4a88-bd59-cb187ce8a471/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/5059e158-005b-4648-8558-82b70ce0d899/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/9e1f85e8-f6ef-4872-a85a-92fb37cb0e9a/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/74e47183-1e92-48a8-a3a5-f1b747522c90/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/639fff8e-5e1c-4938-b684-96999e7255f3/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/29bea4cb-c5ce-4bf9-be79-b3de853a1f2e/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\bark_2.jpg"
+  },
+  {
+   "name": "Tree Bark",
+   "id": "f28ebe76-de73-453c-bc3a-8b459438fec5",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/ea4fa497-2010-4abf-be9a-e30abd9a30f5/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/caeccf5a-0af9-463e-bb76-5c67b4037e2a/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/12709d56-144c-4113-a2c5-b86dd2880026/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/470e026e-77a2-4f65-bb2d-6991a1003ce6/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/82fb6885-098c-4c70-93c1-1fefa4e83a5f/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/f7a2982b-3b50-4c4c-bbb2-f867df472228/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\bark_3.jpg"
+  }
+ ],
+ "soil": [
+  {
+   "name": "Forest Dirt Ground",
+   "id": "2b857088-43b4-4bb8-97c0-a9a4175cfc7a",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/01f9c23a-8e4f-472a-91a3-2363e0d8b9cc/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/47f64cb6-7289-4f62-84a5-a90e96f247c2/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/06b732b9-10ae-4748-acdc-a0552bd65af0/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/779428c3-de6e-4b9e-9bb4-835f3c603e98/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/3bd7a0bd-0fd5-4a2b-96d3-cc9edc4e48bd/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/cba237ea-bc50-4c44-966e-547c00161835/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\soil_0.jpg"
+  },
+  {
+   "name": "Forest ground Dirt",
+   "id": "55b0fda5-479d-40fd-b55f-8f079b583694",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/ca672754-b490-4595-8d66-e5bd788171bb/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/0afc82af-aa67-4276-9d75-4e6a41dab61d/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/c6cc73ef-2afb-4e78-a71a-d140740bfda5/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/72991d8d-b09e-479a-a280-ec4078e8ebea/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/b11e5469-993b-4c4e-843a-5b6e645a716b/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/1a70c493-f480-4e01-97ff-d791a795a459/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\soil_1.jpg"
+  },
+  {
+   "name": "Rock and Dirt Forest Ground",
+   "id": "94adca39-db6e-41e5-9cd3-718e0ece9ddc",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/a74f2d06-fbae-49e5-b9e3-5b0b709dee26/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/f8b77b10-7fbc-4d71-9ca6-5be0faee8e2f/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/bc2a7662-dec3-4b54-97f0-0900913a98f0/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/9a5ff18e-34e9-407f-85b6-39043057ddea/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/e4f46392-df3c-4e5b-a9fb-e13c0eaf3dd3/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/63f223db-1bd3-4e99-bf66-22bd7ff25a8f/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\soil_2.jpg"
+  },
+  {
+   "name": "Forest Dirt Ground",
+   "id": "c76ca2f2-bea1-4fb0-a2d8-3a9effd5c775",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/34b6b2bb-fd7e-49bc-9a9a-fc58f65b930f/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/b294b680-5a68-4f40-9cb9-032b1dcedffd/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/f8bc1f2b-66b0-4309-bcdd-1de473a5d5cd/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/434bd08b-5618-47a2-97d7-3afd17deba0b/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/5a3268da-2f3f-4337-ab49-8f5450d7e2b1/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/19fe8bab-9b36-4d84-bece-57d06e7d9e2f/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\soil_3.jpg"
+  }
+ ],
+ "leaves": [
+  {
+   "name": "Hedge",
+   "id": "ad386216-a6ce-4dba-99ce-b35f02895f4c",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/c536987f-eeb2-4689-a0cb-04639b74bbd6/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/f78c973a-40ca-4282-9ebb-ae1306d67b52/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/83136ddc-a01d-49f7-9d3c-ce33420f72c9/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/5cde5410-5504-44c4-b765-5d085cb376ca/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/539f58ff-1dd1-45fb-8009-9f1178b3dfb5/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\leaves_0.jpg"
+  },
+  {
+   "name": "Hedge",
+   "id": "f87756a0-7c99-45e4-8d8f-a5555399708c",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/31ece002-2e70-46ae-90aa-901e4581fde7/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/fb15639b-0f4f-45c3-809e-01d06a7e37d6/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/cb6b3c6e-74f8-4d12-bcf2-7ac03df70aec/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/1944f5d0-a320-4a17-beef-8a7423e195ab/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/128b92e9-d985-4a9e-8cf8-b0136cf8f2e0/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/6ccda532-c02f-46ac-ad40-ada1bfeb17f5/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\leaves_1.jpg"
+  },
+  {
+   "name": "Hedge",
+   "id": "1c71c5c8-909d-496a-b28e-48b4d5a0c690",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/251ad656-73f5-4424-bdf9-f83ee1b9da27/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/c9fc8968-0a59-49be-aa13-7e45e3d2d2af/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/fa580afe-64f0-4dad-a1d7-e293cab56ddc/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/93a4b79c-6a7e-4164-a06b-779eac6e53b0/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/ab2021b8-0db6-4efd-ab5e-a534b23059f9/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/4a3a20de-cadb-40ce-b06d-e123616b7490/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\leaves_2.jpg"
+  },
+  {
+   "name": "Hedge",
+   "id": "71a0a208-f96c-4192-b271-37478d6cba71",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/68c0bed1-fe12-4d46-a4ff-6f1c632d788a/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/00950cbc-b347-486a-b5be-6fb463041c7b/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/5df2a2aa-056e-4b16-b522-e8b815e7eb9d/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/1daab572-5e29-4afd-ab82-36944104c291/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/5b6f676a-de70-46a6-8975-c32d2b104431/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\leaves_3.jpg"
+  }
+ ],
+ "moss": [
+  {
+   "name": "Concrete with Moss",
+   "id": "624dc034-7ad8-4910-8e3b-c4fcfabb2983",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/fe74ed2d-6162-49f7-ab96-2df15942f67a/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/0435a2ca-e732-44d6-a3f8-ca12b47be00a/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\moss_0.jpg"
+  },
+  {
+   "name": "Rock with Moss",
+   "id": "1e26d767-1cd6-4fbe-b5bb-9b2a1c99c5a1",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/40c4da1c-407e-4cee-8dbc-482919291772/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/5721569c-9a71-43a0-8776-6cda13c72a56/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/3e4e098b-71f7-4cbd-a5c5-26b56a34a861/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/0bfc8554-b081-4fe5-83c4-9e35034c46e9/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/41a39232-34c5-47c6-bbd6-82c9e29752af/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\moss_1.jpg"
+  },
+  {
+   "name": "DarkGreen moss",
+   "id": "b93cc5f2-0d75-4c58-a7e5-d54cde0a8f02",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/8f3bbd8a-1958-4cd2-a688-e75a690e6087/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/f0aa4560-27fa-4f8e-b719-830520ef6fc2/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/9aac13ba-d903-4c7a-8fb9-999d87bcab91/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/26269d01-5bc3-4c38-9867-f83738ca7674/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/3b950541-83ad-45ff-8d69-a8b1296f01f2/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/f4f10398-0e2e-4c71-bf56-b93785128a9a/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\moss_2.jpg"
+  },
+  {
+   "name": "Thick Moss Scan PBR",
+   "id": "0a2b1d79-d8a5-4642-b088-40961ee4f3bc",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/fdbf8b47-174e-4ad9-b9b4-b6b79c20174a/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/0333b53c-ea5e-4db0-9efc-68ff64ad64f5/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/43e69f69-9ad3-4c2d-8d1f-be5d514b1e91/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/4c2ba70f-0c2f-4916-9971-c22525ed4bf4/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/f09471b6-ad7b-4528-b23b-35d43d44da49/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\moss_3.jpg"
+  }
+ ],
+ "grass_dry": [
+  {
+   "name": "Dry grass 1",
+   "id": "433111eb-d62e-4648-8b16-09d95792ed7e",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/c0087fc2-8a1c-44cb-9ea3-5da72813110a/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/3fc69dfa-d725-4a5f-89b3-5a17c320260a/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/e5a3761f-bccb-49c8-a1a5-41d75690b959/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/4d392737-1214-41c2-886f-f91a2cc6a0c3/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/6af66075-5cbb-441b-82a1-7a9f7bb0ec1f/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\grass_dry_0.jpg"
+  },
+  {
+   "name": "Dry Grass",
+   "id": "0fa0fdca-6be1-4713-861f-0b69fd3fd69b",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/dffda196-e212-4cb5-a68d-b7e1042d83c3/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/161e57d2-7d79-44dc-b227-057541480d5e/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/b1d525c6-bf59-4478-ae4e-89a02ceefa6f/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/701d164a-fe56-4b18-b453-b3a5ecdef81f/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/7c5c88eb-2fbc-42e8-81c5-d75cbcbb84fc/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\grass_dry_1.jpg"
+  },
+  {
+   "name": "Dry Grass 2",
+   "id": "23af34de-1093-42b9-a13a-cd630f1c97e9",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/e42a7e31-85d3-4dd5-8fd0-487751c4130a/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/8e4f13e8-cbb3-4d15-be61-9294b447c5fe/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/5491ebf2-b9d6-48ae-9763-24caf49ced0d/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/1f57fe15-3cf3-488b-a3ea-4c09474068c1/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/3b4d6840-8a54-467e-a4ee-22192ab7a43d/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\grass_dry_2.jpg"
+  },
+  {
+   "name": "Dry Grass Field",
+   "id": "8b51b026-7c52-4a13-ab4a-ef1fe7e64e84",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/d2fd5dc7-a1ad-4891-88d7-010b0f4bd060/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/715bfaa4-c51b-40bf-9616-62766e654e14/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/f3851071-8d0c-46bb-af9a-f1ad292b7a4f/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/14720102-cad2-472a-9220-14213ca8bac9/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/077db94e-37aa-4a11-b947-3847aaba7b2e/",
+    "resolution_8K": "https://www.blenderkit.com/api/v1/downloads/508f3e41-a75e-4486-aee8-88aae2e9aef9/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/438f5bcf-77e5-4b2b-93af-8a6b94ce067e/"
+   },
+   "thumb": "C:\\projet jeu horreur\\volk-jeu-horreur\\Blender\\props\\scripts\\..\\bk\\_thumbs\\grass_dry_3.jpg"
+  }
+ ]
+}
