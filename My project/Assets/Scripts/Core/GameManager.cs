@@ -36,7 +36,7 @@ public class GameManager : MonoBehaviour
 
     /// <summary>Vrai dès que la partie est finie (mort, ou tête arrachée).</summary>
     public bool IsGameOver { get; private set; }
-    /// <summary>Vrai dès le 6e livre brûlé (le monstre est au sol).</summary>
+    /// <summary>Vrai dès que le monstre a vu son reflet (il est au sol).</summary>
     public bool IsVictory { get; private set; }
     /// <summary>Étape de la mort en cours : "", "screamer", "devour", "menu".</summary>
     public string DeathPhase { get; private set; } = "";
@@ -56,15 +56,10 @@ public class GameManager : MonoBehaviour
         if (playerCamera == null && Camera.main != null) playerCamera = Camera.main.transform;
     }
 
-    private void Start()
-    {
-        if (RitualManager.Instance != null) RitualManager.Instance.OnAllBooksBurned += StartVictory;
-    }
-
+    // La victoire ne vient plus des rituels : elle vient du reflet montré au monstre (PlayerMirror).
     private void OnDestroy()
     {
         if (Instance == this) Instance = null;
-        if (RitualManager.Instance != null) RitualManager.Instance.OnAllBooksBurned -= StartVictory;
     }
 
     // ------------------------------------------------------------------ Mort
@@ -161,14 +156,24 @@ public class GameManager : MonoBehaviour
 
     // ------------------------------------------------------------------ Victoire
 
-    /// <summary>6e livre brûlé : silence total, le monstre s'effondre quelque part dans la maison.</summary>
-    public void StartVictory()
+    /// <summary>Victoire sans monstre précis (tests) : le monstre s'effondre quelque part dans la maison.</summary>
+    public void StartVictory() => StartVictory(null);
+
+    /// <summary>
+    /// Le joueur a montré son reflet au monstre (rituel du miroir) : silence total,
+    /// le monstre tombe LÀ OÙ IL EST, au sol et immobile.
+    /// </summary>
+    public void StartVictory(Monster fallen)
     {
         if (IsVictory || IsGameOver) return;
         IsVictory = true;
         SilenceAll();
         foreach (var c in MonsterClone.All.ToArray()) c.Vanish();
-        if (MonsterDirector.Instance != null) MonsterDirector.Instance.DefeatMonster();
+        if (MonsterDirector.Instance != null)
+        {
+            if (fallen != null) MonsterDirector.Instance.DefeatMonsterAt(fallen);
+            else MonsterDirector.Instance.DefeatMonster();
+        }
         HUD.Objective(victoryObjective);
         HUD.Message("Silence. Plus rien ne bouge dans la maison...", 5f);
         OnVictory?.Invoke();

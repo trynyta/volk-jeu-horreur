@@ -86,6 +86,10 @@ public class PlayerHiding : MonoBehaviour
         SetOverlays(spot);
         SoundManager.Play(Sfx.ChestCreak, spot.transform.position + Vector3.up, .6f, 10f);
         NoiseSystem.MakeNoise(spot.transform.position, spot.IsBed ? openNoiseRadius * .5f : openNoiseRadius, gameObject);
+
+        // S'il te poursuivait de près, il t'a entendu courir vers cette cachette : il saura où te trouver
+        var chaser = MonsterDirector.Instance != null ? MonsterDirector.Instance.Current : null;
+        if (chaser != null && chaser.isActiveAndEnabled) chaser.NotifyPlayerHid(spot.transform.position);
     }
 
     public void Exit()

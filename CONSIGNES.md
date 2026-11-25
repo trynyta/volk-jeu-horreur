@@ -151,6 +151,8 @@ Apparition :
 
 Le premier rituel accompli (première photo brûlée) fait apparaître le monstre (section 8).
 
+Essai en cours (25/11/2026, sûrement à changer avec la map définitive) : chaque photo est dans la **chambre** de la personne. Grands-parents → chambre 1, parents → chambre 2, les 2 petites filles → chambre d'enfant (étage 2). Chambre 3 libre. Le réceptacle est dans la même chambre. Conséquence : aucune photo n'est disponible au départ (les chambres sont à l'étage), il faut d'abord ouvrir l'étage 1.
+
 À régler (propositions) : quelle pièce de la maison pour chaque membre (grand-mère, grand-père, mère, père, 2 petites filles), distance et durée pour montrer le reflet (ex. 10 m, 1,5 s), animation de chute du monstre.
 
 Côté code (24/11/2026) : l'ancien système livres est encore en place dans Unity. Les étapes 4, 5 et 9 de la section 11 sont à refaire pour ce rituel ; étapes ajoutées : 5 bis (lampe UV et secrets), 5 ter (fin par le reflet).
@@ -168,6 +170,12 @@ Début beaucoup plus faible (décidé le 24/11/2026, valeurs réglables) :
 
 Déplacements : marche, court, sprinte, au sol, sur les murs et au plafond. Il est attiré par le bruit : course, ouverture de coffre, ouverture de porte et rituels l'attirent vers le joueur (section 10). Un joueur caché (armoire ou lit) est en sécurité, mais pas longtemps : s'il reste caché plus de **1 minute** d'affilée, le monstre le trouve et l'attrape (mort, section 9). Le chrono repart à zéro quand il sort de la cachette avec un cooldown de 10s
 
+Poursuite (décidé le 24/11/2026, valeurs réglables) :
+
+- **Courir déclenche la poursuite** : s'il entend le joueur courir, il se lance directement à sa poursuite. Il entend la course jusqu'à 16 m au minimum, et jamais un bruit plus loin que 30 m. Pas pendant son réveil de 25 s.
+- Une fois lancé, **il ne lâche plus** : il suit la piste du joueur même hors de vue. Seuls moyens de lui échapper : l'étourdissement (mine, croix) ou une cachette où il ne t'a pas vu entrer.
+- S'il te poursuit à moins de 14 m quand tu te caches, il a entendu où tu vas : il va à cette cachette précise, la fouille environ 1 s, puis t'attrape. Si tu sors avant son arrivée, il reprend la poursuite. Plus loin, il perd ta trace et fouille autour de ta dernière position.
+
 Étourdissement : le monstre est étourdi s'il marche sur une mine, ou si le joueur utilise une croix sur lui. Le piège à loup le ralentit (proposition : vitesse -50 %, réglable).
 
 Clones (leurres inefficaces) :
@@ -175,6 +183,8 @@ Clones (leurres inefficaces) :
 - Le monstre crée des clones pour tromper le joueur.
 - Un clone court **plus vite** que le monstre et des déplacement completement aléatoire et disparaissent au bout d'une certaine duré selon le nombre de livre brulés et **n'a pas d'ombre**. C'est le seul moyen de le reconnaître.
 - Un clone ne fait aucun dégât. Il disparaît quand il passe à travers le joueur ou lorsqu'il reste trop longtemps( ils restent de plus en plus longtemps selon le nombre de rituels).
+- **Lancers en groupe** : il lance 2 à 3 clones d'un coup (dans la limite du maximum du niveau), pas un par un.
+- **Feinte** : après un lancer, il a 35 % de chance de se mêler à ses clones et de jouer au clone lui-même pendant 6 à 10 s (même vitesse, déplacement au hasard, même animation). Seule son ombre (et son reflet) le trahit. Il sort de son rôle si le joueur passe à moins de 2 m ou court à portée de son oreille.
 
 Progression selon le nombre de rituels accomplis (photos brûlées). Seules les durées de la croix (30 s au début, 5 s à la fin) viennent de l'auteur. Les autres valeurs sont des propositions à régler en test.
 

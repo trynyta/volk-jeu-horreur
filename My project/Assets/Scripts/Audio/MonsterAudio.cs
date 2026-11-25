@@ -21,6 +21,13 @@ public class MonsterAudio : MonoBehaviour
     [SerializeField, Range(0f, 1f)] private float growlVolume = 1f;
     [SerializeField] private float growlDistance = 30f;
     [SerializeField] private float growlCooldown = 6f;
+    [Header("Voix (murmure terrifiant)")]
+    [SerializeField, Range(0f, 1f)] private float voiceVolume = 0.6f;
+    [SerializeField] private float voiceDistance = 20f;
+    [Tooltip("Temps entre deux murmures quand il rôde (secondes)")]
+    [SerializeField] private Vector2 voiceIntervalIdle = new Vector2(10f, 22f);
+    [Tooltip("Temps entre deux murmures quand il te poursuit (secondes)")]
+    [SerializeField] private Vector2 voiceIntervalChase = new Vector2(5f, 9f);
 
     private Monster monster;
     private NavMeshAgent agent;
@@ -28,6 +35,7 @@ public class MonsterAudio : MonoBehaviour
     private Vector3 lastPosition;
     private float distanceSinceStep;
     private float growlTimer;
+    private float voiceTimer;
     private MonsterState lastState;
 
     private void Awake()
@@ -43,6 +51,7 @@ public class MonsterAudio : MonoBehaviour
         breath.Play();
         lastPosition = transform.position;
         lastState = monster.State;
+        voiceTimer = Random.Range(voiceIntervalIdle.x, voiceIntervalIdle.y) * 0.5f;
     }
 
     private void Update()
@@ -69,6 +78,15 @@ public class MonsterAudio : MonoBehaviour
             distanceSinceStep = 0f;
             float speed = agent != null ? agent.velocity.magnitude : 2f;
             SoundManager.Play(Sfx.MonsterStep, transform.position, stepVolume * Mathf.Lerp(minStepVolume, 1f, speed / 4.5f), stepDistance);
+        }
+
+        // Murmure rauque de temps en temps (plus souvent pendant la poursuite)
+        voiceTimer -= Time.deltaTime;
+        if (voiceTimer <= 0f)
+        {
+            Vector2 interval = chasing ? voiceIntervalChase : voiceIntervalIdle;
+            voiceTimer = Random.Range(interval.x, interval.y);
+            SoundManager.Play(Sfx.MonsterVoice, monster.HeadPosition, voiceVolume, voiceDistance, 0.08f);
         }
 
         growlTimer -= Time.deltaTime;

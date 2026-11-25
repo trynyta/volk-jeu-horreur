@@ -55,7 +55,7 @@ public class Door : MonoBehaviour, IInteractable
     {
         if (IsLocked || isOpen) return false;
         isOpen = true;
-        SoundManager.Play(Sfx.ChestCreak, transform.position + Vector3.up, .8f, 15f);
+        SoundManager.Play(Sfx.DoorOpen, transform.position + Vector3.up, .8f, 15f);
         NoiseSystem.MakeNoise(transform.position, noiseRadius, who);
         return true;
     }
@@ -115,7 +115,7 @@ public class Door : MonoBehaviour, IInteractable
     public void Toggle()
     {
         isOpen = !isOpen;
-        SoundManager.Play(Sfx.ChestCreak, transform.position + Vector3.up, .7f, 15f);
+        SoundManager.Play(isOpen ? Sfx.DoorOpen : Sfx.DoorClose, transform.position + Vector3.up, .8f, 15f);
         NoiseSystem.MakeNoise(transform.position, noiseRadius, gameObject);
     }
 

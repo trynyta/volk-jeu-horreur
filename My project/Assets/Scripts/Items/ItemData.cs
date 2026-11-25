@@ -14,7 +14,8 @@ public enum ItemType
     WolfTrap,     // piège à loup : posé au sol, ralentit le monstre (étape 7)
     Mine,         // mine explosive : étourdit le monstre (étape 7)
     Cross,        // croix : étourdit le monstre, brûle après 1 utilisation (étape 7)
-    LitCandle     // bougie allumée : brûle un livre (rituel, étape 5)
+    LitCandle,    // bougie allumée : brûle une photo posée sur son réceptacle (rituel, étape 5)
+    Photo         // photo de famille : se pose sur SON réceptacle puis se brûle (rituel du miroir)
 }
 
 /// <summary>
@@ -42,6 +43,8 @@ public class ItemData : ScriptableObject
     public float duration = 5f;
     [Tooltip("Ralentir : portée en mètres autour du joueur")]
     public float range = 10f;
+    [Tooltip("Photo : membre de la famille représenté (doit aller sur le réceptacle du même membre)")]
+    public FamilyMember member;
 
     [Header("Faux objet (piège)")]
     [Tooltip("Identique au vrai, mais quand on l'utilise c'est un piège.")]

@@ -12,6 +12,12 @@ public class CloneSpawner : MonoBehaviour
     [Tooltip("Distance min au joueur pour faire apparaître un clone")]
     [SerializeField] private float minPlayerDistance = 6f;
 
+    [Header("Appâts en groupe")]
+    [Tooltip("Nombre max de clones créés d'un seul coup (il en lance 2 à 3 à la fois)")]
+    [SerializeField, Range(1, 5)] private int maxBurst = 3;
+    [Tooltip("Chance qu'il se mêle à ses clones et joue au clone lui-même (feinte)")]
+    [SerializeField, Range(0f, 1f)] private float feintChance = .35f;
+
     private float timer = 20f;
 
     public int SpawnedTotal { get; private set; }
@@ -27,7 +33,33 @@ public class CloneSpawner : MonoBehaviour
         if (timer > 0f) return;
         var prog = MonsterProgression.Active;
         timer = prog != null ? Random.Range(prog.cloneInterval.x, prog.cloneInterval.y) : Random.Range(15f, 35f);
-        TrySpawn(m);
+        SpawnBurst(m);
+    }
+
+    /// <summary>
+    /// Lance plusieurs clones d'un coup (2 à 3, dans la limite de la place restante).
+    /// Parfois le vrai monstre se mêle à eux et joue au clone : même cri, même vitesse, même comportement.
+    /// Seule son ombre (et son reflet) le trahit.
+    /// </summary>
+    public int SpawnBurst(Monster m)
+    {
+        if (m == null) return 0;
+        int free = MonsterProgression.MaxClones - MonsterClone.All.Count;
+        if (free <= 0) return 0;
+
+        int wanted = Mathf.Min(free, Random.Range(Mathf.Min(2, maxBurst), maxBurst + 1));
+        int made = 0;
+        for (int i = 0; i < wanted; i++)
+            if (TrySpawn(m) != null) made++;
+
+        if (made > 0 && Random.value < feintChance && m.StartFeint())
+        {
+            // Même signal sonore que le lancer d'un clone : le joueur croit qu'il vient d'en créer un de plus
+            var mood = MonsterProgression.ActiveMood;
+            if (mood != null && mood.doubledSounds)
+                SoundManager.Play(Sfx.MonsterGrowl, m.HeadPosition, .45f, 22f, .35f);
+        }
+        return made;
     }
 
     /// <summary>Fait apparaître un clone près du monstre (si le maximum n'est pas atteint).</summary>

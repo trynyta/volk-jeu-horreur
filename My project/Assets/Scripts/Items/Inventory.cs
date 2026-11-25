@@ -125,7 +125,17 @@ public class Inventory : MonoBehaviour
         ItemData item = GetItem(index);
         if (item == null) return;
 
-        if (item.worldPrefab != null)
+        if (item.type == ItemType.Photo && item.worldPrefab == null)
+        {
+            // Photo de famille : on la repose au sol, elle ne doit jamais disparaître (sinon rituel impossible)
+            Transform point = dropPoint != null ? dropPoint : transform;
+            Vector3 pos = point.position;
+            if (Physics.Raycast(point.position, Vector3.down, out RaycastHit hit, 3f, ~0, QueryTriggerInteraction.Ignore))
+                pos = hit.point + Vector3.up * .01f;
+            FamilyPhoto.CreatePickup(item.member, pos, Quaternion.Euler(0f, transform.eulerAngles.y, 0f));
+            SoundManager.Play(Sfx.Drop, pos, 0.4f, 6f);
+        }
+        else if (item.worldPrefab != null)
         {
             Transform point = dropPoint != null ? dropPoint : transform;
             GameObject dropped = Instantiate(item.worldPrefab, point.position, point.rotation);

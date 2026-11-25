@@ -2,14 +2,16 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 
-public enum MonsterState { Patrol, Investigate, Chase, Search }
+public enum MonsterState { Patrol, Investigate, Chase, Search, Feint }
 
 /// <summary>
 /// IA du monstre :
 /// - Patrouille (points définis ou au hasard)
-/// - Entend les bruits (NoiseSystem) et va voir
+/// - Entend les bruits (NoiseSystem) et va voir ; si le joueur COURT, il se met directement à sa poursuite
 /// - Voit le joueur (plus loin si la lampe est allumée, moins loin s'il est accroupi dans le noir)
-/// - Le poursuit, puis le cherche autour de la dernière position connue
+/// - Une fois lancé, il ne lâche plus : seuls l'étourdissement ou une cachette où il ne t'a pas vu entrer te sauvent
+/// - S'il te poursuivait de près quand tu te caches, il sait où tu es et te retrouve dans la même cachette
+/// - Feinte : il se mêle à ses clones et se comporte comme l'un d'eux
 /// - L'attrape s'il est assez près
 /// </summary>
 [RequireComponent(typeof(NavMeshAgent))]
@@ -40,6 +42,10 @@ public class Monster : MonoBehaviour
     [Header("Ouïe")]
     [Tooltip("1 = entend un bruit jusqu'à son rayon. 1.5 = oreille plus fine.")]
     [SerializeField] private float hearingMultiplier = 1f;
+    [Tooltip("Il n'entend jamais un bruit plus loin que ça, même avec une ouïe très fine (m)")]
+    [SerializeField] private float maxHearingDistance = 30f;
+    [Tooltip("Quand le joueur COURT, il l'entend au moins jusqu'à cette distance (m) et se met à le poursuivre")]
+    [SerializeField] private float minRunHearing = 16f;
 
     [Header("Vitesses")]
     [SerializeField] private float patrolSpeed = 1.8f;
@@ -58,13 +64,20 @@ public class Monster : MonoBehaviour
     [SerializeField] private float patrolRunSpeed = 4f;
 
     [Header("Poursuite")]
-    [Tooltip("Pendant ce temps après t'avoir perdu de vue, il sait encore où tu es")]
-    [SerializeField] private float loseSightDelay = 2.5f;
     [SerializeField] private float catchDistance = 1.4f;
+    [Tooltip("Si tu te caches alors qu'il te poursuit à moins de cette distance, il sait dans quelle cachette (m)")]
+    [SerializeField] private float hideWitnessRange = 14f;
+    [Tooltip("Temps qu'il fouille la cachette avant d'attraper le joueur (s)")]
+    [SerializeField] private float hideSearchDelay = 1.2f;
     [Tooltip("Chance qu'il te poursuive quand il te voit (réglée par la table de progression)")]
     [SerializeField, Range(0f, 1f)] private float chaseOnSightChance = 1f;
     [Tooltip("S'il décide de ne pas te poursuivre, il ne retente pas avant ce délai (s)")]
     [SerializeField] private float sightDecisionCooldown = 6f;
+
+    [Header("Feinte (il se fait passer pour un de ses clones)")]
+    [Tooltip("Durée pendant laquelle il joue au clone (s)")]
+    [SerializeField] private Vector2 feintDuration = new Vector2(6f, 10f);
+    [SerializeField] private float feintWanderRadius = 12f;
 
     [Header("Recherche")]
     [SerializeField] private float searchDuration = 10f;
@@ -118,6 +131,9 @@ public class Monster : MonoBehaviour
     private bool alwaysHunt;
     private float sightDecisionTimer;
     private float calmTimer;
+    private float hideCatchTimer = -1f;
+    private float feintTimer;
+    private float feintRetarget;
 
     /// <summary>Temps de réveil restant : il erre, n'entend rien et ne poursuit pas (sauf tout près).</summary>
     public float CalmTimer => calmTimer;
@@ -214,20 +230,43 @@ public class Monster : MonoBehaviour
             return;
         }
 
-        // Joueur caché trop longtemps : il va droit à la cachette et l'attrape
+        // Il sait où tu te caches (caché trop longtemps, ou il t'a vu entrer) : il va droit à la cachette et t'attrape
         if (huntingHidden)
         {
             if (agentReady)
             {
-                agent.isStopped = false;
+                // Tu es ressorti avant son arrivée : il te voit, il reprend la poursuite
+                if (!PlayerHiding.IsHidden && player != null)
+                {
+                    huntingHidden = false;
+                    hideCatchTimer = -1f;
+                    agent.isStopped = false;
+                    lastKnownPlayerPosition = player.position;
+                    SetState(MonsterState.Chase);
+                    UpdateAnimator();
+                    return;
+                }
+
                 agent.speed = chaseSpeed * speedMultiplier * moodSpeed;
-                agent.SetDestination(hiddenSpot);
                 Vector3 toSpot = hiddenSpot - transform.position;
                 toSpot.y = 0f;
                 if (toSpot.magnitude <= catchDistance + .4f)
                 {
-                    huntingHidden = false;
-                    if (GameManager.Instance != null) GameManager.Instance.PlayerCaught(this);
+                    // Arrivé : il s'arrête, fouille la cachette un instant, puis ouvre
+                    agent.isStopped = true;
+                    if (hideCatchTimer < 0f) hideCatchTimer = hideSearchDelay;
+                    hideCatchTimer -= Time.deltaTime;
+                    if (hideCatchTimer <= 0f)
+                    {
+                        huntingHidden = false;
+                        hideCatchTimer = -1f;
+                        if (GameManager.Instance != null) GameManager.Instance.PlayerCaught(this);
+                    }
+                }
+                else
+                {
+                    agent.isStopped = false;
+                    agent.SetDestination(hiddenSpot);
                 }
                 UpdateAnimator();
             }
@@ -238,7 +277,10 @@ public class Monster : MonoBehaviour
         if (sightDecisionTimer > 0f) sightDecisionTimer -= Time.deltaTime;
 
         CanSeePlayer = CheckSight();
-        if (CanSeePlayer && (state == MonsterState.Chase || DecidesToChase()))
+        // Pendant la feinte il fait semblant de ne rien voir, sauf si tu es tout près
+        bool wantsChase = state == MonsterState.Chase
+                          || (state == MonsterState.Feint ? IsPlayerClose() : DecidesToChase());
+        if (CanSeePlayer && wantsChase)
         {
             lastKnownPlayerPosition = player.position;
             timeSinceSeen = 0f;
@@ -255,6 +297,7 @@ public class Monster : MonoBehaviour
             case MonsterState.Investigate: UpdateInvestigate(); break;
             case MonsterState.Chase: UpdateChase(); break;
             case MonsterState.Search: UpdateSearch(); break;
+            case MonsterState.Feint: UpdateFeint(); break;
         }
 
         agent.speed = BaseSpeed(state) * slowMultiplier * speedMultiplier * moodSpeed * (1f + rage * rageSpeedBonus);
@@ -284,6 +327,10 @@ public class Monster : MonoBehaviour
                 searchTimer = searchDuration;
                 agent.SetDestination(searchCenter);
                 break;
+            case MonsterState.Feint:
+                feintTimer = Random.Range(feintDuration.x, feintDuration.y);
+                feintRetarget = 0f;
+                break;
         }
     }
 
@@ -305,17 +352,18 @@ public class Monster : MonoBehaviour
 
     private void UpdateChase()
     {
-        if (timeSinceSeen <= loseSightDelay)
-        {
-            // Il "sent" encore où tu es pendant un court instant.
-            agent.SetDestination(player.position);
-        }
-        else
+        // Il ne lâche plus : même hors de vue, il suit ta piste. Seuls l'étourdissement
+        // ou une cachette où il ne t'a pas vu entrer (voir NotifyPlayerHid) te font perdre la trace.
+        if (PlayerHiding.IsHidden)
         {
             searchCenter = lastKnownPlayerPosition;
             SetState(MonsterState.Search);
             return;
         }
+
+        lastKnownPlayerPosition = player.position;
+        timeSinceSeen = 0f;
+        agent.SetDestination(player.position);
 
         Vector3 flat = player.position - transform.position;
         flat.y = 0f;
@@ -337,6 +385,35 @@ public class Monster : MonoBehaviour
 
         if (WaitAtDestination() && RandomNavPoint(searchCenter, searchRadius, out Vector3 point))
             agent.SetDestination(point);
+    }
+
+    /// <summary>Feinte : il erre au hasard à la vitesse d'un clone, pour qu'on le prenne pour un leurre.</summary>
+    private void UpdateFeint()
+    {
+        feintTimer -= Time.deltaTime;
+        if (feintTimer <= 0f)
+        {
+            // Fin du jeu : il redevient lui-même et fouille les environs
+            searchCenter = transform.position;
+            SetState(MonsterState.Search);
+            return;
+        }
+
+        feintRetarget -= Time.deltaTime;
+        if (feintRetarget <= 0f || (!agent.pathPending && agent.remainingDistance < .5f))
+        {
+            feintRetarget = Random.Range(1.5f, 3.5f);
+            if (RandomNavPoint(transform.position, feintWanderRadius, out Vector3 point))
+                agent.SetDestination(point);
+        }
+    }
+
+    private bool IsPlayerClose()
+    {
+        if (player == null) return false;
+        Vector3 flat = player.position - transform.position;
+        flat.y = 0f;
+        return flat.magnitude <= closeSenseRange;
     }
 
     /// <summary>Renvoie true quand il est arrivé ET a fini d'attendre.</summary>
@@ -392,6 +469,9 @@ public class Monster : MonoBehaviour
             case MonsterState.Investigate: return investigateSpeed;
             case MonsterState.Chase: return chaseSpeed;
             case MonsterState.Search: return searchSpeed;
+            // Feinte : il court aussi vite qu'un clone, sinon il se trahirait
+            case MonsterState.Feint:
+                return chaseSpeed * (MonsterProgression.Active != null ? MonsterProgression.Active.cloneSpeedFactor : 1.4f);
             default: return patrolRunning ? patrolRunSpeed : patrolSpeed;
         }
     }
@@ -447,10 +527,30 @@ public class Monster : MonoBehaviour
 
     private void OnHeardNoise(NoiseEvent noise)
     {
-        if (dead || Suspended || noise.Source == gameObject || state == MonsterState.Chase) return;
+        if (dead || Suspended || huntingHidden || stunTimer > 0f || noise.Source == gameObject || state == MonsterState.Chase) return;
         if (calmTimer > 0f) return; // encore en train de se réveiller
+
         float hearing = hearingMultiplier * moodHearing * (1f + rage * rageHearingBonus);
-        if (Vector3.Distance(transform.position, noise.Position) > noise.Radius * hearing) return;
+        bool playerRunning = playerController != null && noise.Source == playerController.gameObject
+                             && playerController.State == MoveState.Run;
+
+        // Ouïe large pour la course, mais plafonnée : il n'entend pas toute la maison
+        float reach = noise.Radius * hearing;
+        if (playerRunning) reach = Mathf.Max(reach, minRunHearing * moodHearing);
+        reach = Mathf.Min(reach, maxHearingDistance);
+        if (Vector3.Distance(transform.position, noise.Position) > reach) return;
+
+        // Il t'entend COURIR : il se lance à ta poursuite et ne lâche plus
+        if (playerRunning && player != null && !PlayerHiding.IsHidden)
+        {
+            lastKnownPlayerPosition = player.position;
+            timeSinceSeen = 0f;
+            SetState(MonsterState.Chase);
+            return;
+        }
+
+        // Pendant la feinte, un simple bruit ne le fait pas sortir de son rôle
+        if (state == MonsterState.Feint) return;
 
         noisePosition = noise.Position;
         SetState(MonsterState.Investigate);
@@ -583,8 +683,33 @@ public class Monster : MonoBehaviour
         if (dead) return;
         hiddenSpot = spot;
         huntingHidden = true;
+        hideCatchTimer = -1f;
         stunTimer = 0f;
         Suspended = false;
+    }
+
+    /// <summary>
+    /// Le joueur vient de se cacher en 'spot'. S'il le poursuivait de près, il l'a entendu courir
+    /// vers la cachette : il sait laquelle et va l'ouvrir. Sinon (trop loin, ou pas en poursuite),
+    /// le joueur lui a échappé.
+    /// </summary>
+    public void NotifyPlayerHid(Vector3 spot)
+    {
+        if (dead || Suspended || huntingHidden || stunTimer > 0f || state != MonsterState.Chase) return;
+        Vector3 flat = spot - transform.position;
+        flat.y = 0f;
+        if (flat.magnitude <= hideWitnessRange) HuntHidden(spot);
+    }
+
+    /// <summary>Feinte : il joue au clone quelques secondes. Renvoie false s'il ne peut pas (poursuite, étourdi...).</summary>
+    public bool StartFeint()
+    {
+        if (dead || Suspended || huntingHidden || stunTimer > 0f) return false;
+        if (!agent.enabled || !agent.isOnNavMesh) return false;
+        if (state == MonsterState.Chase || state == MonsterState.Feint) return false;
+        HoldPatrol = false;
+        SetState(MonsterState.Feint);
+        return true;
     }
 
     /// <summary>Applique un niveau de la table de progression (étape 8).</summary>
@@ -650,7 +775,8 @@ public class Monster : MonoBehaviour
     private void UpdateAnimator()
     {
         if (hasSpeedParameter) animator.SetFloat(speedParameter, agent.velocity.magnitude);
-        if (hasChasingParameter) animator.SetBool("Chasing", state == MonsterState.Chase && !Suspended);
+        // Feinte : même animation que les clones (ils courent toujours)
+        if (hasChasingParameter) animator.SetBool("Chasing", (state == MonsterState.Chase || state == MonsterState.Feint) && !Suspended);
         if (hasSurfaceParameter) animator.SetInteger("Surface", 0);
     }
 

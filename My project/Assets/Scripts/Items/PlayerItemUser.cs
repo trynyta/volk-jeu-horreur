@@ -74,7 +74,11 @@ public class PlayerItemUser : MonoBehaviour
                 break;
 
             case ItemType.LitCandle:
-                HUD.Message("Approche-toi d'un livre maudit et appuie sur E pour le brûler.");
+                HUD.Message("Approche-toi d'une photo posée sur son réceptacle et appuie sur E pour la brûler.");
+                break;
+
+            case ItemType.Photo:
+                HUD.Message($"Pose-la sur le réceptacle {FamilyPhoto.Of(item.member)} (E).");
                 break;
 
             case ItemType.WolfTrap:

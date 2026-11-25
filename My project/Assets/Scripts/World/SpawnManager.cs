@@ -6,7 +6,9 @@ using UnityEngine;
 /// - clés et codes : UNIQUEMENT dans les zones déjà ouvertes, donc jamais derrière leur propre porte ;
 ///   la clé / le code d'une zone n'apparaît que quand sa porte est atteignable et son prérequis ouvert
 ///   → le joueur n'est jamais bloqué ;
-/// - livres : 2 au départ, puis 1 par livre brûlé (étape 5 appelle SpawnBook), 6 au total ;
+/// - rituel du miroir : chaque photo de famille apparaît dans la pièce de la personne, avec son réceptacle,
+///   seulement quand cette pièce est ouverte ; 2 au départ, puis 1 par rituel accompli, 6 au total ;
+///   le socle du miroir est posé dès le début (salon) ;
 /// - coffres (normaux ou piégés) : quand une zone s'ouvre ;
 /// - bougies : dans les pièces fermées (endroits stratégiques) ; allumettes : départ + zones ouvertes ;
 /// - croix : de temps en temps, au hasard, en petit nombre.
@@ -31,11 +33,37 @@ public class SpawnManager : MonoBehaviour
     [SerializeField] private ItemData[] testStartInventory;
     [SerializeField] private ItemData crossItem;
 
-    [Header("Livres")]
-    [SerializeField] private int startBooks = 2;
+    [System.Serializable]
+    public class PhotoRoom
+    {
+        public FamilyMember member;
+        [Tooltip("Identifiant de la zone qui contient sa chambre (la photo n'apparaît que quand cette zone est ouverte)")]
+        public string zoneId;
+        [Tooltip("Chambre de la personne (nom du groupe de points d'apparition, ex. Chambre1). Vide = n'importe où dans la zone")]
+        public string room;
+    }
+
+    [Header("Rituel du miroir (essai, à revoir avec la map définitive)")]
+    [Tooltip("Chambre de chaque membre de la famille : sa photo et son réceptacle y apparaissent.")]
+    [SerializeField] private PhotoRoom[] photoRooms =
+    {
+        // Grands-parents : chambre 1 (ils dormaient ensemble)
+        new PhotoRoom { member = FamilyMember.GrandMere, zoneId = "Etage1", room = "Chambre1" },
+        new PhotoRoom { member = FamilyMember.GrandPere, zoneId = "Etage1", room = "Chambre1" },
+        // Parents : chambre 2
+        new PhotoRoom { member = FamilyMember.Mere, zoneId = "Etage1", room = "Chambre2" },
+        new PhotoRoom { member = FamilyMember.Pere, zoneId = "Etage1", room = "Chambre2" },
+        // Les 2 petites filles : chambre d'enfant (étage 2)
+        new PhotoRoom { member = FamilyMember.Fille1, zoneId = "Etage2", room = "ChambreEnfant" },
+        new PhotoRoom { member = FamilyMember.Fille2, zoneId = "Etage2", room = "ChambreEnfant" },
+    };
+    [Tooltip("Photos disponibles au départ")]
+    [SerializeField] private int startPhotos = 2;
+    [Tooltip("Zone du socle du miroir (posé dès le début)")]
+    [SerializeField] private string pedestalZoneId = "Salon";
+
+    [Header("Ancien système (livres) — plus utilisé")]
     [SerializeField] private int totalBooks = 6;
-    [Tooltip("Livres dehors (jardin, abri) en même temps, au maximum")]
-    [SerializeField] private int maxBooksOutside = 1;
     [Tooltip("Zones considérées comme « dehors »")]
     [SerializeField] private string[] outsideZoneIds = { "Jardin", "Abri" };
 
@@ -71,8 +99,14 @@ public class SpawnManager : MonoBehaviour
     }
 
     public readonly List<Record> Records = new List<Record>();
+    /// <summary>Photos de famille apparues (nom gardé de l'ancien système des livres).</summary>
     public int BooksSpawned { get; private set; }
+    public int PhotosSpawned => BooksSpawned;
     public int CrossesSpawned { get; private set; }
+    public MirrorPedestal Pedestal { get; private set; }
+
+    private readonly HashSet<FamilyMember> photosDone = new HashSet<FamilyMember>();
+    private int pendingPhotos;
 
     private ZoneManager zm;
     private Door[] doors;
@@ -113,10 +147,13 @@ public class SpawnManager : MonoBehaviour
         foreach (Zone z in zm.OpenZones) SpawnChests(z);
         for (int i = 0; i < matchesAtStart; i++) SpawnItemOpen(matchItem, "allumette");
         for (int i = 0; i < crossesAtStart; i++) SpawnCross();
-        // TEST : les livres déjà brûlés comptent comme déjà apparus (6 au total quand même)
+        // Rituel du miroir : socle dès le début, puis les premières photos.
+        // TEST : les rituels déjà accomplis comptent comme des photos déjà utilisées (6 au total quand même)
         int skipBooks = IsAutoTest() ? 0 : testStartBooksBurned;
-        BooksSpawned += skipBooks;
-        for (int i = 0; i < startBooks; i++) SpawnBook();
+        SpawnPedestal();
+        for (int i = 0; i < skipBooks; i++) MarkPhotoUsedForTest();
+        pendingPhotos = startPhotos;
+        TrySpawnPendingPhotos();
         ProvideUnlocks();
         ScheduleCross();
         Debug.Log($"[Spawn] Départ : {Records.Count} objets placés.");
@@ -171,6 +208,7 @@ public class SpawnManager : MonoBehaviour
         for (int i = 0; i < matchesPerOpenedZone; i++) SpawnItemOpen(matchItem, "allumette");
         if (Random.value < crossChancePerZone) SpawnCross();
         ProvideUnlocks();
+        TrySpawnPendingPhotos();   // une photo en attente peut apparaître dans la pièce qui vient de s'ouvrir
     }
 
     // ------------------------------------------------------------------ Clés et codes
@@ -248,19 +286,102 @@ public class SpawnManager : MonoBehaviour
 
     // ------------------------------------------------------------------ Livres, coffres, items
 
-    /// <summary>Fait apparaître un livre dans une zone ouverte (null si les 6 sont déjà apparus).</summary>
-    public Book SpawnBook()
+    // ------------------------------------------------------------------ Rituel du miroir
+
+    /// <summary>Un rituel vient d'être accompli : une nouvelle photo devient disponible.</summary>
+    public void OnRitualDone()
     {
-        if (BooksSpawned >= totalBooks) return null;
-        // Pas plus de maxBooksOutside livres dehors en même temps
-        bool outsideFull = BooksOutside() >= maxBooksOutside;
-        var (point, inZone) = FreeOpenPoint(z => !outsideFull || !IsOutside(z));
-        if (point == null) return null;
-        var b = Instantiate(bookPrefab, point.position + Vector3.up * .05f, Quaternion.Euler(0, Random.Range(0, 360f), 0));
+        pendingPhotos++;
+        TrySpawnPendingPhotos();
+    }
+
+    /// <summary>
+    /// Fait apparaître les photos en attente, chacune dans la pièce de la personne, avec son réceptacle.
+    /// Une photo dont la pièce est encore fermée attend que la pièce s'ouvre (le joueur n'est jamais bloqué).
+    /// La personne est tirée au hasard parmi celles dont la pièce est ouverte.
+    /// </summary>
+    private void TrySpawnPendingPhotos()
+    {
+        while (pendingPhotos > 0 && BooksSpawned < totalPhotos)
+        {
+            var candidates = new List<PhotoRoom>();
+            foreach (PhotoRoom pr in photoRooms)
+            {
+                if (pr == null || photosDone.Contains(pr.member)) continue;
+                Zone z = FindZone(pr.zoneId);
+                if (z != null && z.IsOpen) candidates.Add(pr);
+            }
+            if (candidates.Count == 0) return;   // attend qu'une pièce s'ouvre
+
+            PhotoRoom pick = candidates[Random.Range(0, candidates.Count)];
+            if (!SpawnPhoto(pick)) return;
+            pendingPhotos--;
+        }
+    }
+
+    private int totalPhotos => photoRooms != null ? Mathf.Min(photoRooms.Length, 6) : 0;
+
+    private bool SpawnPhoto(PhotoRoom pr)
+    {
+        Zone z = FindZone(pr.zoneId);
+        // D'abord dans la chambre de la personne, sinon ailleurs dans la même zone
+        Transform photoPoint = FreePointInRoom(z, pr.room) ?? FreePointIn(z);
+        Transform recPoint = FreePointInRoom(z, pr.room) ?? FreePointIn(z);
+        // Zone pleine : on se rabat sur une autre zone ouverte de la maison (jamais dehors)
+        if (photoPoint == null) photoPoint = FreeOpenPoint(oz => !IsOutside(oz)).Item1;
+        if (recPoint == null) recPoint = FreeOpenPoint(oz => !IsOutside(oz)).Item1;
+        if (photoPoint == null || recPoint == null) return false;
+
+        var photo = FamilyPhoto.CreatePickup(pr.member, photoPoint.position + Vector3.up * .05f,
+                                             Quaternion.Euler(0f, Random.Range(0f, 360f), 0f));
+        var rec = PhotoReceptacle.Create(pr.member, recPoint.position, Random.Range(0, 4) * 90f);
+        photosDone.Add(pr.member);
         BooksSpawned++;
-        b.name = "Livre_" + BooksSpawned;
-        Add("livre", null, inZone, b);
-        return b.GetComponent<Book>();
+        Add("photo", null, ZoneAt(photoPoint.position), photo.gameObject);
+        Add("receptacle", null, ZoneAt(recPoint.position), rec.gameObject);
+        return true;
+    }
+
+    /// <summary>TEST : une personne dont le rituel est déjà « fait » (pas de photo pour elle).</summary>
+    private void MarkPhotoUsedForTest()
+    {
+        foreach (PhotoRoom pr in photoRooms)
+        {
+            if (pr == null || photosDone.Contains(pr.member)) continue;
+            photosDone.Add(pr.member);
+            BooksSpawned++;
+            return;
+        }
+    }
+
+    private void SpawnPedestal()
+    {
+        Zone z = FindZone(pedestalZoneId);
+        Transform p = z != null ? FreePointIn(z) : null;
+        if (p == null) p = FreeOpenPoint(oz => !IsOutside(oz)).Item1;
+        if (p == null) { Debug.LogError("[Spawn] Aucun point pour le socle du miroir.", this); return; }
+        Pedestal = MirrorPedestal.Create(p.position, Random.Range(0, 4) * 90f, RitualManager.Instance != null ? RitualManager.Instance.ShardsToComplete : 6);
+        Add("socle", null, ZoneAt(p.position), Pedestal.gameObject);
+    }
+
+    /// <summary>Point libre dans une pièce précise de la zone (points rangés par pièce : PointsApparition/NomDeLaPiece).</summary>
+    private Transform FreePointInRoom(Zone z, string room)
+    {
+        if (z == null || string.IsNullOrEmpty(room)) return null;
+        var free = new List<Transform>();
+        foreach (Transform t in z.spawnPoints)
+            if (t != null && !used.Contains(t) && t.parent != null && t.parent.name == room) free.Add(t);
+        if (free.Count == 0) return null;
+        Transform pick = free[Random.Range(0, free.Count)];
+        used.Add(pick);
+        return pick;
+    }
+
+    private Zone FindZone(string id)
+    {
+        if (string.IsNullOrEmpty(id)) return null;
+        foreach (Zone z in zm.AllZones) if (z.zoneId == id) return z;
+        return null;
     }
 
     private void SpawnChests(Zone z)
@@ -299,12 +420,12 @@ public class SpawnManager : MonoBehaviour
 
     public bool IsOutside(Zone z) => z != null && System.Array.IndexOf(outsideZoneIds, z.zoneId) >= 0;
 
-    /// <summary>Livres pas encore brûlés posés dehors.</summary>
+    /// <summary>Photos posées dehors (jamais : elles sont toutes dans la maison).</summary>
     public int BooksOutside()
     {
         int n = 0;
         foreach (var r in Records)
-            if (r.what == "livre" && r.obj != null && IsOutside(r.inZone) && !r.obj.GetComponent<Book>().IsBurning) n++;
+            if (r.what == "photo" && r.obj != null && IsOutside(r.inZone)) n++;
         return n;
     }
 

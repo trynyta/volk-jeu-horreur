@@ -18,7 +18,9 @@ public enum Sfx
     // Maison (étape 10) — ajoutés à la fin pour ne pas décaler les sons existants
     TvStatic, BoardCreak, LightSwitch,
     // Signaux de danger — ajoutés à la fin
-    ChaseMusic
+    ChaseMusic,
+    // Voix du monstre et portes réalistes — ajoutés à la fin
+    MonsterVoice, DoorOpen, DoorClose
 }
 
 /// <summary>
@@ -42,7 +44,33 @@ public static class SoundSynth
             case Sfx.AmbientCreak: return 4;
             case Sfx.Impact: return 2;
             case Sfx.Land: return 2;
+            case Sfx.MonsterVoice: return 3;
+            case Sfx.DoorOpen: return 2;
+            case Sfx.DoorClose: return 2;
             default: return 1;
+        }
+    }
+
+    /// <summary>
+    /// Mixage : volume de chaque son par rapport au maximum (1 = plein volume).
+    /// Pour baisser ou monter un son du jeu, change simplement sa valeur ici.
+    /// </summary>
+    public static float Gain(Sfx id)
+    {
+        switch (id)
+        {
+            // Monstre : plus discret, on l'entend sans qu'il couvre tout
+            case Sfx.MonsterStep: return 0.6f;
+            case Sfx.MonsterBreath: return 0.5f;
+            case Sfx.MonsterGrowl: return 0.7f;
+            case Sfx.MonsterVoice: return 0.8f;
+            // Bruits « extérieurs » : pas secs et discrets, grincements à peine perceptibles
+            case Sfx.Footstep: return 0.5f;
+            case Sfx.Land: return 0.6f;
+            case Sfx.Jump: return 0.6f;
+            case Sfx.AmbientCreak: return 0.35f;
+            case Sfx.BoardCreak: return 0.6f;
+            default: return 1f;
         }
     }
 
@@ -56,7 +84,7 @@ public static class SoundSynth
 
         var rng = new System.Random(key * 7919 + 13);
         float[] data = Generate(id, rng);
-        Normalize(data, 0.9f);
+        Normalize(data, 0.9f * Gain(id));
 
         clip = AudioClip.Create($"{id}_{variant}", data.Length, 1, SampleRate, false);
         clip.SetData(data, 0);
@@ -102,6 +130,9 @@ public static class SoundSynth
             case Sfx.BoardCreak: return BoardCreak(r);
             case Sfx.LightSwitch: return Click(r);
             case Sfx.ChaseMusic: return ChaseMusic(r);
+            case Sfx.MonsterVoice: return MonsterVoice(r);
+            case Sfx.DoorOpen: return DoorOpen(r);
+            case Sfx.DoorClose: return DoorClose(r);
             default: return Buf(0.1f);
         }
     }
@@ -110,17 +141,18 @@ public static class SoundSynth
 
     private static float[] Footstep(System.Random r)
     {
-        float[] d = Buf(0.22f);
-        var body = new OnePole(500f + Rand(r) * 900f);
+        // Pas « secs » : court, presque pas de grave, aucune résonance
+        float[] d = Buf(0.12f);
+        var body = new OnePole(700f + Rand(r) * 900f);
         var scuff = Biquad.BandPass(1800f + Rand(r) * 1500f, 1.2f);
-        float thumpF = 65f + Rand(r) * 40f;
+        float thumpF = 85f + Rand(r) * 40f;
         for (int i = 0; i < d.Length; i++)
         {
             float t = T(i);
             float n = N(r);
-            d[i] = (body.Lp(n) * 3f * Mathf.Exp(-t * 30f)
-                    + scuff.Process(n) * 0.5f * Mathf.Exp(-t * 60f)
-                    + Mathf.Sin(TwoPi * thumpF * t) * 0.8f * Mathf.Exp(-t * 45f)) * Attack(t, 0.0025f);
+            d[i] = (body.Lp(n) * 3f * Mathf.Exp(-t * 70f)
+                    + scuff.Process(n) * 0.5f * Mathf.Exp(-t * 110f)
+                    + Mathf.Sin(TwoPi * thumpF * t) * 0.2f * Mathf.Exp(-t * 90f)) * Attack(t, 0.002f);
         }
         return d;
     }
@@ -255,6 +287,83 @@ public static class SoundSynth
             d[i] += (Mathf.Sin(TwoPi * 110f * t) * Mathf.Exp(-t * 20f) + lp.Lp(N(r)) * 2.5f * Mathf.Exp(-t * 30f))
                     * 1.5f * Attack(t, 0.002f);
         }
+        return d;
+    }
+
+    /// <summary>Petit « clac » sec du loquet / de la poignée, ajouté au son à partir de t0 (secondes).</summary>
+    private static void Latch(float[] d, float t0, System.Random r, float amp)
+    {
+        var lp = new OnePole(1800f);
+        float tone = 2300f + Rand(r) * 700f;
+        int s0 = (int)(t0 * SampleRate);
+        for (int i = s0; i < d.Length; i++)
+        {
+            float t = (i - s0) / (float)SampleRate;
+            if (t > 0.08f) break;
+            float n = N(r);
+            float hp = n - lp.Lp(n);
+            d[i] += (hp * Mathf.Exp(-t * 350f) * 1.2f
+                     + Mathf.Sin(TwoPi * tone * t) * 0.4f * Mathf.Exp(-t * 450f)
+                     + Mathf.Sin(TwoPi * 180f * t) * 0.3f * Mathf.Exp(-t * 120f)) * amp;
+        }
+    }
+
+    /// <summary>
+    /// Porte qui s'ouvre : clac de la poignée, courant d'air sur le bois et un grincement
+    /// de gond très discret (quelques % du volume total).
+    /// </summary>
+    private static float[] DoorOpen(System.Random r)
+    {
+        const float len = 0.9f;
+        float[] d = Buf(len);
+
+        Latch(d, 0f, r, 1f);
+        Latch(d, 0.045f, r, 0.35f);
+
+        var air = Biquad.BandPass(350f + Rand(r) * 150f, 0.9f);
+        var wood = new OnePole(200f);
+        for (int i = (int)(0.06f * SampleRate); i < d.Length; i++)
+        {
+            float t = T(i) - 0.06f;
+            float k = t / 0.8f;
+            float n = N(r);
+            d[i] += air.Process(n) * Bell(k) * 0.9f + wood.Lp(n) * Bell(k) * 0.6f;
+        }
+
+        // Gond : très léger, grave et court
+        Creak(d, (int)(0.1f * SampleRate), (int)(0.55f * SampleRate), r,
+              36f + Rand(r) * 8f, 10f, 620f + Rand(r) * 120f, 10f, 14f, t => Bell(t / 0.55f));
+        return d;
+    }
+
+    /// <summary>Porte qui se ferme : courant d'air, claquement sourd du bois, puis le loquet.</summary>
+    private static float[] DoorClose(System.Random r)
+    {
+        const float len = 0.8f;
+        float[] d = Buf(len);
+
+        var air = Biquad.BandPass(400f, 0.9f);
+        for (int i = 0; i < (int)(0.3f * SampleRate); i++)
+        {
+            float k = T(i) / 0.3f;
+            d[i] += air.Process(N(r)) * Bell(k) * Mathf.Lerp(0.5f, 1f, k);
+        }
+
+        // Choc du battant dans l'encadrement : grave et court
+        var lp = new OnePole(550f);
+        float f = 62f + Rand(r) * 15f;
+        int impact = (int)(0.3f * SampleRate);
+        for (int i = impact; i < d.Length; i++)
+        {
+            float t = (i - impact) / (float)SampleRate;
+            d[i] += (Mathf.Sin(TwoPi * f * t) * 1.3f * Mathf.Exp(-t * 28f)
+                     + lp.Lp(N(r)) * 4f * Mathf.Exp(-t * 45f)) * Attack(t, 0.001f);
+        }
+        Latch(d, 0.3f, r, 0.8f);
+
+        // Léger grincement juste avant la fermeture
+        Creak(d, (int)(0.04f * SampleRate), (int)(0.25f * SampleRate), r,
+              30f, 8f, 600f, 10f, 10f, t => Bell(t / 0.25f));
         return d;
     }
 
@@ -433,6 +542,74 @@ public static class SoundSynth
             d[i] = inhale.Process(n) * a * 0.6f + exhale.Process(n) * b;
         }
         Growl(d, (int)(1.5f * SampleRate), (int)(1.6f * SampleRate), r, 55f, 0f, t => Bell(t / 1.6f) * 0.15f);
+        return d;
+    }
+
+    /// <summary>
+    /// Voix du monstre : murmure rauque et grave, qui glisse lentement entre deux voyelles
+    /// (comme « ouuuaaah... »), doublé d'une seconde voix légèrement fausse.
+    /// </summary>
+    private static float[] MonsterVoice(System.Random r)
+    {
+        const float len = 3f;
+        float[] d = Buf(len);
+
+        // Voyelles (formants F1, F2) : ou, o, a, è, i
+        float[][] vowels =
+        {
+            new[] { 300f, 700f }, new[] { 420f, 800f }, new[] { 750f, 1200f },
+            new[] { 550f, 1800f }, new[] { 300f, 2200f }
+        };
+        float[] v0 = vowels[r.Next(vowels.Length)];
+        float[] v1 = vowels[r.Next(vowels.Length)];
+        float[] v2 = vowels[r.Next(vowels.Length)];
+
+        var f1 = Biquad.BandPass(v0[0], 5f);
+        var f2 = Biquad.BandPass(v0[1], 7f);
+        var f1b = Biquad.BandPass(v0[0] * 0.9f, 5f);
+        var f2b = Biquad.BandPass(v0[1] * 0.9f, 7f);
+
+        float baseF = 78f + Rand(r) * 22f;
+        float seed = Rand(r) * 6f;
+        float jitter = 0f;
+        float p1 = 0f, p2 = 0f;
+
+        for (int i = 0; i < d.Length; i++)
+        {
+            float t = T(i);
+            float k = t / len;
+
+            // Passage doux d'une voyelle à l'autre
+            float a = k < 0.5f ? k * 2f : (k - 0.5f) * 2f;
+            a = a * a * (3f - 2f * a);
+            float[] from = k < 0.5f ? v0 : v1;
+            float[] to = k < 0.5f ? v1 : v2;
+            if (i % 32 == 0)
+            {
+                float F1 = Mathf.Lerp(from[0], to[0], a);
+                float F2 = Mathf.Lerp(from[1], to[1], a);
+                f1.SetBandPass(F1, 5f);
+                f2.SetBandPass(F2, 7f);
+                f1b.SetBandPass(F1 * 0.9f, 5f);
+                f2b.SetBandPass(F2 * 0.9f, 7f);
+            }
+
+            // Hauteur qui tremble et descend, avec un peu de hasard : voix qui n'est « pas humaine »
+            jitter = jitter * 0.995f + N(r) * 0.004f;
+            float f = (baseF - 14f * k) * (1f + 0.05f * Mathf.Sin(TwoPi * 4.7f * t + seed) + jitter);
+            p1 = Wrap(p1 + f / SampleRate);
+            p2 = Wrap(p2 + f * 1.485f / SampleRate);   // seconde voix presque une quinte : dissonante
+            float breathy = N(r);
+            float x = (2f * p1 - 1f) * 0.5f + breathy * 0.7f;
+            float x2 = (2f * p2 - 1f) * 0.35f + breathy * 0.5f;
+
+            float s = f1.Process(x) + f2.Process(x) * 0.7f
+                      + (f1b.Process(x2) + f2b.Process(x2) * 0.7f) * 0.5f;
+
+            float syllables = 0.7f + 0.3f * Mathf.Sin(TwoPi * 2.2f * t + seed);
+            float env = Mathf.Pow(Bell(k), 0.6f) * syllables;
+            d[i] = Tanh(s * 1.6f) * env;
+        }
         return d;
     }
 

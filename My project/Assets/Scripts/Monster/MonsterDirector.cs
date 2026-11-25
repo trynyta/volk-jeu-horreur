@@ -124,7 +124,18 @@ public class MonsterDirector : MonoBehaviour
         return Current;
     }
 
-    /// <summary>Victoire : le monstre s'effondre, au sol et immobile, quelque part dans la maison (loin du joueur).</summary>
+    /// <summary>Victoire par le reflet : le monstre tombe là où il est (posé sur le sol le plus proche).</summary>
+    public void DefeatMonsterAt(Monster m)
+    {
+        if (m == null) { DefeatMonster(); return; }
+        Vector3 pos = m.transform.position;
+        // Au mur ou au plafond : il retombe sur le sol le plus proche
+        if (NavMesh.SamplePosition(pos, out NavMeshHit hit, 4f, NavMesh.AllAreas)) pos = hit.position;
+        m.Defeat(pos);
+        Debug.Log($"[Monstre] A vu son reflet : vaincu, au sol en {pos}");
+    }
+
+    /// <summary>Victoire (tests) : le monstre s'effondre, au sol et immobile, quelque part dans la maison (loin du joueur).</summary>
     public void DefeatMonster()
     {
         if (Current == null) Spawn();
