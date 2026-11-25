@@ -37,8 +37,12 @@ public class MonsterImportSetup : AssetPostprocessor
         if (!assetPath.StartsWith("Assets/Monster/Textures/")) return;
         var ti = (TextureImporter)assetImporter;
         ti.maxTextureSize = 4096;
-        if (assetPath.EndsWith("Monster_Normal.png")) ti.textureType = TextureImporterType.NormalMap;
-        if (assetPath.EndsWith("Monster_Roughness.png") || assetPath.EndsWith("Monster_MetallicSmoothness.png"))
+        // Textures exportées par Blender/export_monster_unity.py : Monster_<Matériau>_<fichier>
+        string file = System.IO.Path.GetFileNameWithoutExtension(assetPath).ToLowerInvariant();
+        if (file.Contains("normal") || file.EndsWith("_n") || file.EndsWith(" nor"))
+            ti.textureType = TextureImporterType.NormalMap;
+        else if (file.Contains("roughness") || file.Contains("metallic") || file.Contains("ambientocclusion")
+                 || file.EndsWith("_ao") || file.EndsWith("_r") || file.Contains("smooth"))
             ti.sRGBTexture = false;
     }
 
