@@ -26,6 +26,10 @@ public static partial class WorldBlockoutBuilder
     const float HX = 10f, HZ = 7f; // demi-emprise de la maison (20 m x 14 m)
     const float CAGE_Z = -5.2f;    // mur + porte des cages d'escalier (1re marche à z = -4.4)
     const float SP_DOOR_CLEARANCE = 1.6f; // pas de point d'apparition à moins de 1,6 m d'une porte
+    const float GARDEN = 18f;      // demi-taille du jardin (consigne 25/11/2026 : réduit de plus de 75 %)
+    const float ABRI_DX = 10f;     // décalage de l'abri vers la maison (jardin réduit)
+    const float GATE_N_X = 6f;     // portail arrière (condamné)
+    static readonly Vector3 CAMPFIRE_POS = new Vector3(5f, 0f, -12.5f); // feu de camp, partie A (départ)
 
     static readonly Dictionary<string, Material> mats = new Dictionary<string, Material>();
     static readonly Dictionary<string, Transform> zones = new Dictionary<string, Transform>();
@@ -67,7 +71,7 @@ public static partial class WorldBlockoutBuilder
     public static void Build()
     {
         if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
-        mats.Clear(); zones.Clear(); doorRecords.Clear(); spawnPos.Clear();
+        mats.Clear(); zones.Clear(); doorRecords.Clear(); spawnPos.Clear(); wallDeco.Clear(); modelSizes.Clear();
         if (ItemAssetsBuilder.World("Coffre") == null) ItemAssetsBuilder.Build();
 
         var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
@@ -93,13 +97,17 @@ public static partial class WorldBlockoutBuilder
         BuildHidingSpots();
         BuildFurniture();
         BuildManualSwitches();
-        BuildRoomFurniture();   // pièces meublées (WorldBlockoutBuilder.Decor.cs)
+        EnsureSwitches();       // chaque pièce a son interrupteur
+
+        BuildDeco();            // fenêtres condamnées
+        BuildMirrors();         // miroirs (avant les meubles : rien ne les cache)
+        BuildFuseBox();         // fusible du sous-sol (WorldBlockoutBuilder.Amenagement.cs)
+        BuildRoomFurniture();   // pièces meublées de façon cohérente (WorldBlockoutBuilder.Amenagement.cs)
         BuildGardenDecor();     // jardin complet
         WireSwitches();
         BuildTv();
         BuildCreakyBoards();
-        BuildDeco();
-        BuildMirrors();
+        BuildTags();            // tags d'enfant sur les murs
         SetupZonesAndDoors();
         BuildTestPlayer();
         PropsDressing.Dress();  // modèles Blender à la place des cubes de décor (PropsDressing.cs)
@@ -174,7 +182,8 @@ public static partial class WorldBlockoutBuilder
         RenderSettings.sun = l;
         RenderSettings.skybox = null;
         RenderSettings.ambientMode = AmbientMode.Flat;
-        RenderSettings.ambientLight = new Color(.018f, .022f, .035f); // très sombre de base
+        // Consigne 25/11/2026 : on doit voir un minimum même sans lumière allumée
+        RenderSettings.ambientLight = new Color(.07f, .08f, .11f);
         RenderSettings.fog = true;
         RenderSettings.fogMode = FogMode.ExponentialSquared;
         RenderSettings.fogDensity = .03f;
@@ -289,7 +298,8 @@ public static partial class WorldBlockoutBuilder
     static void BuildGarden()
     {
         var env = Group(zones["Jardin"], "Environnement");
-        const float G = 40f;
+        // Consigne 25/11/2026 : jardin réduit (80x80 m -> 36x36 m, soit -80 %), 2 parties séparées.
+        const float G = GARDEN;
         float hx = HX + EXT / 2f, hz = HZ + EXT / 2f;
 
         // Terrain avec un trou à l'emprise de la maison (pour le sous-sol)
@@ -298,22 +308,31 @@ public static partial class WorldBlockoutBuilder
         BoxMM(terrain, "Sol_Nord", new Vector3(-G, -.3f, hz), new Vector3(G, 0, G), "Herbe");
         BoxMM(terrain, "Sol_Ouest", new Vector3(-G, -.3f, -hz), new Vector3(-hx, 0, hz), "Herbe");
         BoxMM(terrain, "Sol_Est", new Vector3(hx, -.3f, -hz), new Vector3(G, 0, hz), "Herbe");
-        BoxMM(env, "Chemin", new Vector3(-.8f, 0, -37f), new Vector3(.8f, .03f, -hz), "Chemin");
+        BoxMM(env, "Chemin", new Vector3(-.8f, 0, -G + 2f), new Vector3(.8f, .03f, -hz), "Chemin");
 
         // Clôture fermée (portail condamné) : le joueur ne quitte pas la propriété
         var clo = Group(env, "Cloture");
         float c = G - .5f;
         // Devant : palissade en bois ; côtés et arrière : grillage. Ouvertures fermées par des portails (Decor).
-        Wall(clo, "Cloture_Sud", true, -c, -c, c, 0, 1.8f, .3f, "Cloture", Door(0, 3f));
-        Wall(clo, "Cloture_Nord", true, c, -c, c, 0, 1.8f, .05f, "Grillage", Door(12f, 3f));
-        Wall(clo, "Cloture_Ouest", false, -c, -c, c, 0, 1.8f, .05f, "Grillage");
-        Wall(clo, "Cloture_Est", false, c, -c, c, 0, 1.8f, .05f, "Grillage", Door(0f, 2.4f));
+        Wall(clo, "Cloture_Sud", true, -c, -c, c, 0, 2.6f, .3f, "Cloture", Door(0, 3f));
+        Wall(clo, "Cloture_Nord", true, c, -c, c, 0, 2.6f, .05f, "Grillage", Door(GATE_N_X, 3f));
+        Wall(clo, "Cloture_Ouest", false, -c, -c, c, 0, 2.6f, .05f, "Grillage");
+        Wall(clo, "Cloture_Est", false, c, -c, c, 0, 2.6f, .05f, "Grillage", Door(0f, 2.4f));
+
+        // Palissades infranchissables (consigne 25/11/2026) : impossible de faire le tour de la maison.
+        // Partie A (devant, départ) : accès par la porte d'entrée. Partie B (côté est) : accès par la porte de la cuisine.
+        // Le reste (ouest, arrière) est fermé ; A et B ne communiquent pas.
+        var bar = Group(env, "Palissades");
+        Wall(bar, "Palissade_Ouest", true, -hz - .15f, -c, -hx, 0, 3f, .3f, "Cloture");
+        Wall(bar, "Palissade_AB", true, -hz - .15f, hx, c, 0, 3f, .3f, "Cloture");
+        Wall(bar, "Palissade_Nord", false, hx + .15f, hz, c, 0, 3f, .3f, "Cloture");
+        Wall(bar, "Palissade_NordOuest", false, -hx - .15f, -hz, hz, 0, 3f, .3f, "Cloture");
+        Wall(bar, "Palissade_Arriere", true, hz + .15f, -c, hx, 0, 3f, .3f, "Cloture");
 
         // Arbres
         var arbres = Group(env, "Arbres");
-        var pos = new[] { new Vector2(-30, -30), new Vector2(-15, -32), new Vector2(15, -30), new Vector2(28, -25),
-            new Vector2(-33, -5), new Vector2(-28, 15), new Vector2(-12, 25), new Vector2(5, 30), new Vector2(22, 22),
-            new Vector2(33, 5), new Vector2(30, -10), new Vector2(-14, -22), new Vector2(18, -15), new Vector2(-8, -27) };
+        var pos = new[] { new Vector2(-15, -16), new Vector2(15, -16), new Vector2(-6, 13), new Vector2(-13, 4),
+            new Vector2(16, 14), new Vector2(6, 15) };
         for (int i = 0; i < pos.Length; i++)
         {
             var t = new GameObject("Arbre_" + (i + 1).ToString("00")).transform;
@@ -334,14 +353,15 @@ public static partial class WorldBlockoutBuilder
 
         // Abri de jardin (4 x 3 m), porte côté est
         var abri = Group(env, "Abri");
-        Wall(abri, "Mur_Ouest", false, -26f, -15.5f, -12.5f, 0, 2.5f, INT, "Bois");
-        Wall(abri, "Mur_Est", false, -22f, -15.5f, -12.5f, 0, 2.5f, INT, "Bois", Door(-14f, 1f));
-        Wall(abri, "Mur_Sud", true, -15.5f, -26f, -22f, 0, 2.5f, INT, "Bois");
-        Wall(abri, "Mur_Nord", true, -12.5f, -26f, -22f, 0, 2.5f, INT, "Bois");
-        Box(abri, "Toit", new Vector3(-24f, 2.6f, -14f), new Vector3(4.4f, .2f, 3.4f), "Toit");
+        float ax = ABRI_DX;
+        Wall(abri, "Mur_Ouest", false, -26f + ax, -15.5f, -12.5f, 0, 2.5f, INT, "Bois");
+        Wall(abri, "Mur_Est", false, -22f + ax, -15.5f, -12.5f, 0, 2.5f, INT, "Bois", Door(-14f, 1f));
+        Wall(abri, "Mur_Sud", true, -15.5f, -26f + ax, -22f + ax, 0, 2.5f, INT, "Bois");
+        Wall(abri, "Mur_Nord", true, -12.5f, -26f + ax, -22f + ax, 0, 2.5f, INT, "Bois");
+        Box(abri, "Toit", new Vector3(-24f + ax, 2.6f, -14f), new Vector3(4.4f, .2f, 3.4f), "Toit");
 
         // Point d'apparition du joueur
-        var ps = Empty(zones["Jardin"], "PlayerSpawn", new Vector3(0, .05f, -33f), "sv_label_3");
+        var ps = Empty(zones["Jardin"], "PlayerSpawn", new Vector3(0, .05f, -G + 3f), "sv_label_3");
         ps.transform.rotation = Quaternion.identity; // regarde la maison (+Z)
         ps.transform.SetAsFirstSibling();
     }
@@ -500,7 +520,7 @@ public static partial class WorldBlockoutBuilder
             // Sous-sol
             D("Porte_Cave_vers_Chaufferie", "SousSol", "Chaufferie", -2f, 0f, Y_SS, false, -1),
             // Jardin
-            D("Porte_Jardin_vers_Abri", "Jardin", "Abri", -22f, -14f, 0f, false, -1, 1f),
+            D("Porte_Jardin_vers_Abri", "Jardin", "Abri", -22f + ABRI_DX, -14f, 0f, false, -1, 1f),
         };
         foreach (var d in doors) MakeDoor(d);
     }
@@ -559,7 +579,7 @@ public static partial class WorldBlockoutBuilder
 
     static Room[] Rooms() => new[]
     {
-        new Room("Jardin", "Abri", -26f, -15.5f, -22f, -12.5f, 0f, V(-23f, -13.2f), V(-23f, -14.8f)),
+        new Room("Jardin", "Abri", -26f + ABRI_DX, -15.5f, -22f + ABRI_DX, -12.5f, 0f, V(-23f + ABRI_DX, -13.2f), V(-23f + ABRI_DX, -14.8f)),
         new Room("Entree", "Entree", -2.5f, -7f, 2.5f, 1f, Y_RDC, V(-1.5f, -5.8f), V(1.5f, -6f), V(-1.5f, -.3f), V(0f, -3f)),
         new Room("Salon", "Salon", -10f, -7f, -2.5f, 1f, Y_RDC),
         new Room("Cuisine", "Cuisine", 2.5f, -7f, 10f, 1f, Y_RDC),
@@ -588,21 +608,7 @@ public static partial class WorldBlockoutBuilder
             float ceil = r.piece == "Abri" ? 2.4f : 2.6f;
 
             // Lumière faible de la pièce, éteinte au départ (interrupteur)
-            var lt = Empty(Group(zone, "Lumieres"), "Lumiere_" + r.piece, new Vector3(cx, r.y + ceil, cz));
-            var l = lt.AddComponent<Light>();
-            l.type = LightType.Point;
-            l.color = new Color(1f, .8f, .55f);
-            // Allumée : on y voit nettement mieux (vieille ampoule chaude, un peu faible)
-            l.intensity = 2.2f;
-            l.range = Mathf.Max(r.x1 - r.x0, r.z1 - r.z0) * .95f;
-            l.shadows = LightShadows.Soft;
-            l.enabled = false;
-            var bulb = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-            bulb.name = "Ampoule";
-            bulb.transform.SetParent(lt.transform, false);
-            bulb.transform.localScale = Vector3.one * .15f;
-            bulb.GetComponent<Renderer>().sharedMaterial = mats["Ampoule"];
-            Object.DestroyImmediate(bulb.GetComponent<Collider>());
+            BuildRoomLight(r, zone, cx, cz, ceil);
 
             // Points d'apparition (livres, codes, croix, coffres...)
             var pts = r.spawns != null && r.spawns.Length > 0 ? r.spawns : new[]
@@ -636,7 +642,8 @@ public static partial class WorldBlockoutBuilder
 
         // Points d'apparition extérieurs du jardin
         var js = Group(Group(zones["Jardin"], "PointsApparition"), "Jardin");
-        var g = new[] { V(-12, -20), V(12, -20), V(25, 0), V(-25, 0), V(0, 20), V(15, 15), V(-15, 10), V(20, -30) };
+        // Partie A (devant) et partie B (côté est, porte de la cuisine)
+        var g = new[] { V(-7, -11), V(10, -15), V(-4, -16), V(14, -3), V(14, 6), V(14, 14) };
         for (int i = 0; i < g.Length; i++)
         {
             string n = "SP_Jardin_" + (i + 1).ToString("00");
@@ -644,6 +651,118 @@ public static partial class WorldBlockoutBuilder
             Empty(js, n, p, "sv_icon_dot3_pix16_gizmo");
             spawnPos[n] = p;
         }
+    }
+
+    // Éclairage réaliste d'une pièce (consigne 25/11/2026 : « on ne voit qu'un point de lumière ») :
+    // - un luminaire au plafond (modèle Blender Lustre / Ampoule nue / Applique) avec une ampoule lumineuse ;
+    // - la lumière principale juste sous l'ampoule, chaude (≈ 2700 K), ombres douces, portée sur toute la pièce ;
+    // - une lumière de remplissage sans ombre (simule la lumière renvoyée par les murs et le plafond),
+    //   sinon tout ce qui n'est pas en face de l'ampoule reste noir ;
+    // - un halo au plafond au-dessus de l'ampoule (le plafond s'éclaire comme dans la réalité).
+    // Toutes ces lumières sont enfants de Lumiere_<pièce> : l'interrupteur les allume ensemble.
+    static void BuildRoomLight(Room r, Transform zone, float cx, float cz, float ceil)
+    {
+        float w = r.x1 - r.x0, d = r.z1 - r.z0, diag = Mathf.Sqrt(w * w + d * d);
+        bool cellar = r.y < 0f || r.piece == "Abri" || r.piece == "Cellier" || r.piece == "Debarras" || r.piece == "Placard";
+        bool grand = r.piece == "Salon" || r.piece == "SalleAManger" || r.piece == "Chambre1" || r.piece == "Chambre2";
+        string fixture = cellar ? "Eclairage/Ampoule_Nue" : grand ? "Eclairage/Lustre" : "Eclairage/Ampoule_Nue";
+        var fs = ModelSize(fixture) ?? new Vector3(.3f, .5f, .3f);
+        float drop = Mathf.Min(fs.y, .9f);                              // hauteur du luminaire sous le plafond
+        float bulbY = r.y + ceil - drop * .8f;
+
+        var lt = Empty(Group(zone, "Lumieres"), "Lumiere_" + r.piece, new Vector3(cx, bulbY - .05f, cz));
+        var l = lt.AddComponent<Light>();
+        l.type = LightType.Point;
+        l.color = cellar ? new Color(1f, .74f, .45f) : new Color(1f, .78f, .52f);
+        l.intensity = cellar ? 6f : 7f;
+        l.range = diag * .95f;
+        l.shadows = LightShadows.Soft;
+        l.shadowStrength = .9f;
+        l.shadowNearPlane = .2f;
+        l.enabled = false;
+
+        // Remplissage (lumière renvoyée) : grande portée, faible, sans ombre
+        var fill = new GameObject("Remplissage").AddComponent<Light>();
+        fill.transform.SetParent(lt.transform, false);
+        fill.transform.position = new Vector3(cx, r.y + 1.1f, cz);
+        fill.type = LightType.Point; fill.color = new Color(.95f, .72f, .5f);
+        fill.intensity = 2.2f; fill.range = diag * 1.15f; fill.shadows = LightShadows.None;
+
+        // Halo du plafond (petite lumière tournée vers le haut)
+        var up = new GameObject("HaloPlafond").AddComponent<Light>();
+        up.transform.SetParent(lt.transform, false);
+        up.transform.position = new Vector3(cx, bulbY + .05f, cz);
+        up.transform.rotation = Quaternion.LookRotation(Vector3.up);
+        up.type = LightType.Spot; up.spotAngle = 150f; up.innerSpotAngle = 60f;
+        up.color = l.color; up.intensity = 2.5f; up.range = drop + 1.2f; up.shadows = LightShadows.None;
+
+        // Luminaire (cube remplacé par le modèle Blender) + ampoule incandescente
+        var fixtureCube = Box(lt.transform, "P_" + fixture.Replace('/', '-'), Vector3.zero, fs, "Metal", false);
+        fixtureCube.transform.position = new Vector3(cx, r.y + ceil - fs.y / 2f - .01f, cz);
+        var bulb = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+        bulb.name = "Ampoule";
+        bulb.transform.SetParent(lt.transform, false);
+        bulb.transform.position = new Vector3(cx, bulbY, cz);
+        bulb.transform.localScale = new Vector3(.07f, .09f, .07f);
+        bulb.GetComponent<Renderer>().sharedMaterial = mats["Ampoule"];
+        bulb.GetComponent<Renderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        Object.DestroyImmediate(bulb.GetComponent<Collider>());
+
+        // Grandes pièces : appliques murales en plus (posées sur des murs pleins, pas de fenêtre)
+        int sconces = r.piece == "Salon" || r.piece == "SalleAManger" || r.piece == "Grenier" || r.piece == "ChambreEnfant" || r.piece == "Cave" ? 2 : 0;
+        var asz = ModelSize("Eclairage/Applique");
+        var rng = new System.Random(r.piece.GetHashCode());
+        Physics.SyncTransforms();
+        for (int i = 0; i < sconces && asz != null; i++)
+        {
+            if (!TryWallSpot(r, asz.Value, 1.85f, rng, out var c, out var yaw)) continue;
+            var a = Box(lt.transform, "P_Eclairage-Applique", Vector3.zero, asz.Value, "Metal", false);
+            a.transform.SetPositionAndRotation(c, Quaternion.Euler(0, yaw, 0));
+            var al = new GameObject("Applique_Lumiere").AddComponent<Light>();
+            al.transform.SetParent(lt.transform, false);
+            al.transform.position = c + Quaternion.Euler(0, yaw, 0) * Vector3.forward * (asz.Value.z / 2f + .12f);
+            al.type = LightType.Point; al.color = new Color(1f, .7f, .45f); al.intensity = 2.4f; al.range = 3.8f;
+            al.shadows = LightShadows.None;
+            var g = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            g.name = "Ampoule_Applique";
+            g.transform.SetParent(lt.transform, false);
+            g.transform.position = al.transform.position;
+            g.transform.localScale = Vector3.one * .06f;
+            g.GetComponent<Renderer>().sharedMaterial = mats["Ampoule"];
+            Object.DestroyImmediate(g.GetComponent<Collider>());
+        }
+    }
+
+    // Chaque pièce doit avoir un interrupteur (consigne 25/11/2026) : on en ajoute un là où il manque,
+    // sur un mur plein près d'une porte de la pièce.
+    static void EnsureSwitches()
+    {
+        Physics.SyncTransforms();
+        var have = new HashSet<string>();
+        foreach (var t in Object.FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            if (t.name.StartsWith("Interrupteur_")) have.Add(t.name.Substring("Interrupteur_".Length));
+        int added = 0;
+        foreach (var r in Rooms())
+        {
+            if (have.Contains(r.piece)) continue;
+            // à côté d'une porte qui donne dans la pièce, sinon sur n'importe quel mur plein
+            var rng = new System.Random(r.piece.GetHashCode());
+            Vector3 best = Vector3.zero; float bestYaw = 0f; float bestD = float.MaxValue; bool found = false;
+            for (int k = 0; k < 25; k++)
+            {
+                if (!TryWallSpot(r, new Vector3(.1f, .14f, .03f), 1.2f, rng, out var c, out var yaw)) continue;
+                wallDeco.RemoveAt(wallDeco.Count - 1);
+                float dd = float.MaxValue;
+                foreach (var (dgo, _, _) in doorRecords)
+                    if (Mathf.Abs(dgo.transform.position.y - r.y) < 1.5f) dd = Mathf.Min(dd, Vector3.Distance(dgo.transform.position, c));
+                if (dd < 1.1f) continue;
+                if (dd < bestD) { bestD = dd; best = c; bestYaw = yaw; found = true; }
+            }
+            if (!found) { Debug.LogWarning("[Blockout] Pas de place pour l'interrupteur de " + r.piece); continue; }
+            Switch(r.zone, r.piece, best, bestYaw);
+            added++;
+        }
+        Debug.Log($"[Blockout] Interrupteurs ajoutés : {added}.");
     }
 
     // ---------------------------------------------------------------- Cachettes (placeholders)
@@ -680,7 +799,7 @@ public static partial class WorldBlockoutBuilder
     static void BuildHidingSpots()
     {
         const float AX = HX - EXT / 2f - .32f; // armoire contre mur extérieur ouest/est
-        Armoire("Jardin", "Abri", -25.55f, 0f, -14f, 90f);
+        Armoire("Jardin", "Abri", -25.55f + ABRI_DX, 0f, -14f, 90f);
         Armoire("Salon", "Salon", -AX, Y_RDC, -.2f, 90f);
         Armoire("SalleAManger", "SalleAManger", -AX, Y_RDC, 5f, 90f);
         Armoire("Cuisine", "Cuisine", 5.2f, Y_RDC, 1f - INT / 2f - .32f, 180f);
@@ -958,9 +1077,8 @@ public static partial class WorldBlockoutBuilder
             ("Etage1", new Vector3(-6f, Y_E1 + 1.6f, inner), true),
             ("Etage2", new Vector3(6f, Y_E2 + 1.6f, inner), true),
         };
-        int i = 0;
-        foreach (var (zone, pos, alongX) in paintings)
-            Box(Group(zones[zone], "Mobilier"), "PH_Tableau_" + (++i), pos, alongX ? new Vector3(.7f, .9f, .04f) : new Vector3(.04f, .9f, .7f), "Tableau", false);
+        // (les tableaux sont maintenant posés par l'aménagement des pièces, sur des murs pleins)
+        _ = paintings;
 
         // Fenêtres condamnées par des planches (côté intérieur)
         float innerX = HX - EXT / 2f - .03f;
@@ -1003,6 +1121,16 @@ public static partial class WorldBlockoutBuilder
             ("Etage1", "SalleDeBain", new Vector3(.7f, Y_E1 + 1.5f, inner), 0f),
             ("Etage1", "Chambre2", new Vector3(innerX, Y_E1 + 1.5f, -3f), 90f),
             ("Etage2", "ChambreEnfant", new Vector3(innerX, Y_E2 + 1.5f, -4f), 90f),
+            // Consigne 25/11/2026 : assez de miroirs pour tromper le joueur régulièrement
+            ("Entree", "Entree", new Vector3(-1.6f, Y_RDC + 1.5f, -inner), 180f),
+            ("Salon", "Salon2", new Vector3(-7f, Y_RDC + 1.5f, -inner), 180f),
+            ("Cuisine", "Cuisine", new Vector3(innerX, Y_RDC + 1.5f, -5.8f), 90f),
+            ("SalleAManger", "SalleAManger2", new Vector3(-innerX, Y_RDC + 1.5f, 4f), -90f),
+            ("Etage1", "Palier1", new Vector3(-1.4f, Y_E1 + 1.5f, -inner), 180f),
+            ("Etage1", "Chambre3", new Vector3(-innerX, Y_E1 + 1.5f, 4f), -90f),
+            ("Etage2", "Palier2", new Vector3(1.4f, Y_E2 + 1.5f, -inner), 180f),
+            ("Etage2", "Grenier", new Vector3(-innerX, Y_E2 + 1.5f, 2.5f), -90f),
+            ("SousSol", "Cave", new Vector3(innerX, Y_SS + 1.5f, -3f), 90f),
         };
         foreach (var (zone, piece, pos, rotY) in mirrors)
         {
@@ -1010,7 +1138,9 @@ public static partial class WorldBlockoutBuilder
             root.SetParent(Group(zones[zone], "Mobilier"), false);
             root.SetPositionAndRotation(pos, Quaternion.Euler(0f, rotY, 0f));
             // Cadre en bois sombre, collé au mur
-            Box(root, "Cadre", new Vector3(0f, 0f, .025f), new Vector3(.9f, 1.3f, .04f), "BoisFonce", false);
+            // collider fin : aucun meuble ne vient se poser devant le miroir
+            Box(root, "Cadre", new Vector3(0f, 0f, .025f), new Vector3(.9f, 1.3f, .04f), "BoisFonce", true);
+            wallDeco.Add(new Bounds(pos, new Vector3(1.2f, 1.6f, 1.2f)));
             // Surface du miroir (Quad, face visible vers la pièce)
             var glass = GameObject.CreatePrimitive(PrimitiveType.Quad);
             glass.name = "Glace";
@@ -1024,6 +1154,8 @@ public static partial class WorldBlockoutBuilder
             glass.AddComponent<MirrorSurface>();
         }
         Debug.Log($"[Blockout] {mirrors.Length} miroirs.");
+
+        // Les tags sont posés après les meubles (BuildTags, WorldBlockoutBuilder.Amenagement.cs)
     }
 
     // Post-traitement de nuit : bleuté, vignettage sombre, léger grain (consignes 10 bis)
@@ -1048,6 +1180,29 @@ public static partial class WorldBlockoutBuilder
             EditorUtility.SetDirty(profile);
             AssetDatabase.SaveAssets();
         }
+        // Rendu réaliste des lumières (consigne 25/11/2026) : halo autour des ampoules (bloom),
+        // exposition moins écrasée, contraste doux ; ajouté aussi aux profils déjà existants.
+        if (!profile.TryGet<UnityEngine.Rendering.Universal.Bloom>(out var bloom))
+        {
+            bloom = profile.Add<UnityEngine.Rendering.Universal.Bloom>(true);
+            AssetDatabase.AddObjectToAsset(bloom, profile);
+        }
+        bloom.active = true;
+        bloom.threshold.Override(1.05f); bloom.intensity.Override(.55f); bloom.scatter.Override(.72f);
+        bloom.tint.Override(new Color(1f, .85f, .7f));
+        if (profile.TryGet<UnityEngine.Rendering.Universal.ColorAdjustments>(out var ca))
+        { ca.postExposure.Override(.15f); ca.contrast.Override(12f); ca.saturation.Override(-22f); }
+        if (!profile.TryGet<UnityEngine.Rendering.Universal.ShadowsMidtonesHighlights>(out var smh))
+        {
+            smh = profile.Add<UnityEngine.Rendering.Universal.ShadowsMidtonesHighlights>(true);
+            AssetDatabase.AddObjectToAsset(smh, profile);
+        }
+        // ombres bleutées et froides, lumières chaudes : le contraste des vieilles ampoules dans la nuit
+        smh.shadows.Override(new Vector4(.92f, .97f, 1.12f, -.04f));
+        smh.highlights.Override(new Vector4(1.08f, 1f, .9f, 0f));
+        EditorUtility.SetDirty(profile);
+        AssetDatabase.SaveAssets();
+
         var go = new GameObject("PostTraitement_Nuit");
         go.transform.SetParent(parent, false);
         var vol = go.AddComponent<UnityEngine.Rendering.Volume>();
@@ -1083,6 +1238,20 @@ public static partial class WorldBlockoutBuilder
         var player = Object.FindAnyObjectByType<PlayerController>();
         if (player != null) player.gameObject.AddComponent<Unity.AI.Navigation.NavMeshModifier>().ignoreFromBuild = true;
         surface.BuildNavMesh();
+        // Haut des escaliers : la dernière marche et le palier ne se raccordent pas toujours au NavMesh
+        // (jointure dalle / marche) : liens explicites pour que le monstre monte et descende partout.
+        foreach (var (n, a, b) in new[]
+        {
+            ("Lien_Escalier_RDC_Etage1", new Vector3(1.7f, Y_E1 - .25f, -1.0f), new Vector3(1.7f, Y_E1, .45f)),
+            ("Lien_Escalier_Etage1_Etage2", new Vector3(-1.7f, Y_E2 - .25f, -1.0f), new Vector3(-1.7f, Y_E2, .45f)),
+        })
+        {
+            var lgo = new GameObject(n);
+            lgo.transform.position = Vector3.zero;
+            lgo.transform.SetParent(go.transform, true);
+            var link = lgo.AddComponent<Unity.AI.Navigation.NavMeshLink>();
+            link.startPoint = a; link.endPoint = b; link.width = 1f; link.bidirectional = true;
+        }
         const string path = "Assets/Scenes/Maison_NavMesh.asset";
         AssetDatabase.DeleteAsset(path);
         if (surface.navMeshData != null) AssetDatabase.CreateAsset(surface.navMeshData, path);

@@ -34,7 +34,7 @@ Transform:
   m_LocalScale: {x: 0.06, y: 0.3, z: 0.04}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1355285443729861758}
+  - {fileID: 5885597941664896645}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &3449376931256867058
@@ -155,7 +155,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupItem
   data: {fileID: 11400000, guid: 5717250f13436d54aa222ff15d72c1e8, type: 2}
---- !u!1001 &1532430670205012885
+--- !u!1001 &6208037643902103918
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -225,8 +225,8 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: adbcf9cd881d46b4e9f397bc3fcc7a20, type: 3}
---- !u!4 &1355285443729861758 stripped
+--- !u!4 &5885597941664896645 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: adbcf9cd881d46b4e9f397bc3fcc7a20, type: 3}
-  m_PrefabInstance: {fileID: 1532430670205012885}
+  m_PrefabInstance: {fileID: 6208037643902103918}
   m_PrefabAsset: {fileID: 0}

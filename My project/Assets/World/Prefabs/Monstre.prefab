@@ -85,6 +85,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   hearingMultiplier: 1
+  maxHearingDistance: 30
+  minRunHearing: 16
   patrolSpeed: 1.6
   investigateSpeed: 3.2
   chaseSpeed: 4.4
@@ -94,10 +96,13 @@ MonoBehaviour:
   waitTimeRange: {x: 1, y: 3}
   patrolRunChance: 0.2
   patrolRunSpeed: 3.2
-  loseSightDelay: 2.5
   catchDistance: 1.4
+  hideWitnessRange: 14
+  hideSearchDelay: 1.2
   chaseOnSightChance: 1
   sightDecisionCooldown: 6
+  feintDuration: {x: 6, y: 10}
+  feintWanderRadius: 12
   searchDuration: 10
   searchRadius: 5
   rageSpeedBonus: 0.05
@@ -109,6 +114,7 @@ MonoBehaviour:
   animator: {fileID: 3937579588320536603}
   speedParameter: Speed
   state: 0
+  patrolSpeedHarmless: 1.6
 --- !u!114 &6476009958016307193
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -130,6 +136,11 @@ MonoBehaviour:
   growlVolume: 1
   growlDistance: 30
   growlCooldown: 6
+  enableVoice: 0
+  voiceVolume: 0.6
+  voiceDistance: 20
+  voiceIntervalIdle: {x: 10, y: 22}
+  voiceIntervalChase: {x: 5, y: 9}
 --- !u!114 &4875587964350160923
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -49,6 +49,40 @@ public class MonsterDirector : MonoBehaviour
         else Debug.LogWarning("MonsterDirector : pas de RitualManager, le monstre n'apparaîtra pas.", this);
         var moods = (MonsterMood[])Enum.GetValues(typeof(MonsterMood));
         SetMood(randomMood ? moods[UnityEngine.Random.Range(0, moods.Length)] : forcedMood);
+
+        // Consigne 25/11/2026 : le monstre est là dès le début, inoffensif jusqu'à la première photo brûlée
+        if (spawnAtStart && (RitualManager.Instance == null || RitualManager.Instance.BooksBurned == 0))
+        {
+            Spawn(silent: true);
+            if (Current != null) Current.Harmless = true;
+        }
+    }
+
+    [Header("Présence dès le début (consigne 25/11/2026)")]
+    [SerializeField] private bool spawnAtStart = true;
+    [Tooltip("Screamer si le joueur reste plus près que cette distance...")]
+    [SerializeField] private float scareDistance = 2f;
+    [Tooltip("... pendant plus de ce temps (s)")]
+    [SerializeField] private float scareTime = 3f;
+    private float closeTimer;
+
+    /// <summary>Inoffensif : le joueur reste trop près trop longtemps → screamer violent, puis il disparaît plus loin.</summary>
+    private void UpdateHarmlessScare()
+    {
+        if (Current == null || !Current.Harmless || GameManager.Instance == null || GameManager.Instance.IsJumpscaring) { closeTimer = 0f; return; }
+        var player = Current.Player;
+        if (player == null) return;
+        if (Vector3.Distance(player.position, Current.transform.position) < scareDistance) closeTimer += Time.deltaTime;
+        else closeTimer = 0f;
+        if (closeTimer < scareTime) return;
+        closeTimer = 0f;
+        var m = Current;
+        GameManager.Instance.Jumpscare(m, () =>
+        {
+            Vector3 p = PickSpawnPoint();
+            var agent = m.GetComponent<NavMeshAgent>();
+            if (agent != null && agent.isOnNavMesh) agent.Warp(p); else m.transform.position = p;
+        });
     }
 
     /// <summary>Applique une humeur (vitesse, ouïe, clones, cachettes, patrouille, sons).</summary>
@@ -80,6 +114,7 @@ public class MonsterDirector : MonoBehaviour
     /// <summary>Humeur « Chasseur » : hurlements fréquents (indice pour la deviner).</summary>
     private void Update()
     {
+        UpdateHarmlessScare();
         if (howlTimer < 0f || Current == null || Current.IsDead || !Current.isActiveAndEnabled) return;
         if (GameManager.Instance != null && GameManager.Instance.IsGameOver) return;
         howlTimer -= Time.deltaTime;
@@ -92,6 +127,14 @@ public class MonsterDirector : MonoBehaviour
     private void OnBookBurned(int burned)
     {
         if (burned == 1 && Current == null) Spawn();
+        if (burned >= 1 && Current != null && Current.Harmless)
+        {
+            // Première photo brûlée : il devient dangereux (règles de chasse, réveil compris)
+            Current.Harmless = false;
+            Current.Calm(wakeUpCalmTime);
+            HUD.Message("Quelque chose a changé... il a faim.", 4f);
+            SoundManager.Play(Sfx.MonsterGrowl, Current.HeadPosition, 1f, 60f, 0f);
+        }
         ApplyLevel(burned);
     }
 
@@ -105,7 +148,9 @@ public class MonsterDirector : MonoBehaviour
     }
 
     /// <summary>Fait apparaître le monstre (une seule fois) au point le plus adapté.</summary>
-    public Monster Spawn()
+    public Monster Spawn() => Spawn(false);
+
+    public Monster Spawn(bool silent)
     {
         if (Current != null) return Current;
         if (monsterPrefab == null) { Debug.LogError("MonsterDirector : prefab du monstre manquant.", this); return null; }
@@ -118,8 +163,11 @@ public class MonsterDirector : MonoBehaviour
         RefreshPatrol();
         if (ZoneManager.Instance != null) ZoneManager.Instance.OnZoneOpened += _ => RefreshPatrol();
         Debug.Log($"[Monstre] Apparition à {pos}");
-        HUD.Message("Quelque chose s'est réveillé dans la maison...", 4f);
-        SoundManager.Play(Sfx.MonsterGrowl, pos + Vector3.up * 1.5f, 1f, 60f, 0f);
+        if (!silent)
+        {
+            HUD.Message("Quelque chose s'est réveillé dans la maison...", 4f);
+            SoundManager.Play(Sfx.MonsterGrowl, pos + Vector3.up * 1.5f, 1f, 60f, 0f);
+        }
         OnMonsterSpawned?.Invoke(Current);
         return Current;
     }

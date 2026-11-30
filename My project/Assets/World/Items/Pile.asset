@@ -20,6 +20,7 @@ MonoBehaviour:
   value: 150
   duration: 0
   range: 10
+  member: 0
   isFake: 0
   fakeNoiseRadius: 20
   fakeMessage: "...ce n'\xE9tait pas ce que tu croyais."

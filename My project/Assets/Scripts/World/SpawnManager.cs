@@ -10,7 +10,7 @@ using UnityEngine;
 ///   seulement quand cette pièce est ouverte ; 2 au départ, puis 1 par rituel accompli, 6 au total ;
 ///   le socle du miroir est posé dès le début (salon) ;
 /// - coffres (normaux ou piégés) : quand une zone s'ouvre ;
-/// - bougies : dans les pièces fermées (endroits stratégiques) ; allumettes : départ + zones ouvertes ;
+/// - bougies : 2 dans la maison au départ, une nouvelle à chaque bougie utilisée (brûlée ou éteinte) ; plus d'allumettes ;
 /// - croix : de temps en temps, au hasard, en petit nombre.
 /// </summary>
 [DefaultExecutionOrder(-50)]
@@ -71,9 +71,9 @@ public class SpawnManager : MonoBehaviour
     [Tooltip("Coffres ajoutés dans chaque zone quand elle s'ouvre (et au départ pour les zones ouvertes)")]
     [SerializeField] private int chestsPerZone = 1;
 
-    [Header("Allumettes")]
-    [SerializeField] private int matchesAtStart = 2;
-    [SerializeField] private int matchesPerOpenedZone = 1;
+    [Header("Bougies (consigne 25/11/2026)")]
+    [Tooltip("Bougies dans la maison au départ")]
+    [SerializeField] private int candlesAtStart = 2;
 
     [Header("Croix")]
     [Tooltip("Croix posées dès le début de la partie")]
@@ -140,12 +140,11 @@ public class SpawnManager : MonoBehaviour
         }
         zm.OnZoneOpened += OnZoneOpened;
 
-        // Bougies : dans les pièces fermées
-        foreach (Zone z in zm.AllZones)
-            if (z.candleInside) SpawnItemInZone(candleItem, z, "bougie");
+        // Bougies (consigne 25/11/2026) : 2 dans la maison au départ, puis une nouvelle à chaque bougie utilisée.
+        // Plus d'allumettes : les bougies s'allument au feu de camp.
+        for (int i = 0; i < candlesAtStart; i++) SpawnCandle();
 
         foreach (Zone z in zm.OpenZones) SpawnChests(z);
-        for (int i = 0; i < matchesAtStart; i++) SpawnItemOpen(matchItem, "allumette");
         for (int i = 0; i < crossesAtStart; i++) SpawnCross();
         // Rituel du miroir : socle dès le début, puis les premières photos.
         // TEST : les rituels déjà accomplis comptent comme des photos déjà utilisées (6 au total quand même)
@@ -205,7 +204,6 @@ public class SpawnManager : MonoBehaviour
     private void OnZoneOpened(Zone z)
     {
         SpawnChests(z);
-        for (int i = 0; i < matchesPerOpenedZone; i++) SpawnItemOpen(matchItem, "allumette");
         if (Random.value < crossChancePerZone) SpawnCross();
         ProvideUnlocks();
         TrySpawnPendingPhotos();   // une photo en attente peut apparaître dans la pièce qui vient de s'ouvrir
@@ -254,8 +252,32 @@ public class SpawnManager : MonoBehaviour
         {
             var (point, inZone) = FreeOpenPoint();
             if (point == null) return;
-            SpawnKeyAt(z.keyId, Capitalize(z.keyName), point.position + Vector3.up * .06f, inZone, z);
+            SpawnKeyAt(z.keyId, Capitalize(z.keyName), OnFurniture(point.position), inZone, z);
         }
+    }
+
+    /// <summary>
+    /// Consigne 25/11/2026 : les clés ne sont plus par terre, elles sont posées SUR un meuble proche
+    /// (plus tard rangées dans les meubles, animations faites par l'auteur). Sinon, au sol.
+    /// </summary>
+    private Vector3 OnFurniture(Vector3 floor)
+    {
+        var best = new List<Vector3>();
+        foreach (Collider c in Physics.OverlapSphere(floor + Vector3.up, 4f, ~0, QueryTriggerInteraction.Ignore))
+        {
+            if (c.GetComponentInParent<Door>() != null || c.GetComponentInParent<HidingSpot>() != null) continue;
+            if (c.GetComponentInParent<IInteractable>() != null) continue;
+            Bounds b = c.bounds;
+            float h = b.max.y - floor.y;
+            if (h < .4f || h > 1.3f || b.size.x < .3f || b.size.z < .3f || b.size.x > 3f || b.size.z > 3f) continue;
+            Vector3 top = new Vector3(b.center.x, b.max.y + .02f, b.center.z);
+            // rien au-dessus (étagère, plafond bas) et même pièce (pas de mur entre les deux)
+            if (Physics.Raycast(top + Vector3.up * .01f, Vector3.up, .25f, ~0, QueryTriggerInteraction.Ignore)) continue;
+            if (Physics.Linecast(floor + Vector3.up * 1.5f, top + Vector3.up * .3f, out RaycastHit hit, ~0, QueryTriggerInteraction.Ignore)
+                && hit.collider != c) continue;
+            best.Add(top);
+        }
+        return best.Count > 0 ? best[Random.Range(0, best.Count)] : floor + Vector3.up * .06f;
     }
 
     public KeyPickup SpawnKeyAt(string keyId, string name, Vector3 pos, Zone inZone, Zone forZone = null)
@@ -285,6 +307,17 @@ public class SpawnManager : MonoBehaviour
     }
 
     // ------------------------------------------------------------------ Livres, coffres, items
+
+    // ------------------------------------------------------------------ Bougies
+
+    /// <summary>Une bougie a servi (photo brûlée) ou s'est éteinte : une nouvelle apparaît ailleurs dans la maison.</summary>
+    public void OnCandleUsed() => SpawnCandle();
+
+    private void SpawnCandle()
+    {
+        var (point, inZone) = FreeOpenPoint(oz => !IsOutside(oz));
+        if (point != null) SpawnItem(candleItem, point, inZone, "bougie");
+    }
 
     // ------------------------------------------------------------------ Rituel du miroir
 

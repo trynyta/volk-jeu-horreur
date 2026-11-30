@@ -22,12 +22,12 @@ public static class ItemAssetsBuilder
         new Def { id = "Pile", name = "Pile", desc = "Recharge la lampe torche.", type = ItemType.Battery, value = 150f,
                   shape = PrimitiveType.Cylinder, size = new Vector3(.08f, .1f, .08f), color = new Color(.9f, .75f, .2f) },
         // Boisson endurance : recharge l'endurance + vitesse +20 % pendant 10 s
-        new Def { id = "BoissonEndurance", name = "Boisson endurance", desc = "Recharge l'endurance. Vitesse +20 % pendant 10 s.",
+        new Def { id = "BoissonEndurance", name = "Boisson endurance", desc = "Vitesse +20 % pendant 10 s.",
                   type = ItemType.SpeedBoost, value = 1.2f, duration = 10f,
                   shape = PrimitiveType.Cylinder, size = new Vector3(.1f, .14f, .1f), color = new Color(.2f, .8f, .9f) },
         new Def { id = "Allumette", name = "Allumette", desc = "Allume une bougie.", type = ItemType.Match,
                   shape = PrimitiveType.Cube, size = new Vector3(.12f, .04f, .08f), color = new Color(.85f, .3f, .2f) },
-        new Def { id = "Bougie", name = "Bougie", desc = "Une fois allumée, brûle un livre.", type = ItemType.Candle,
+        new Def { id = "Bougie", name = "Bougie", desc = "S'allume au feu de camp du jardin. Brûle une photo.", type = ItemType.Candle,
                   shape = PrimitiveType.Cylinder, size = new Vector3(.07f, .12f, .07f), color = new Color(.95f, .93f, .85f) },
         new Def { id = "PiegeALoup", name = "Piège à loup", desc = "Posé au sol, ralentit le monstre.", type = ItemType.WolfTrap,
                   shape = PrimitiveType.Cylinder, size = new Vector3(.4f, .04f, .4f), color = new Color(.45f, .45f, .5f) },
@@ -35,8 +35,9 @@ public static class ItemAssetsBuilder
                   shape = PrimitiveType.Cylinder, size = new Vector3(.3f, .05f, .3f), color = new Color(.3f, .35f, .2f) },
         new Def { id = "Croix", name = "Croix", desc = "Étourdit le monstre. Brûle après 1 utilisation.", type = ItemType.Cross,
                   shape = PrimitiveType.Cube, size = new Vector3(.06f, .3f, .04f), color = new Color(.75f, .65f, .4f) },
-        // Bougie allumée : obtenue avec allumette + bougie (rituel). Ne se trouve pas telle quelle.
-        new Def { id = "BougieAllumee", name = "Bougie allumée", desc = "Brûle un livre maudit (E sur le livre).", type = ItemType.LitCandle,
+        // Bougie allumée : bougie allumée au feu de camp (rituel). Ne se trouve pas telle quelle.
+        // (Allumette : plus utilisée depuis le 25/11/2026, gardée pour ne pas casser les anciennes références)
+        new Def { id = "BougieAllumee", name = "Bougie allumée", desc = "S'éteint au bout de 2 min. Brûle une photo posée (E).", type = ItemType.LitCandle,
                   shape = PrimitiveType.Cylinder, size = new Vector3(.07f, .12f, .07f), color = new Color(1f, .8f, .5f) },
     };
 
@@ -148,9 +149,26 @@ public static class ItemAssetsBuilder
     {
         // Clé (dorée, légèrement lumineuse)
         var key = new GameObject("Cle");
-        Cube(key.transform, "Tige", new Vector3(0, .02f, 0), new Vector3(.18f, .03f, .04f), Mat("Cle", new Color(.95f, .78f, .3f), .3f));
-        Cube(key.transform, "Anneau", new Vector3(-.1f, .02f, 0), new Vector3(.06f, .03f, .08f), Mat("Cle", new Color(.95f, .78f, .3f), .3f));
-        key.AddComponent<BoxCollider>().size = new Vector3(.3f, .12f, .15f);
+        // Consigne 25/11/2026 : les clés utilisent les modèles Blender (plus de cubes). Une variante par prefab enfant,
+        // KeyPickup en garde une au hasard.
+        bool any = false;
+        foreach (var v in new[] { "Cle", "Cle_Fer", "Cle_Trefle" })
+        {
+            var fbx = AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Props/Items/{v}/{v}.fbx");
+            if (fbx == null) continue;
+            var inst = (GameObject)PrefabUtility.InstantiatePrefab(fbx);
+            inst.name = "Modele_" + v;
+            inst.transform.SetParent(key.transform, false);
+            foreach (var col in inst.GetComponentsInChildren<Collider>()) Object.DestroyImmediate(col);
+            any = true;
+        }
+        if (!any)
+        {   // modèles absents : placeholder
+            Cube(key.transform, "Tige", new Vector3(0, .02f, 0), new Vector3(.18f, .03f, .04f), Mat("Cle", new Color(.95f, .78f, .3f), .3f));
+            Cube(key.transform, "Anneau", new Vector3(-.1f, .02f, 0), new Vector3(.06f, .03f, .08f), Mat("Cle", new Color(.95f, .78f, .3f), .3f));
+        }
+        var kc = key.AddComponent<BoxCollider>();
+        kc.size = new Vector3(.3f, .12f, .3f); kc.center = new Vector3(0, .05f, 0);
         key.AddComponent<KeyPickup>();
         Save(key, "Cle");
 
@@ -176,7 +194,7 @@ public static class ItemAssetsBuilder
         so.FindProperty("lid").objectReferenceValue = lid;
         so.FindProperty("spawnPoint").objectReferenceValue = top;
         var table = so.FindProperty("lootTable");
-        var loot = new (string id, float w)[] { ("Pile", 3f), ("Allumette", 2f), ("BoissonEndurance", 2f), ("PiegeALoup", 1.5f), ("Mine", 1f), ("Bougie", .5f), ("Croix", .3f) };
+        var loot = new (string id, float w)[] { ("Pile", 3f), ("BoissonEndurance", 2f), ("PiegeALoup", 1.5f), ("Mine", 1f), ("Bougie", .5f), ("Croix", .3f) };
         table.arraySize = loot.Length;
         for (int i = 0; i < loot.Length; i++)
         {

@@ -20,7 +20,9 @@ public enum Sfx
     // Signaux de danger — ajoutés à la fin
     ChaseMusic,
     // Voix du monstre et portes réalistes — ajoutés à la fin
-    MonsterVoice, DoorOpen, DoorClose
+    MonsterVoice, DoorOpen, DoorClose,
+    // Corbeaux dehors (consigne 25/11/2026) — ajouté à la fin
+    Crow
 }
 
 /// <summary>
@@ -47,6 +49,7 @@ public static class SoundSynth
             case Sfx.MonsterVoice: return 3;
             case Sfx.DoorOpen: return 2;
             case Sfx.DoorClose: return 2;
+            case Sfx.Crow: return 3;
             default: return 1;
         }
     }
@@ -133,6 +136,7 @@ public static class SoundSynth
             case Sfx.MonsterVoice: return MonsterVoice(r);
             case Sfx.DoorOpen: return DoorOpen(r);
             case Sfx.DoorClose: return DoorClose(r);
+            case Sfx.Crow: return Crow(r);
             default: return Buf(0.1f);
         }
     }
@@ -650,6 +654,31 @@ public static class SoundSynth
             d[i] = s;
         }
         return MakeLoop(d, (int)(fade * SampleRate));
+    }
+
+    /// <summary>Cri de corbeau : 2 à 4 « croa » rauques (bruit filtré + fondamentale qui chute).</summary>
+    private static float[] Crow(System.Random r)
+    {
+        int caws = 2 + r.Next(3);
+        float cawLen = .28f + Rand(r) * .08f, gap = .18f + Rand(r) * .1f;
+        float len = caws * (cawLen + gap) + .2f;
+        float[] d = Buf(len);
+        var form = Biquad.BandPass(1400f + Rand(r) * 300f, 2f);
+        float ph = 0f;
+        for (int c = 0; c < caws; c++)
+        {
+            int s0 = (int)(c * (cawLen + gap) * SampleRate), n = (int)(cawLen * SampleRate);
+            float f0 = 520f + Rand(r) * 80f;
+            for (int i = 0; i < n && s0 + i < d.Length; i++)
+            {
+                float t = (float)i / SampleRate, k = t / cawLen;
+                float f = f0 * (1f - .35f * k);
+                ph = Wrap(ph + f / SampleRate);
+                float x = (2f * ph - 1f) * .6f + N(r) * .8f;          // voix rauque
+                d[s0 + i] = Tanh(form.Process(x) * 2.5f) * Attack(t, .015f) * Release(t, cawLen, .1f);
+            }
+        }
+        return d;
     }
 
     private static float[] HouseCreak(System.Random r)

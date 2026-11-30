@@ -138,7 +138,7 @@ public class MonsterSurfaceCrawler : MonoBehaviour
     [ContextMenu("Grimper maintenant")]
     public void ClimbNow()
     {
-        if (!ready || phase != Phase.Waiting || monster.Suspended) return;
+        if (!ready || phase != Phase.Waiting || monster.Suspended || monster.Harmless) return;
         if (PlanRoute()) StartApproach();
         else Log("aucun mur utilisable autour de " + transform.position);
     }
@@ -235,7 +235,7 @@ public class MonsterSurfaceCrawler : MonoBehaviour
 
     private void UpdateWaiting()
     {
-        if (monster.Suspended || monster.State != MonsterState.Patrol) return;
+        if (monster.Harmless || monster.Suspended || monster.State != MonsterState.Patrol) return;
         timer -= Time.deltaTime;
         if (timer > 0f) return;
 
@@ -396,7 +396,7 @@ public class MonsterSurfaceCrawler : MonoBehaviour
             return;
         }
 
-        if (agent.pathPending || agent.remainingDistance > 0.4f) return;
+        if (!agent.isOnNavMesh || agent.pathPending || agent.remainingDistance > 0.4f) return;
         Mount();
     }
 
@@ -410,7 +410,7 @@ public class MonsterSurfaceCrawler : MonoBehaviour
         segmentIndex = 0;
         segmentProgress = 0f;
         phase = Phase.Crawl;
-        SoundManager.Play(Sfx.MonsterGrowl, monster.HeadPosition, 0.5f, 20f);
+        // Grincement supprimé (consigne 25/11/2026)
         Log("accroché au mur");
     }
 
@@ -473,7 +473,7 @@ public class MonsterSurfaceCrawler : MonoBehaviour
         Vector3 point = NavMesh.SamplePosition(guess, out NavMeshHit hit, 2.5f, NavMesh.AllAreas) ? hit.position
                       : NavMesh.SamplePosition(player.position, out hit, 3f, NavMesh.AllAreas) ? hit.position
                       : exitPoint;
-        SoundManager.Play(Sfx.MonsterGrowl, monster.HeadPosition, 1f, 35f);
+        // Grincement fort supprimé (consigne 25/11/2026)
         Log("il te voit : bond sur le joueur");
         StartLand(point, player.position - point, leapDuration, leapArc, true);
     }

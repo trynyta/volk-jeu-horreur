@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -216,6 +216,14 @@ public class Monster : MonoBehaviour
 
         UpdateSlow();
 
+        // Consigne 25/11/2026 : inoffensif (avant le 1er rituel) — il rôde près du joueur, ne poursuit ni n'attrape
+        if (Harmless)
+        {
+            if (agentReady) UpdateHarmless();
+            if (agentReady) UpdateAnimator();
+            return;
+        }
+
         // Étourdi : ne bouge plus
         if (stunTimer > 0f)
         {
@@ -334,6 +342,224 @@ public class Monster : MonoBehaviour
         }
     }
 
+    // ---------------------------------------------------------------------------------------------
+    // Phase inoffensive (avant la 1re photo brûlée) — consigne 25/11/2026, revue :
+    // il ne colle plus le joueur. Au début il passe en courant devant lui, puis « fait sa vie » loin.
+    // Pour inquiéter sans être agressif : il court plus souvent qu'il ne marche, repasse de temps
+    // en temps en travers du champ de vision, s'arrête parfois au loin pour fixer le joueur, puis
+    // repart en courant. Si le joueur s'approche, il s'enfuit (jamais proche de lui).
+    // ---------------------------------------------------------------------------------------------
+    private enum StalkPhase { Intro, Roam, Pass, Watch, Flee }
+
+    /// <summary>Inoffensif : présent en permanence mais ne poursuit ni n'attrape.</summary>
+    public bool Harmless
+    {
+        get => harmless;
+        set { if (value && !harmless) { stalkPhase = StalkPhase.Intro; stalkTimer = introDelay; } harmless = value; }
+    }
+    private bool harmless;
+    private StalkPhase stalkPhase = StalkPhase.Intro;
+    private float stalkTimer, nextPassTimer, stalkStuck;
+    private Vector3 passEnd;
+
+    /// <summary>Phase actuelle du rôdeur inoffensif (tests).</summary>
+    public string StalkPhaseName => stalkPhase.ToString();
+
+    [Header("Phase inoffensive : rôdeur inquiétant")]
+    [Tooltip("Délai avant le passage d'introduction devant le joueur (s)")]
+    [SerializeField] private float introDelay = 4f;
+    [Tooltip("Distance minimale qu'il garde avec le joueur quand il rôde (m)")]
+    [SerializeField] private float stalkMinDistance = 12f;
+    [Tooltip("Distance de ses points de rôde autour du joueur (min, max)")]
+    [SerializeField] private Vector2 stalkRoamDistance = new Vector2(14f, 28f);
+    [Tooltip("Il s'enfuit si le joueur s'approche à moins de (m)")]
+    [SerializeField] private float stalkFleeDistance = 6f;
+    [Tooltip("Chance de courir (au lieu de marcher) à chaque nouveau point")]
+    [SerializeField, Range(0f, 1f)] private float stalkRunChance = .95f;
+    [SerializeField] private float stalkWalkSpeed = 1.7f;
+    [SerializeField] private float stalkRunSpeed = 5.2f;
+    [Tooltip("Vitesse d'un passage devant le joueur (sprint)")]
+    [SerializeField] private float stalkPassSpeed = 6.5f;
+    [Tooltip("Intervalle entre deux passages devant le joueur (s)")]
+    [SerializeField] private Vector2 stalkPassInterval = new Vector2(30f, 70f);
+    [Tooltip("Distance devant le joueur où il traverse (min, max)")]
+    [SerializeField] private Vector2 stalkPassDistance = new Vector2(6f, 11f);
+    [Tooltip("Chance, en arrivant à un point de rôde, de s'arrêter pour fixer le joueur")]
+    [SerializeField, Range(0f, 1f)] private float stalkWatchChance = .3f;
+    [SerializeField] private Vector2 stalkWatchTime = new Vector2(2f, 4.5f);
+
+    private void UpdateHarmless()
+    {
+        state = MonsterState.Patrol;
+        CanSeePlayer = false;
+        agent.isStopped = false;
+        if (player == null) return;
+        float dist = Vector3.Distance(player.position, transform.position);
+        stalkTimer -= Time.deltaTime;
+        nextPassTimer -= Time.deltaTime;
+
+        // Le joueur s'approche : il détale (sauf pendant un passage, qui l'emmène déjà ailleurs)
+        if (dist < stalkFleeDistance && stalkPhase != StalkPhase.Pass && stalkPhase != StalkPhase.Flee)
+        {
+            StalkGoFar(true);
+            stalkPhase = StalkPhase.Flee;
+            return;
+        }
+
+        switch (stalkPhase)
+        {
+            case StalkPhase.Intro:
+                agent.isStopped = true;
+                if (stalkTimer > 0f) return;
+                if (!TryStartPass())
+                {
+                    stalkTimer = .5f;   // on réessaie bientôt (le joueur bouge / regarde ailleurs)
+                    introTries++;
+                    if (introTries > 30) StalkGoFar(true);
+                }
+                nextPassTimer = Random.Range(stalkPassInterval.x, stalkPassInterval.y);
+                break;
+
+            case StalkPhase.Pass:
+                agent.speed = stalkPassSpeed * slowMultiplier;
+                if (Arrived(.8f) || stalkTimer <= 0f) StalkGoFar(true);   // il continue sa course, loin
+                break;
+
+            case StalkPhase.Watch:
+                agent.isStopped = true;
+                FacePlayer();
+                if (stalkTimer <= 0f) StalkGoFar(true);  // repart toujours en courant
+                break;
+
+            case StalkPhase.Flee:
+            case StalkPhase.Roam:
+                agent.speed = (patrolRunning ? stalkRunSpeed : stalkWalkSpeed) * slowMultiplier;
+                stalkStuck = agent.velocity.sqrMagnitude < .05f ? stalkStuck + Time.deltaTime : 0f;
+                if (nextPassTimer <= 0f && dist > stalkMinDistance && TryStartPass())
+                {
+                    nextPassTimer = Random.Range(stalkPassInterval.x, stalkPassInterval.y);
+                    break;
+                }
+                if (Arrived(1f) || stalkStuck > 2f || stalkTimer <= 0f)
+                {
+                    stalkStuck = 0f;
+                    if (dist > stalkMinDistance && Random.value < stalkWatchChance && HasLineOfSight(HeadPosition, PlayerTargetPoint()))
+                    {
+                        stalkPhase = StalkPhase.Watch;
+                        stalkTimer = Random.Range(stalkWatchTime.x, stalkWatchTime.y);
+                        if (Random.value < .5f) SoundManager.Play(Sfx.MonsterBreath, HeadPosition, .8f, 25f, .1f);
+                    }
+                    else StalkGoFar(Random.value < stalkRunChance);
+                }
+                break;
+        }
+    }
+    private int introTries;
+    private NavMeshPath stalkPath;
+    /// <summary>Nombre de passages devant le joueur depuis le début (tests).</summary>
+    public int StalkPasses { get; private set; }
+
+    /// <summary>Distance la plus courte (à plat) entre un chemin et un point.</summary>
+    private static float PathMinDistance(NavMeshPath path, Vector3 p)
+    {
+        var c = path.corners;
+        float best = float.MaxValue;
+        Vector2 q = new Vector2(p.x, p.z);
+        for (int i = 0; i + 1 < c.Length; i++)
+        {
+            Vector2 a = new Vector2(c[i].x, c[i].z), b = new Vector2(c[i + 1].x, c[i + 1].z), ab = b - a;
+            float t = ab.sqrMagnitude > 1e-4f ? Mathf.Clamp01(Vector2.Dot(q - a, ab) / ab.sqrMagnitude) : 0f;
+            best = Mathf.Min(best, Vector2.Distance(q, a + ab * t));
+        }
+        return c.Length == 1 ? Vector2.Distance(q, new Vector2(c[0].x, c[0].z)) : best;
+    }
+
+    private bool Arrived(float tol) => agent.isOnNavMesh && !agent.pathPending && agent.remainingDistance <= Mathf.Max(tol, agent.stoppingDistance);
+
+    private void FacePlayer()
+    {
+        Vector3 d = player.position - transform.position; d.y = 0f;
+        if (d.sqrMagnitude > .01f)
+            transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(d), 1f - Mathf.Exp(-5f * Time.deltaTime));
+    }
+
+    /// <summary>Choisit un point de rôde loin du joueur et y va (en courant le plus souvent).</summary>
+    private void StalkGoFar(bool run)
+    {
+        if (stalkPath == null) stalkPath = new NavMeshPath();
+        patrolRunning = run;
+        stalkPhase = StalkPhase.Roam;
+        stalkTimer = 25f;
+        agent.isStopped = false;
+        Vector3 best = transform.position; float bestScore = float.MinValue;
+        for (int i = 0; i < 14; i++)
+        {
+            float r = Random.Range(stalkRoamDistance.x, stalkRoamDistance.y);
+            Vector2 c = Random.insideUnitCircle.normalized * r;
+            if (!NavMesh.SamplePosition(player.position + new Vector3(c.x, 0f, c.y), out NavMeshHit hit, 3f, NavMesh.AllAreas)) continue;
+            float dp = Vector3.Distance(hit.position, player.position);
+            if (dp < stalkMinDistance) continue;
+            // point vraiment atteignable (sinon il tourne en rond devant une porte fermée)
+            if (!NavMesh.CalculatePath(transform.position, hit.position, NavMesh.AllAreas, stalkPath) || stalkPath.status != NavMeshPathStatus.PathComplete) continue;
+            // jamais un chemin qui le ferait frôler le joueur
+            if (PathMinDistance(stalkPath, player.position) < Mathf.Min(stalkFleeDistance, Vector3.Distance(transform.position, player.position) - .5f)) continue;
+            // on évite les points qui le feraient passer par le joueur
+            Vector3 toTarget = hit.position - transform.position, toPlayer = player.position - transform.position;
+            bool throughPlayer = Vector3.Dot(toTarget.normalized, toPlayer.normalized) > .5f && toPlayer.magnitude < toTarget.magnitude;
+            float score = dp - (throughPlayer ? 15f : 0f) + Random.value * 4f;
+            if (score > bestScore) { bestScore = score; best = hit.position; }
+        }
+        agent.speed = (run ? stalkRunSpeed : stalkWalkSpeed) * slowMultiplier;
+        agent.SetDestination(best);
+    }
+
+    /// <summary>
+    /// Passage devant le joueur : il traverse son champ de vision en sprintant, à quelques mètres
+    /// devant lui, sans jamais venir vers lui. Si le point de départ est hors de vue, il y est
+    /// déplacé directement (le joueur le voit surgir d'un côté et disparaître de l'autre).
+    /// </summary>
+    private bool TryStartPass()
+    {
+        Transform cam = playerEyes != null ? playerEyes : player;
+        Vector3 fwd = cam.forward; fwd.y = 0f;
+        if (fwd.sqrMagnitude < .01f) return false;
+        fwd.Normalize();
+        Vector3 right = Vector3.Cross(Vector3.up, fwd);
+        Vector3 eye = cam.position;
+        for (int i = 0; i < 20; i++)
+        {
+            float d = Random.Range(stalkPassDistance.x, stalkPassDistance.y);
+            float half = Random.Range(3.5f, 7f);
+            float side = Random.value < .5f ? 1f : -1f;
+            Vector3 mid = player.position + fwd * d;
+            if (!NavMesh.SamplePosition(mid - right * half * side, out NavMeshHit a, 1.5f, NavMesh.AllAreas)) continue;
+            if (!NavMesh.SamplePosition(mid + right * half * side, out NavMeshHit b, 1.5f, NavMesh.AllAreas)) continue;
+            if (Mathf.Abs(a.position.y - player.position.y) > 1f || Mathf.Abs(b.position.y - player.position.y) > 1f) continue;
+            if (Vector3.Distance(a.position, b.position) < 4f) continue;
+            if (NavMesh.Raycast(a.position, b.position, out _, NavMesh.AllAreas)) continue;      // ligne droite praticable
+            // le milieu du passage doit être visible du joueur
+            if (Physics.Linecast(eye, (a.position + b.position) / 2f + Vector3.up * 1.2f, sightBlockers, QueryTriggerInteraction.Ignore)) continue;
+            bool startHidden = Physics.Linecast(eye, a.position + Vector3.up * 1.2f, sightBlockers, QueryTriggerInteraction.Ignore)
+                               || Vector3.Dot((a.position - eye).normalized, cam.forward) < .45f;
+            if (startHidden) agent.Warp(a.position);
+            else if (Vector3.Distance(transform.position, a.position) > 3f) continue;
+            passEnd = b.position + (b.position - a.position).normalized * 4f;
+            passEnd = NavMesh.SamplePosition(passEnd, out NavMeshHit e, 2f, NavMesh.AllAreas) ? e.position : b.position;
+            transform.rotation = Quaternion.LookRotation(Vector3.ProjectOnPlane(b.position - a.position, Vector3.up));
+            patrolRunning = true;
+            stalkPhase = StalkPhase.Pass;
+            stalkTimer = 6f;
+            agent.isStopped = false;
+            agent.speed = stalkPassSpeed * slowMultiplier;
+            agent.SetDestination(passEnd);
+            SoundManager.Play(Sfx.MonsterStep, transform.position, 1f, 35f, .1f);
+            StalkPasses++;
+            Debug.Log($"[Monstre] Passage devant le joueur n°{StalkPasses} ({Vector3.Distance(player.position, (a.position + b.position) / 2f):F1} m devant lui)");
+            return true;
+        }
+        return false;
+    }
+
     private void UpdatePatrol()
     {
         if (HoldPatrol) return;
@@ -400,7 +626,7 @@ public class Monster : MonoBehaviour
         }
 
         feintRetarget -= Time.deltaTime;
-        if (feintRetarget <= 0f || (!agent.pathPending && agent.remainingDistance < .5f))
+        if (feintRetarget <= 0f || (agent.isOnNavMesh && !agent.pathPending && agent.remainingDistance < .5f))
         {
             feintRetarget = Random.Range(1.5f, 3.5f);
             if (RandomNavPoint(transform.position, feintWanderRadius, out Vector3 point))
@@ -419,7 +645,7 @@ public class Monster : MonoBehaviour
     /// <summary>Renvoie true quand il est arrivé ET a fini d'attendre.</summary>
     private bool WaitAtDestination()
     {
-        if (agent.pathPending || agent.remainingDistance > agent.stoppingDistance + 0.2f) return false;
+        if (!agent.isOnNavMesh || agent.pathPending || agent.remainingDistance > agent.stoppingDistance + 0.2f) return false;
 
         if (!waiting)
         {
@@ -528,7 +754,7 @@ public class Monster : MonoBehaviour
     private void OnHeardNoise(NoiseEvent noise)
     {
         if (dead || Suspended || huntingHidden || stunTimer > 0f || noise.Source == gameObject || state == MonsterState.Chase) return;
-        if (calmTimer > 0f) return; // encore en train de se réveiller
+        if (calmTimer > 0f || Harmless) return; // encore en train de se réveiller / inoffensif
 
         float hearing = hearingMultiplier * moodHearing * (1f + rage * rageHearingBonus);
         bool playerRunning = playerController != null && noise.Source == playerController.gameObject

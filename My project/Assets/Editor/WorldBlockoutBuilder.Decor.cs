@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 // Décor provisoire (formes simples, remplacées plus tard par les modèles Blender) :
@@ -9,78 +9,6 @@ using UnityEngine;
 // au-dessus d'une trémie d'escalier, ni dans un autre objet.
 public static partial class WorldBlockoutBuilder
 {
-    enum Mode { Mur, Libre, Petit }
-
-    struct Furn
-    {
-        public string name, mat; public Vector3 size; public Mode mode; public int count; public float lift;
-        public Furn(string name, float w, float h, float d, string mat, Mode mode, int count = 1, float lift = 0f)
-        { this.name = name; size = new Vector3(w, h, d); this.mat = mat; this.mode = mode; this.count = count; this.lift = lift; }
-    }
-
-    static Furn F(string n, float w, float h, float d, string m, Mode mode, int c = 1, float lift = 0f) => new Furn(n, w, h, d, m, mode, c, lift);
-
-    // Inspiré des maisons de jeux d'horreur (salon vieillot, chambre d'enfant pleine de jouets, grenier encombré...)
-    static Dictionary<string, Furn[]> Catalog() => new Dictionary<string, Furn[]>
-    {
-        ["Salon"] = new[] {
-            F("Fauteuil", .9f, .9f, .9f, "Tissu", Mode.Libre, 2), F("TableBasse", 1.1f, .45f, .6f, "Bois", Mode.Libre),
-            F("Bibliotheque", 1.6f, 2f, .4f, "BoisFonce", Mode.Mur), F("Commode", 1.2f, .9f, .5f, "Bois", Mode.Mur),
-            F("HorlogeComtoise", .5f, 2f, .35f, "BoisFonce", Mode.Mur), F("Cheminee", 1.6f, 1.2f, .5f, "Pierre", Mode.Mur),
-            F("LampeSurPied", .3f, 1.6f, .3f, "Metal", Mode.Libre), F("Carton", .5f, .4f, .4f, "Carton", Mode.Libre, 2),
-            F("Coussin", .4f, .12f, .4f, "TissuVert", Mode.Petit, 2), F("PileDeLivres", .3f, .25f, .22f, "BoisFonce", Mode.Petit, 2) },
-        ["Cuisine"] = new[] {
-            F("Table", 1.4f, .75f, .9f, "Bois", Mode.Libre), F("Chaise", .45f, .9f, .45f, "Bois", Mode.Libre, 3),
-            F("Cuisiniere", .7f, .9f, .65f, "Metal", Mode.Mur), F("Buffet", 1.2f, 1.8f, .5f, "Bois", Mode.Mur),
-            F("PlacardHaut", 1.4f, .7f, .35f, "Bois", Mode.Mur, 1, 1.5f), F("Poubelle", .4f, .6f, .4f, "Metal", Mode.Mur),
-            F("Bouteille", .08f, .3f, .08f, "Verre", Mode.Petit, 3), F("Casserole", .3f, .15f, .3f, "Metal", Mode.Petit) },
-        ["SalleAManger"] = new[] {
-            F("Chaise", .45f, .9f, .45f, "Bois", Mode.Libre, 5), F("Vaisselier", 1.6f, 2f, .5f, "BoisFonce", Mode.Mur),
-            F("Desserte", 1.2f, .9f, .45f, "Bois", Mode.Mur), F("PlanteMorte", .45f, 1f, .45f, "Terre", Mode.Libre),
-            F("Assiette", .28f, .03f, .28f, "Ceramique", Mode.Petit, 3) },
-        ["Entree"] = new[] {
-            F("PorteManteau", .4f, 1.8f, .4f, "BoisFonce", Mode.Mur), F("MeubleChaussures", .9f, .5f, .35f, "Bois", Mode.Mur),
-            F("Parapluie", .1f, .9f, .1f, "Metal", Mode.Petit), F("Bottes", .3f, .3f, .15f, "Rouille", Mode.Petit) },
-        ["Chambre1"] = Bedroom(), ["Chambre2"] = Bedroom(), ["Chambre3"] = Bedroom(),
-        ["ChambreEnfant"] = new[] {
-            F("CoffreAJouets", .9f, .5f, .5f, "JouetRouge", Mode.Mur), F("Bureau", 1f, .75f, .5f, "JouetBleu", Mode.Mur),
-            F("EtagerePeluches", 1f, 1.5f, .3f, "Bois", Mode.Mur), F("ChevalABascule", .9f, .8f, .35f, "Bois", Mode.Libre),
-            F("ChaiseEnfant", .35f, .6f, .35f, "JouetJaune", Mode.Libre), F("MaisonDePoupee", .8f, .9f, .4f, "JouetRouge", Mode.Mur),
-            F("Cube", .15f, .15f, .15f, "JouetRouge", Mode.Petit, 2), F("Cube", .15f, .15f, .15f, "JouetBleu", Mode.Petit, 2),
-            F("Cube", .15f, .15f, .15f, "JouetJaune", Mode.Petit, 2), F("Poupee", .15f, .35f, .1f, "Peluche", Mode.Petit, 2),
-            F("Peluche", .3f, .35f, .25f, "Peluche", Mode.Petit, 2), F("Train", .4f, .12f, .15f, "JouetBleu", Mode.Petit),
-            F("Ballon", .25f, .25f, .25f, "JouetRouge", Mode.Petit) },
-        ["SalleDeBain"] = new[] {
-            F("Baignoire", 1.7f, .6f, .8f, "Ceramique", Mode.Mur), F("Lavabo", .6f, .85f, .45f, "Ceramique", Mode.Mur),
-            F("Toilettes", .45f, .8f, .65f, "Ceramique", Mode.Mur), F("Meuble", .8f, .9f, .4f, "Bois", Mode.Mur),
-            F("Serviette", .4f, .05f, .3f, "Drap", Mode.Petit) },
-        ["Debarras"] = new[] {
-            F("Etagere", 1.6f, 2f, .45f, "Metal", Mode.Mur, 2), F("Carton", .5f, .4f, .4f, "Carton", Mode.Libre, 4),
-            F("Echelle", .5f, 2.1f, .12f, "Bois", Mode.Mur), F("Aspirateur", .35f, .3f, .35f, "Metal", Mode.Petit) },
-        ["Grenier"] = new[] {
-            F("Malle", 1f, .6f, .55f, "Bois", Mode.Libre, 2), F("MeubleDrape", 1.2f, 1.4f, .6f, "Drap", Mode.Libre, 3),
-            F("Mannequin", .4f, 1.6f, .4f, "Drap", Mode.Libre), F("RockingChair", .7f, 1f, .9f, "BoisFonce", Mode.Libre),
-            F("Carton", .5f, .4f, .4f, "Carton", Mode.Libre, 5), F("VieuxJouet", .25f, .2f, .2f, "JouetJaune", Mode.Petit, 2),
-            F("CadreRetourne", .6f, .05f, .8f, "BoisFonce", Mode.Petit) },
-        ["Placard"] = new[] { F("Etagere", 1.6f, 2f, .45f, "Bois", Mode.Mur, 2), F("Carton", .5f, .4f, .4f, "Carton", Mode.Libre, 2) },
-        ["Palier1"] = new[] { F("Console", 1f, .8f, .35f, "BoisFonce", Mode.Mur), F("Vase", .25f, .3f, .25f, "Ceramique", Mode.Petit) },
-        ["Palier2"] = new[] { F("Chaise", .45f, .9f, .45f, "Bois", Mode.Mur), F("Carton", .5f, .4f, .4f, "Carton", Mode.Mur) },
-        ["Cave"] = new[] {
-            F("EtagereBocaux", 1.6f, 1.8f, .45f, "Metal", Mode.Mur, 2), F("Etabli", 1.8f, .9f, .7f, "Bois", Mode.Mur),
-            F("Tonneau", .6f, .9f, .6f, "BoisFonce", Mode.Libre, 3), F("Carton", .5f, .4f, .4f, "Carton", Mode.Libre, 3),
-            F("VieuxFrigo", .7f, 1.6f, .65f, "Ceramique", Mode.Mur), F("Bocal", .15f, .2f, .15f, "Verre", Mode.Petit, 3) },
-        ["Chaufferie"] = new[] {
-            F("Cuve", 1.2f, 1.6f, 1.2f, "Rouille", Mode.Libre), F("EtagereOutils", 1.4f, 1.8f, .4f, "Metal", Mode.Mur),
-            F("Carton", .5f, .4f, .4f, "Carton", Mode.Libre, 2), F("Seau", .3f, .3f, .3f, "Metal", Mode.Petit) },
-        ["Cellier"] = new[] { F("EtagereConserves", 1.6f, 1.8f, .4f, "Bois", Mode.Mur, 2), F("Sac", .5f, .5f, .35f, "Carton", Mode.Libre, 2) },
-    };
-
-    static Furn[] Bedroom() => new[] {
-        F("TableDeNuit", .45f, .55f, .4f, "Bois", Mode.Mur, 2), F("Commode", 1.2f, .9f, .5f, "Bois", Mode.Mur),
-        F("Coiffeuse", 1f, .75f, .45f, "BoisFonce", Mode.Mur), F("Chaise", .45f, .9f, .45f, "Bois", Mode.Libre),
-        F("Valise", .6f, .4f, .25f, "Rouille", Mode.Libre), F("Chausson", .25f, .08f, .12f, "Tissu", Mode.Petit, 2),
-        F("Livre", .2f, .05f, .28f, "BoisFonce", Mode.Petit) };
-
     // Points à garder libres : cachettes (entrée / sortie)
     static List<Vector3> KeepFreePoints()
     {
@@ -96,80 +24,6 @@ public static partial class WorldBlockoutBuilder
         return pts;
     }
 
-    static void BuildRoomFurniture()
-    {
-        Physics.SyncTransforms();
-        var catalog = Catalog();
-        var keep = KeepFreePoints();
-        var rng = new System.Random(2024);
-        int placed = 0, skipped = 0;
-        foreach (var r in Rooms())
-        {
-            if (!catalog.TryGetValue(r.piece, out var items)) continue;
-            var parent = Group(Group(zones[r.zone], "Mobilier"), r.piece);
-            foreach (var it in items)
-                for (int c = 0; c < it.count; c++)
-                {
-                    if (PlaceOne(r, it, parent, rng, keep)) placed++;
-                    else skipped++;
-                    Physics.SyncTransforms();
-                }
-        }
-        Debug.Log($"[Blockout] Mobilier : {placed} objets posés ({skipped} sans place).");
-    }
-
-    static bool PlaceOne(Room r, Furn it, Transform parent, System.Random rng, List<Vector3> keep)
-    {
-        bool small = it.mode == Mode.Petit;
-        float inset = small ? .5f : .25f;
-        for (int attempt = 0; attempt < 50; attempt++)
-        {
-            float yaw; Vector3 c;
-            if (it.mode == Mode.Mur)
-            {
-                int side = rng.Next(4);
-                float halfW = it.size.x / 2f + .2f, off = it.size.z / 2f + .17f;
-                if (side == 0) { c = new Vector3(Lerp(r.x0 + halfW, r.x1 - halfW, rng), 0, r.z0 + off); yaw = 0f; }
-                else if (side == 1) { c = new Vector3(Lerp(r.x0 + halfW, r.x1 - halfW, rng), 0, r.z1 - off); yaw = 180f; }
-                else if (side == 2) { c = new Vector3(r.x0 + off, 0, Lerp(r.z0 + halfW, r.z1 - halfW, rng)); yaw = 90f; }
-                else { c = new Vector3(r.x1 - off, 0, Lerp(r.z0 + halfW, r.z1 - halfW, rng)); yaw = -90f; }
-            }
-            else
-            {
-                float m = Mathf.Max(it.size.x, it.size.z) / 2f + inset;
-                c = new Vector3(Lerp(r.x0 + m, r.x1 - m, rng), 0, Lerp(r.z0 + m, r.z1 - m, rng));
-                yaw = rng.Next(24) * 15f;
-            }
-            c.y = r.y + it.lift + it.size.y / 2f;
-            var rot = Quaternion.Euler(0, yaw, 0);
-            Vector2 flat = new Vector2(c.x, c.z);
-            float radius = Mathf.Max(it.size.x, it.size.z) / 2f;
-
-            // Pas devant une porte, ni sur un point d'apparition, ni devant une cachette
-            bool bad = false;
-            foreach (var (dgo, _, _) in doorRecords)
-            {
-                var dp = dgo.transform.position;
-                if (Mathf.Abs(dp.y - r.y) < 1.5f && Vector2.Distance(new Vector2(dp.x, dp.z), flat) < 1.45f + radius * .6f) { bad = true; break; }
-            }
-            if (bad) continue;
-            foreach (var kv in spawnPos)
-                if (Mathf.Abs(kv.Value.y - r.y) < 1.5f && Vector2.Distance(new Vector2(kv.Value.x, kv.Value.z), flat) < (small ? .55f : .85f) + radius) { bad = true; break; }
-            if (bad) continue;
-            foreach (var k in keep)
-                if (Mathf.Abs(k.y - r.y) < 1.5f && Vector2.Distance(new Vector2(k.x, k.z), flat) < .75f + radius) { bad = true; break; }
-            if (bad) continue;
-            // Sol présent sous l'objet (pas au-dessus d'une trémie) et place libre
-            if (!Physics.Raycast(new Vector3(c.x, r.y + .3f, c.z), Vector3.down, .6f)) continue;
-            if (InStairArea(c, radius, r.y)) continue;
-            if (Physics.CheckBox(c + Vector3.up * .02f, it.size / 2f * .98f, rot, ~0, QueryTriggerInteraction.Ignore)) continue;
-
-            var go = Box(parent, it.name, c, it.size, it.mat, !small);
-            go.transform.localRotation = rot;
-            return true;
-        }
-        return false;
-    }
 
     // Abords des escaliers toujours libres (arrivées, départs, passage du cellier vers la cave)
     static readonly (float y, Rect r)[] StairAreas =
@@ -177,8 +31,8 @@ public static partial class WorldBlockoutBuilder
         (Y_RDC, Rect.MinMaxRect(8.2f, 1f, 10f, 7f)),     // cellier : passage jusqu'au haut de l'escalier de la cave
         (Y_RDC, Rect.MinMaxRect(4.4f, 5.2f, 10f, 7f)),   // trémie de la cave
         (Y_SS, Rect.MinMaxRect(2.3f, 5f, 5.4f, 7f)),     // bas de l'escalier de la cave
-        (Y_E1, Rect.MinMaxRect(.8f, -.6f, 2.5f, 1f)),     // arrivée RDC → étage 1
-        (Y_E2, Rect.MinMaxRect(-2.5f, -.6f, -.8f, 1f)),   // arrivée étage 1 → étage 2
+        (Y_E1, Rect.MinMaxRect(-.7f, -.6f, 2.5f, 1f)),    // arrivée RDC → étage 1 et sortie vers le palier
+        (Y_E2, Rect.MinMaxRect(-2.5f, -.6f, .7f, 1f)),    // arrivée étage 1 → étage 2 et sortie vers le palier
     };
 
     static bool InStairArea(Vector3 c, float radius, float levelY)
@@ -198,17 +52,20 @@ public static partial class WorldBlockoutBuilder
 
     static bool GardenFree(Vector3 p, float r)
     {
-        if (Mathf.Abs(p.x) > 38.3f - r || Mathf.Abs(p.z) > 38.3f - r) return false;      // dans la clôture
-        if (Mathf.Abs(p.x) < 12.5f + r && Mathf.Abs(p.z) < 9.5f + r) return false;        // autour de la maison
-        if (p.z < -10.5f + r) return false;                                                 // pelouse de devant dégagée (chemin, arrivée)
-        if (p.x > -29f - r && p.x < -18f + r && p.z > -19f - r && p.z < -9f + r) return false; // abri
+        float lim = GARDEN - 1.7f;
+        if (Mathf.Abs(p.x) > lim - r || Mathf.Abs(p.z) > lim - r) return false;           // dans la clôture
+        if (Mathf.Abs(p.x) < 11.5f + r && Mathf.Abs(p.z) < 8.5f + r) return false;        // autour de la maison
+        if (Mathf.Abs(p.x) < 2.5f + r && p.z < -6f) return false;                          // chemin d'arrivée dégagé
+        if (Vector3.Distance(new Vector3(p.x, 0, p.z), CAMPFIRE_POS) < 3f + r) return false; // feu de camp
+        if (Mathf.Abs(p.z + HZ + .15f) < 1f + r || Mathf.Abs(p.x - HX - .15f) < 1f + r && p.z > 0) return false; // palissades
+        if (p.x > -19f - r && p.x < -8f + r && p.z > -19f - r && p.z < -9f + r) return false; // abri
         foreach (var kv in spawnPos)
             if (kv.Key.StartsWith("SP_Jardin") && Vector2.Distance(new Vector2(kv.Value.x, kv.Value.z), new Vector2(p.x, p.z)) < 2.5f + r) return false;
         return !Physics.CheckBox(p + Vector3.up * 1.2f, new Vector3(r, 1.1f, r), Quaternion.identity, ~0, QueryTriggerInteraction.Ignore);
     }
 
     static Vector3 RandomGardenPoint(System.Random rng) =>
-        new Vector3((float)rng.NextDouble() * 76f - 38f, 0, (float)rng.NextDouble() * 49f - 10.5f);
+        new Vector3(((float)rng.NextDouble() * 2f - 1f) * GARDEN, 0, ((float)rng.NextDouble() * 2f - 1f) * GARDEN);
 
     static void BuildGardenDecor()
     {
@@ -218,42 +75,47 @@ public static partial class WorldBlockoutBuilder
 
         // Portails : portail double à l'avant, portail latéral, portail arrière (tous fermés)
         var gates = Group(env, "Portails");
-        Gate(gates, "Portail_Avant", new Vector3(0, 0, -39.5f), true, 3f);
-        Gate(gates, "Portail_Est", new Vector3(39.5f, 0, 0), false, 2.4f);
-        Gate(gates, "Portail_Arriere", new Vector3(12f, 0, 39.5f), true, 3f);
-        Box(gates, "BoiteAuxLettres", new Vector3(2.6f, .6f, -40.3f), new Vector3(.35f, 1.2f, .35f), "Rouille");
+        float e = GARDEN - .5f;
+        Gate(gates, "Portail_Avant", new Vector3(0, 0, -e), true, 3f);
+        Gate(gates, "Portail_Est", new Vector3(e, 0, 0), false, 2.4f);
+        Gate(gates, "Portail_Arriere", new Vector3(GATE_N_X, 0, e), true, 3f);
+        Box(gates, "BoiteAuxLettres", new Vector3(2.6f, .6f, -e - .8f), new Vector3(.35f, 1.2f, .35f), "Rouille");
 
         // Piquets du grillage (côtés et arrière)
         var mesh = Group(env, "Grillage");
-        for (float s = -37.5f; s <= 37.5f; s += 3f)
-            foreach (var (x, z) in new[] { (s, 39.5f), (-39.5f, s), (39.5f, s) })
+        for (float s = -e + 2f; s <= e - 2f; s += 3f)
+            foreach (var (x, z) in new[] { (s, e), (-e, s), (e, s) })
             {
-                if ((Mathf.Abs(x - 12f) < 2f && z > 39f) || (x > 39f && Mathf.Abs(z) < 1.8f)) continue; // ouvertures des portails
-                Box(mesh, "Piquet", new Vector3(x, .95f, z), new Vector3(.1f, 1.9f, .1f), "Metal", false);
+                if ((Mathf.Abs(x - GATE_N_X) < 2f && z > e - .5f) || (x > e - .5f && Mathf.Abs(z) < 1.8f)) continue; // ouvertures des portails
+                Box(mesh, "Piquet", new Vector3(x, 1.3f, z), new Vector3(.1f, 2.6f, .1f), "Metal", false);
             }
         Physics.SyncTransforms();
 
-        // Ensembles fixes (posés seulement si la place est libre)
+        // Feu de camp toujours allumé (consigne 25/11/2026), partie A près du départ
+        Campfire(env, CAMPFIRE_POS);
+        Physics.SyncTransforms();
+
+        // Ensembles fixes (posés seulement si la place est libre). Jardin réduit : certains sont abandonnés s'ils n'ont pas de place.
         var sets = Group(env, "Decor");
-        TrySet(sets, new Vector3(-8f, 0, 22f), 2f, Well);
-        TrySet(sets, new Vector3(8f, 0, 26f), 2.5f, Swing);
-        TrySet(sets, new Vector3(26f, 0, 24f), 4f, Greenhouse);
-        TrySet(sets, new Vector3(-25f, 0, 24f), 4.5f, Vegetables);
-        TrySet(sets, new Vector3(28f, 0, -2f), 3.5f, Graveyard);
-        TrySet(sets, new Vector3(-28f, 0, -3f), 3f, Car);
-        TrySet(sets, new Vector3(15f, 0, 13f), 1.6f, Woodpile);
-        TrySet(sets, new Vector3(-15f, 0, 16f), 1.2f, Kennel);
-        TrySet(sets, new Vector3(33f, 0, 12f), 1.6f, Tank);
-        TrySet(sets, new Vector3(-6f, 0, 32f), 1.5f, Bench);
-        TrySet(sets, new Vector3(20f, 0, 5f), 1.5f, Bench);
-        foreach (var lp in new[] { new Vector3(-14f, 0, 10.5f), new Vector3(14f, 0, 10.5f), new Vector3(0f, 0, 30f) })
-            TrySet(sets, lp, .6f, Lamppost);
-        TrySet(sets, new Vector3(-20f, 0, 8f), 1.2f, Wheelbarrow);
+        TrySet(sets, new Vector3(15f, 0, -4f), 1.4f, Woodpile);    // partie B
+        TrySet(sets, new Vector3(-12f, 0, -9.5f), 1.2f, Kennel);   // partie A
+        TrySet(sets, new Vector3(12f, 0, -10f), 1.5f, Bench);      // partie A
+        TrySet(sets, new Vector3(-6f, 0, 12f), 2f, Well);          // derrière (fermé, visible)
+        TrySet(sets, new Vector3(4f, 0, 12f), 2.5f, Swing);        // derrière (fermé, visible)
+        TrySet(sets, new Vector3(-14.2f, 0, 0f), 1.3f, Car);       // ouest (fermé, visible) ; rayon réduit : jardin réduit
+        TrySet(sets, new Vector3(15.5f, 0, 2f), .6f, Lamppost);    // partie B
+        TrySet(sets, new Vector3(-4f, 0, -10f), .6f, Lamppost);    // partie A
+        // Modèles Blender du jardin encore inutilisés (consigne 25/11/2026 : un maximum de diversité)
+        TrySet(sets, new Vector3(13f, 0, -16.5f), 1f, Wheelbarrow);  // partie A, coin est
+        TrySet(sets, new Vector3(-13.5f, 0, 9f), 1.3f, SmallGraveyard); // ouest, derrière (le grand cimetière n'a plus la place)
+        TrySet(sets, new Vector3(-14f, 0, -6f), .7f, Scarecrow);    // partie A
+        TrySet(sets, new Vector3(8f, 0, -14f), .6f, Stump);         // partie A
+        TrySet(sets, new Vector3(15f, 0, -12f), .9f, Sacks);        // partie A / B
 
         // Forêt, arbres morts, pierres, buissons
         var trees = Group(env, "Arbres");
         int n = 0;
-        for (int i = 0; i < 400 && n < 45; i++)
+        for (int i = 0; i < 400 && n < 12; i++)
         {
             var p = RandomGardenPoint(rng);
             if (!GardenFree(p, 1.6f)) continue;
@@ -455,6 +317,57 @@ public static partial class WorldBlockoutBuilder
         Box(t, "Mat", new Vector3(0, 1.6f, 0), new Vector3(.12f, 3.2f, .12f), "Metal");
         Box(t, "Lanterne", new Vector3(0, 3.3f, 0), new Vector3(.35f, .45f, .35f), "Verre", false); // éteint
     }
+
+    // Feu de camp toujours allumé (consigne 25/11/2026) : les bougies s'y allument.
+    static void Campfire(Transform parent, Vector3 p)
+    {
+        var t = new GameObject("FeuDeCamp").transform;
+        t.SetParent(parent, false);
+        t.position = p;
+        for (int i = 0; i < 8; i++)
+        {
+            float a = i * 45f * Mathf.Deg2Rad;
+            Box(t, "Pierre_" + i, new Vector3(Mathf.Cos(a) * .7f, .12f, Mathf.Sin(a) * .7f), new Vector3(.3f, .24f, .3f), "Pierre", false);
+        }
+        for (int i = 0; i < 4; i++)
+        {
+            var b = Box(t, "Buche_" + i, new Vector3(0, .2f, 0), new Vector3(.12f, .12f, 1f), "BoisFonce", false);
+            b.transform.localRotation = Quaternion.Euler(20f, i * 45f, 0);
+        }
+        var fire = Box(t, "Flammes", new Vector3(0, .45f, 0), new Vector3(.45f, .6f, .45f), "Ampoule", false);
+        fire.transform.localRotation = Quaternion.Euler(0, 45f, 0);
+        var mat = new Material(Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard"));
+        mat.color = new Color(1f, .45f, .1f);
+        mat.EnableKeyword("_EMISSION");
+        mat.SetColor("_EmissionColor", new Color(4f, 1.6f, .3f));
+        fire.GetComponent<Renderer>().sharedMaterial = mat;
+
+        var lt = new GameObject("LumiereFeu").transform;
+        lt.SetParent(t, false);
+        lt.localPosition = new Vector3(0, 1f, 0);
+        var l = lt.gameObject.AddComponent<Light>();
+        l.type = LightType.Point; l.color = new Color(1f, .55f, .2f); l.intensity = 3f; l.range = 9f;
+        l.shadows = LightShadows.Soft;
+
+        var col = t.gameObject.AddComponent<SphereCollider>();
+        col.center = new Vector3(0, .5f, 0); col.radius = .9f;
+        t.gameObject.AddComponent<global::Campfire>();
+        var obs = t.gameObject.AddComponent<UnityEngine.AI.NavMeshObstacle>();
+        obs.shape = UnityEngine.AI.NavMeshObstacleShape.Capsule; obs.radius = .9f; obs.carving = true;
+    }
+
+    static void SmallGraveyard(Transform t)
+    {
+        for (int i = 0; i < 3; i++)
+        {
+            var g = Box(t, "Tombe_" + i, new Vector3(-1.2f + i * 1.2f, .45f, 0f), new Vector3(.6f, .9f, .15f), "Tombe");
+            g.transform.localRotation = Quaternion.Euler(rng2(i) * 8f, 0, rng2(i + 7) * 6f);
+        }
+    }
+
+    static void Scarecrow(Transform t) => Box(t, "Epouvantail", new Vector3(0, 1f, 0), new Vector3(.9f, 2f, .4f), "Drap");
+    static void Stump(Transform t) => Box(t, "Souche", new Vector3(0, .25f, 0), new Vector3(.7f, .5f, .7f), "Tronc");
+    static void Sacks(Transform t) => Box(t, "SacsJute", new Vector3(0, .35f, 0), new Vector3(1f, .7f, .7f), "Carton");
 
     static void Wheelbarrow(Transform t)
     {

@@ -45,8 +45,8 @@ public class HUD : MonoBehaviour
 
         if (staminaBar != null && player != null)
         {
-            SetBar(staminaBar, player.Stamina01);
-            if (hideFullStamina) staminaBar.gameObject.SetActive(player.Stamina01 < 0.999f);
+            // Barre d'endurance supprimée (consigne 25/11/2026)
+            staminaBar.gameObject.SetActive(false);
         }
 
         if (messageTimer > 0f)
@@ -69,10 +69,36 @@ public class HUD : MonoBehaviour
         if (Instance.promptText.text != text) Instance.promptText.text = text;
     }
 
+    /// <summary>
+    /// Consigne 25/11/2026 : aucun compteur permanent à l'écran. L'objectif est gardé en mémoire mais pas affiché ;
+    /// seule la progression du rituel s'affiche quelques secondes (ShowProgress), puis disparaît en fondu.
+    /// </summary>
     public static void Objective(string text)
     {
-        if (Instance == null || Instance.objectiveText == null) return;
+        if (Instance == null) return;
+        Instance.currentObjective = text;
+    }
+
+    public static string CurrentObjective => Instance != null ? Instance.currentObjective : "";
+
+    /// <summary>Affiche un texte de progression (ex. « Rituel 2 / 6 ») puis le fait disparaître en fondu.</summary>
+    public static void ShowProgress(string text, float duration = 4f)
+    {
+        if (Instance == null || Instance.objectiveText == null) { Debug.Log(text); return; }
         Instance.objectiveText.text = text;
+        Instance.progressTimer = duration;
+        Instance.objectiveText.alpha = 1f;
+    }
+
+    private string currentObjective = "";
+    private float progressTimer;
+    private const float ProgressFade = 1.2f;
+
+    private void LateUpdate()
+    {
+        if (objectiveText == null) return;
+        if (progressTimer > 0f) progressTimer -= Time.deltaTime;
+        objectiveText.alpha = progressTimer <= 0f ? 0f : Mathf.Clamp01(progressTimer / ProgressFade);
     }
 
     public static void Message(string text, float duration = 2f)

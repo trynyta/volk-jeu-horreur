@@ -307,8 +307,6 @@ MonoBehaviour:
   lootTable:
   - item: {fileID: 11400000, guid: 8e1a790c2da018f4cb0e72137e5da487, type: 2}
     weight: 3
-  - item: {fileID: 11400000, guid: 0321113980844ae4cb4a200d3b8f57cb, type: 2}
-    weight: 2
   - item: {fileID: 11400000, guid: 265e3c31f6a0caf45aa1b367ea3d53fd, type: 2}
     weight: 2
   - item: {fileID: 11400000, guid: 754da1d5e76d6c2489dad4b6f401ac1d, type: 2}

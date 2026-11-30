@@ -129,7 +129,6 @@ public static class PropsImporter
     {
         ("Pile", "Items/Pile/Pile.fbx"),
         ("BoissonEndurance", "Items/Boisson_Endurance/Boisson_Endurance.fbx"),
-        ("Allumette", "Items/Boite_Allumettes/Boite_Allumettes.fbx"),
         ("Bougie", "Items/Bougie/Bougie.fbx"),
         ("BougieAllumee", "Items/Bougie_Allumee/Bougie_Allumee.fbx"),
         ("PiegeALoup", "Items/Piege_Loup/Piege_Loup.fbx"),

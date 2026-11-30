@@ -13,13 +13,14 @@ MonoBehaviour:
   m_Name: BoissonEndurance
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   displayName: Boisson endurance
-  description: Recharge l'endurance. Vitesse +20 % pendant 10 s.
+  description: Vitesse +20 % pendant 10 s.
   icon: {fileID: 0}
   type: 2
   worldPrefab: {fileID: 2004570067676961494, guid: dc1dc4251629ab64e90a255465cb965a, type: 3}
   value: 1.2
   duration: 10
   range: 10
+  member: 0
   isFake: 0
   fakeNoiseRadius: 20
   fakeMessage: "...ce n'\xE9tait pas ce que tu croyais."

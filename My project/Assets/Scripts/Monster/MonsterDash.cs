@@ -66,7 +66,7 @@ public class MonsterDash : MonoBehaviour
             return;
         }
 
-        if (monster.Suspended || monster.State != MonsterState.Patrol) return;
+        if (monster.Harmless || monster.Suspended || monster.State != MonsterState.Patrol) return;
         if (crawler != null && crawler.IsBusy) return;
 
         timer -= Time.deltaTime;
@@ -147,7 +147,7 @@ public class MonsterDash : MonoBehaviour
             SoundManager.Play(Sfx.MonsterGrowl, monster.HeadPosition, growlVolume, 30f);
         }
 
-        bool arrived = !agent.pathPending && agent.remainingDistance <= 0.6f;
+        bool arrived = agent.isOnNavMesh && !agent.pathPending && agent.remainingDistance <= 0.6f;
         if (arrived || dashTime > maxDuration) EndDash(true);
     }
 

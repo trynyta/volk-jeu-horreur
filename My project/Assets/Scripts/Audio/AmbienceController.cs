@@ -17,6 +17,11 @@ public class AmbienceController : MonoBehaviour
     [SerializeField] private Vector2 creakDistance = new Vector2(4f, 12f);
     [SerializeField, Range(0f, 1f)] private float creakVolume = 0.6f;
 
+    [Header("Corbeaux (dehors)")]
+    [SerializeField] private Vector2 crowInterval = new Vector2(20f, 60f);
+    [SerializeField, Range(0f, 1f)] private float crowVolume = 0.18f;
+    private float crowTimer;
+
     [Header("Battement de cœur")]
     [Tooltip("En dessous de cette distance au monstre, le cœur commence à battre")]
     [SerializeField] private float heartbeatRange = 12f;
@@ -38,18 +43,18 @@ public class AmbienceController : MonoBehaviour
     private void Start()
     {
         listener = Camera.main != null ? Camera.main.transform : transform;
-        drone = SoundManager.CreateLoop(Sfx.AmbientDrone, gameObject, droneVolume, false);
-        drone.Play();
+        // Consigne 25/11/2026 : plus de fond sonore en boucle (« vague »)
         creakTimer = Random.Range(creakInterval.x, creakInterval.y);
+        crowTimer = Random.Range(crowInterval.x * .3f, crowInterval.y * .5f);
     }
 
     private void Update()
     {
         bool over = GameManager.Instance != null && GameManager.Instance.IsGameOver;
-        drone.volume = Mathf.MoveTowards(drone.volume, over ? 0f : droneVolume, Time.deltaTime * 0.5f);
         if (over) return;
 
         UpdateCreaks();
+        UpdateCrows();
         UpdateHeartAndChase();
     }
 
@@ -63,6 +68,25 @@ public class AmbienceController : MonoBehaviour
         Vector3 pos = listener.position + new Vector3(dir.x, Random.Range(0.5f, 1.5f), dir.y);
         SoundManager.Play(Sfx.AmbientCreak, pos, creakVolume, 18f, 0.15f);
     }
+
+    /// <summary>
+    /// Corbeaux (consigne 25/11/2026) : seulement dehors, faible volume, de temps en temps (20 à 60 s),
+    /// de directions différentes.
+    /// </summary>
+    private void UpdateCrows()
+    {
+        crowTimer -= Time.deltaTime;
+        if (crowTimer > 0f) return;
+        crowTimer = Random.Range(crowInterval.x, crowInterval.y);
+        if (!IsOutside()) return;
+        Vector2 dir = Random.insideUnitCircle.normalized * Random.Range(15f, 30f);
+        Vector3 pos = listener.position + new Vector3(dir.x, Random.Range(6f, 12f), dir.y);
+        SoundManager.Play(Sfx.Crow, pos, crowVolume, 60f, .1f);
+    }
+
+    /// <summary>Dehors = rien au-dessus de la tête (pas de plafond ni de toit).</summary>
+    private bool IsOutside() =>
+        !Physics.Raycast(listener.position, Vector3.up, 30f, ~0, QueryTriggerInteraction.Ignore);
 
     private void UpdateHeartAndChase()
     {

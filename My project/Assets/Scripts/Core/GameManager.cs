@@ -74,6 +74,58 @@ public class GameManager : MonoBehaviour
         StartCoroutine(DeathSequence(monster));
     }
 
+    /// <summary>Screamer en cours (non mortel).</summary>
+    public bool IsJumpscaring { get; private set; }
+
+    /// <summary>
+    /// Screamer violent NON mortel (consigne 25/11/2026) : le joueur est resté trop près du monstre inoffensif.
+    /// Le monstre se jette sur son visage, flash, puis il disparaît (MonsterDirector le replace plus loin).
+    /// </summary>
+    public void Jumpscare(Monster monster, Action after)
+    {
+        if (IsGameOver || IsVictory || IsJumpscaring || monster == null) return;
+        StartCoroutine(JumpscareSequence(monster, after));
+    }
+
+    private IEnumerator JumpscareSequence(Monster monster, Action after)
+    {
+        IsJumpscaring = true;
+        BuildOverlay();
+        Transform cam = playerCamera;
+        if (player != null) player.CanMove = false;
+        SoundManager.Play2D(Sfx.PlayerCaught, 1f);
+        SoundManager.Play2D(Sfx.MonsterGrowl, 1f, .85f);
+        Transform mt = monster.transform;
+        monster.Suspended = true;
+        var agent = monster.GetComponent<UnityEngine.AI.NavMeshAgent>();
+        if (agent != null) agent.enabled = false;
+        Vector3 camFwd = cam.forward; camFwd.y = 0f; camFwd = camFwd.sqrMagnitude > .01f ? camFwd.normalized : Vector3.forward;
+        Quaternion camStart = cam.rotation;
+        const float dur = 1.1f;
+        for (float t = 0; t < dur; t += Time.deltaTime)
+        {
+            float k = t / dur;
+            float dist = Mathf.Lerp(1f, .25f, k * k);
+            Vector3 headOffset = monster.HeadPosition - mt.position;
+            mt.position = cam.position + camFwd * dist - headOffset;
+            mt.rotation = Quaternion.LookRotation(-camFwd);
+            cam.rotation = Quaternion.LookRotation(monster.HeadPosition - cam.position) * Quaternion.Euler(UnityEngine.Random.insideUnitSphere * 7f);
+            SetAlpha(flash, UnityEngine.Random.value < .4f ? .6f : .15f);
+            yield return null;
+        }
+        SetAlpha(flash, 0f);
+        SetAlpha(fade, 1f);
+        yield return new WaitForSeconds(.25f);
+        cam.rotation = camStart;
+        if (agent != null) agent.enabled = true;
+        monster.Suspended = false;
+        after?.Invoke();
+        for (float t = 0; t < .6f; t += Time.deltaTime) { SetAlpha(fade, 1f - t / .6f); yield return null; }
+        SetAlpha(fade, 0f);
+        if (player != null) player.CanMove = true;
+        IsJumpscaring = false;
+    }
+
     private IEnumerator DeathSequence(Monster monster)
     {
         BuildOverlay();
@@ -175,6 +227,7 @@ public class GameManager : MonoBehaviour
             else MonsterDirector.Instance.DefeatMonster();
         }
         HUD.Objective(victoryObjective);
+        HUD.ShowProgress(victoryObjective, 8f);
         HUD.Message("Silence. Plus rien ne bouge dans la maison...", 5f);
         OnVictory?.Invoke();
     }

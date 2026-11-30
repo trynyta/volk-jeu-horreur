@@ -22,6 +22,8 @@ public class MonsterAudio : MonoBehaviour
     [SerializeField] private float growlDistance = 30f;
     [SerializeField] private float growlCooldown = 6f;
     [Header("Voix (murmure terrifiant)")]
+    [Tooltip("Désactivé le 25/11/2026 (grincements trop forts)")]
+    [SerializeField] private bool enableVoice = false;
     [SerializeField, Range(0f, 1f)] private float voiceVolume = 0.6f;
     [SerializeField] private float voiceDistance = 20f;
     [Tooltip("Temps entre deux murmures quand il rôde (secondes)")]
@@ -81,8 +83,9 @@ public class MonsterAudio : MonoBehaviour
         }
 
         // Murmure rauque de temps en temps (plus souvent pendant la poursuite)
+        // Consigne 25/11/2026 : plus de bruits de grincement forts (murmure rauque coupé)
         voiceTimer -= Time.deltaTime;
-        if (voiceTimer <= 0f)
+        if (voiceTimer <= 0f && enableVoice)
         {
             Vector2 interval = chasing ? voiceIntervalChase : voiceIntervalIdle;
             voiceTimer = Random.Range(interval.x, interval.y);

@@ -13,13 +13,14 @@ MonoBehaviour:
   m_Name: BougieAllumee
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   displayName: "Bougie allum\xE9e"
-  description: "Br\xFBle un livre maudit (E sur le livre)."
+  description: "S'\xE9teint au bout de 2 min. Br\xFBle une photo pos\xE9e (E)."
   icon: {fileID: 0}
   type: 11
   worldPrefab: {fileID: 5264447337900778426, guid: 66650c09b1be9d64a93bca737aa68912, type: 3}
   value: 0
   duration: 0
   range: 10
+  member: 0
   isFake: 0
   fakeNoiseRadius: 20
   fakeMessage: "...ce n'\xE9tait pas ce que tu croyais."

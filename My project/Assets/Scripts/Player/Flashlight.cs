@@ -17,6 +17,14 @@ public class Flashlight : MonoBehaviour
     [Tooltip("En dessous de ce pourcentage, la lampe grésille")]
     [SerializeField, Range(0f, 1f)] private float lowBatteryThreshold = 0.2f;
 
+    [Header("Puissance (consigne 25/11/2026)")]
+    [Tooltip("Multiplie l'autonomie réglée ci-dessus (x2 = 10 min)")]
+    [SerializeField] private float batteryMultiplier = 2f;
+    [Tooltip("Multiplie l'intensité de la Spot Light")]
+    [SerializeField] private float intensityMultiplier = 2f;
+    [Tooltip("Multiplie la portée de la Spot Light")]
+    [SerializeField] private float rangeMultiplier = 1.8f;
+
     [Header("Son")]
     [Tooltip("Le clic de la lampe fait un tout petit bruit")]
     [SerializeField] private float toggleNoiseRadius = 1f;
@@ -51,6 +59,13 @@ public class Flashlight : MonoBehaviour
             enabled = false;
             return;
         }
+
+        // Consigne 25/11/2026 : autonomie doublée, éclaire plus fort et plus loin.
+        maxBattery *= batteryMultiplier;
+        startBattery *= batteryMultiplier;
+        spotLight.intensity *= intensityMultiplier;
+        spotLight.range *= rangeMultiplier;
+        spotLight.spotAngle = Mathf.Min(spotLight.spotAngle * 1.15f, 80f);
 
         battery = Mathf.Clamp(startBattery, 0f, maxBattery);
         baseIntensity = spotLight.intensity;

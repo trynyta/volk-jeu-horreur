@@ -175,10 +175,8 @@ public class PlayerController : MonoBehaviour
 
         // Course (Maj maintenue) : vers l'avant, pas accroupi, et avec de l'endurance.
         bool wantsRun = CanMove && CanRun && kb.leftShiftKey.isPressed && moving && !isCrouching && input.y > 0f;
-        if (exhausted && stamina >= maxStamina * 0.3f) exhausted = false;
-        bool running = wantsRun && !exhausted && stamina > 0f;
-
-        UpdateStamina(running);
+        // Plus d'endurance (consigne 25/11/2026) : course illimitée.
+        bool running = wantsRun;
 
         if (!moving) State = MoveState.Idle;
         else if (isCrouching) State = MoveState.Crouch;
@@ -211,12 +209,9 @@ public class PlayerController : MonoBehaviour
 
     private void TryJump()
     {
-        if (isCrouching || exhausted) return;
+        if (isCrouching) return;
 
         verticalVelocity = Mathf.Sqrt(2f * jumpHeight * -gravity);
-        stamina = Mathf.Max(0f, stamina - jumpStaminaCost);
-        staminaRegenTimer = staminaRegenDelay;
-        if (stamina <= 0f) exhausted = true;
 
         NoiseSystem.MakeNoise(transform.position, jumpNoiseRadius, gameObject);
         SoundManager.Play(Sfx.Jump, transform.position + Vector3.up * 1.5f, 0.5f, 6f);

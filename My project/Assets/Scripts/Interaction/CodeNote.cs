@@ -12,6 +12,15 @@ public class CodeNote : MonoBehaviour, IInteractable
 
     public string Prompt => "[E] Lire le papier";
 
+    private void Start()
+    {
+        // Écrit sur le papier avec la police « sang qui coule » (consigne 25/11/2026)
+        var w = WorldWriting.Create(code, transform.position + Vector3.up * .02f,
+                                    transform.rotation * Quaternion.Euler(90f, 0f, 0f), .09f, transform);
+        w.color = new Color(.5f, .02f, .02f);
+        w.Refresh();
+    }
+
     public void Interact(GameObject interactor)
     {
         HUD.Message($"Griffonné à la hâte : « {target} : {code} »", displayDuration);

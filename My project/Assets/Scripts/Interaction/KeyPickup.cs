@@ -12,6 +12,16 @@ public class KeyPickup : MonoBehaviour, IInteractable
 
     public string Prompt => $"[E] Ramasser : {displayName}";
 
+    private void Awake()
+    {
+        // Plusieurs modèles Blender possibles : on en garde un au hasard
+        var variants = new System.Collections.Generic.List<Transform>();
+        foreach (Transform c in transform) if (c.name.StartsWith("Modele_")) variants.Add(c);
+        if (variants.Count <= 1) return;
+        int keep = Random.Range(0, variants.Count);
+        for (int i = 0; i < variants.Count; i++) variants[i].gameObject.SetActive(i == keep);
+    }
+
     public void Interact(GameObject interactor)
     {
         if (!interactor.TryGetComponent(out KeyRing ring)) return;

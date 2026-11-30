@@ -1,0 +1,130 @@
+Mono path[0] = 'E:/VOLK/volk-jeu-horreur/Build/Test/Maison_Data/Managed'
+Mono config path = 'E:/VOLK/volk-jeu-horreur/Build/Test/MonoBleedingEdge/etc'
+CodeReloadManager initialized
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.6.10f1 (40e81493c67d)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=262144, entitiesPerBlock=1024, blocksPerSlotPage=0, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path E:/VOLK/volk-jeu-horreur/Build/Test/Maison_Data/UnitySubsystems
+Forcing GfxDevice: Null
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+NullGfxDevice:
+    Version:  NULL 1.0 [1.0]
+    Renderer: Null Device
+    Vendor:   Unity Technologies
+Begin MonoManager ReloadAssembly
+- Finished resetting the current domain, in  0.010 seconds
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Microsoft Media Foundation video decoding to texture disabled: graphics device is Null, only Direct3D 11 and Direct3D 12 (only on desktop) are supported for hardware-accelerated video decoding.
+UnloadTime: 7.185500 ms
+[Zones][TEST] Code Cuisine = 3546
+[Zones][TEST] Code Étage 1 = 7443
+[Zones][TEST] Code Étage 2 = 8907
+[Zones] Départ : 3 zones ouvertes, 14 points d'apparition.
+[Spawn] bougie → Salon
+[Spawn] bougie → Salon
+[Spawn] coffre → Entrée
+[Spawn] coffre → Jardin
+[Spawn] coffre → Salon
+[Spawn] croix → Entrée
+[Spawn] croix → Salon
+[Spawn] socle → Salon
+[Spawn] cle (Salle à manger) → Entrée
+[Spawn] code (Cuisine) → Jardin
+[Spawn] Départ : 10 objets placés.
+[Monstre] Humeur : Trompeur
+[Monstre] Apparition à (-6.25, 0.00, -3.00)
+[Monstre] Humeur : Trompeur
+[Monstre] Passage devant le joueur n°1 (7,4 m devant lui)
+[Spawn] croix → Jardin
+[Spawn] croix → Jardin
+[Spawn] croix → Jardin
+[Spawn] croix → Jardin
+[Spawn] Plus de point libre dans les zones ouvertes : réutilisation.
+[Spawn] croix → Jardin
+[Spawn] Plus de point libre dans les zones ouvertes : réutilisation.
+[Spawn] croix → Jardin
+[Spawn] Plus de point libre dans les zones ouvertes : réutilisation.
+[Spawn] croix → Salon
+[Spawn] Plus de point libre dans les zones ouvertes : réutilisation.
+[Spawn] croix → Entrée
+[Zones] Zone ouverte : Salle à manger (+5 points, total 19).
+[Spawn] coffre → Salle à manger
+[Spawn] code (Étage 1) → Salle à manger
+[Zones] Zone ouverte : Cuisine (+4 points, total 23).
+[Spawn] coffre → Cuisine
+[Spawn] cle (Abri de jardin) → Salle à manger
+[Zones] Zone ouverte : Étage 1 (+14 points, total 37).
+[Spawn] coffre → Étage 1
+[Spawn] cle (Débarras) → Étage 1
+[Spawn] coffre_code (Sous-sol) → Étage 1
+[Spawn] code (Sous-sol) → Étage 1
+[Spawn] cle (Chambre 3) → Cuisine
+[Spawn] photo → Étage 1
+[Spawn] receptacle → Étage 1
+[Spawn] photo → Étage 1
+[Spawn] receptacle → Étage 1
+[Zones] Zone ouverte : Abri de jardin (+1 points, total 38).
+[Spawn] coffre → Abri de jardin
+[Zones] Zone ouverte : Débarras (+5 points, total 43).
+[Spawn] coffre → Débarras
+[Spawn] cle (Sous-sol) → Étage 1
+[Zones] Zone ouverte : Chambre 3 (+5 points, total 48).
+[Spawn] coffre → Chambre 3
+[Zones] Zone ouverte : Sous-sol (+9 points, total 57).
+[Spawn] coffre → Sous-sol
+[Spawn] code (Étage 2) → Débarras
+[Spawn] cle (Chaufferie) → Salle à manger
+[Zones] Zone ouverte : Étage 2 (+7 points, total 64).
+[Spawn] coffre → Étage 2
+[Spawn] cle (Placard) → Étage 1
+[Spawn] cle (Grenier) → Étage 1
+[Zones] Zone ouverte : Chaufferie (+5 points, total 69).
+[Spawn] coffre → Chaufferie
+[Zones] Zone ouverte : Placard (+4 points, total 73).
+[Spawn] coffre → Placard
+[Zones] Zone ouverte : Grenier (+4 points, total 77).
+[Spawn] coffre → Grenier
+[Spawn] bougie → Débarras
+[Rituel] Photo brûlée : 1/6
+[Monstre] Niveau 1 : Calme, erre, attrape si proche (vitesse x0,75, clones 3)
+[Spawn] photo → Étage 2
+[Spawn] receptacle → Étage 2
+[Spawn] bougie → Étage 2
+[Rituel] Photo brûlée : 2/6
+[Monstre] Niveau 2 : Cherche plus souvent (vitesse x0,95, clones 6)
+[Spawn] photo → Étage 2
+[Spawn] receptacle → Étage 2
+[Spawn] bougie → Chambre 3
+[Rituel] Photo brûlée : 3/6
+[Monstre] Niveau 3 : Agressif, suit les bruits (vitesse x1,15, clones 9)
+[Spawn] photo → Étage 1
+[Spawn] receptacle → Étage 1
+[Spawn] bougie → Chaufferie
+[Rituel] Photo brûlée : 4/6
+[Monstre] Niveau 4 : Très agressif, chasse (vitesse x1,35, clones 12)
+[Spawn] photo → Étage 1
+[Spawn] receptacle → Étage 1
+[Spawn] bougie → Chambre 3
+[Rituel] Photo brûlée : 5/6
+[Monstre] Niveau 5 : En pétard, chasse en permanence (vitesse x1,6, clones 15)
+[Monstre] Humeur : Trompeur
+[Monstre] Humeur : Chasseur
+[Monstre] Humeur : Rodeur
+[Monstre] Humeur : Trompeur
+[Spawn] bougie → Cuisine
+[Rituel] Photo brûlée : 6/6
+[Monstre] A vu son reflet : vaincu, au sol en (-6.00, 0.00, -4.60)
+[TEST] Fini : 331 OK, 0 échecs, 0 erreurs console → E:\VOLK\volk-jeu-horreur\Tests\rapport_test.txt
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+CodeReloadManager destroyed

@@ -26,7 +26,7 @@ public class CloneSpawner : MonoBehaviour
     {
         var md = MonsterDirector.Instance;
         Monster m = md != null ? md.Current : null;
-        if (m == null || !m.isActiveAndEnabled || m.IsDead) return;
+        if (m == null || !m.isActiveAndEnabled || m.IsDead || m.Harmless) return;
         if (GameManager.Instance != null && GameManager.Instance.IsGameOver) return;
 
         timer -= Time.deltaTime;

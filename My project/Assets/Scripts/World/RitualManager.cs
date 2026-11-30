@@ -4,7 +4,7 @@ using UnityEngine;
 /// <summary>
 /// Rituel du miroir (consignes section 7). 1 rituel = brûler 1 photo de famille, 6 en tout.
 /// 1) poser la photo sur SON réceptacle (PhotoReceptacle) ;
-/// 2) allumette + bougie → bougie allumée (bruit très fort) ;
+/// 2) bougie allumée au feu de camp du jardin (plus d'allumettes, 25/11/2026), elle tient 2 min ;
 /// 3) bougie allumée sur la photo posée → elle brûle (bruit très fort), le réceptacle donne un morceau de miroir ;
 /// 4) les morceaux se posent sur le socle (MirrorPedestal) ; à 6, le miroir est complet et le joueur le prend ;
 /// 5) fin : montrer son reflet au vrai monstre (PlayerMirror) → victoire.
@@ -55,7 +55,12 @@ public class RitualManager : MonoBehaviour
         if (Instance == this) Instance = null;
     }
 
-    private void Start() => UpdateObjective();
+    private void Start()
+    {
+        UpdateObjective();
+        // Tutoriel (consigne 25/11/2026) : bougies + feu de camp, plus d'allumettes
+        HUD.Message("Trouve des bougies dans la maison et allume-les au feu de camp. Une bougie allumée tient 2 minutes.", 7f);
+    }
 
     private void UpdateObjective()
     {
@@ -65,21 +70,71 @@ public class RitualManager : MonoBehaviour
         HUD.Objective($"Photos brûlées : {BooksBurned} / {booksToWin}   Miroir : {ShardsPlaced} / {booksToWin}{carried}");
     }
 
-    /// <summary>Allume une bougie de l'inventaire avec une allumette (les deux doivent y être).</summary>
-    public bool TryLightCandle(Inventory inv, GameObject who)
+    [Header("Bougie allumée (consigne 25/11/2026)")]
+    [Tooltip("Une bougie allumée s'éteint au bout de ce temps (secondes) et elle est perdue")]
+    [SerializeField] private float candleLifetime = 120f;
+    [Tooltip("Pendant ces dernières secondes, la flamme faiblit et vacille")]
+    [SerializeField] private float candleWarning = 15f;
+
+    // Heure d'extinction de chaque bougie allumée portée (la plus ancienne d'abord)
+    private readonly System.Collections.Generic.List<float> candleEnds = new System.Collections.Generic.List<float>();
+    private Inventory trackedInv;
+
+    /// <summary>0..1 : force de la flamme de la bougie allumée la plus ancienne (1 = normale, baisse les 15 dernières s).</summary>
+    public float CandleStrength01
     {
-        int candle = inv.IndexOf(ItemType.Candle);
-        int match = inv.IndexOf(ItemType.Match);
+        get
+        {
+            if (candleEnds.Count == 0) return 1f;
+            float left = candleEnds[0] - Time.time;
+            return left >= candleWarning ? 1f : Mathf.Clamp01(left / candleWarning);
+        }
+    }
+
+    /// <summary>Allume une bougie de l'inventaire au feu de camp. Plus d'allumettes (consigne 25/11/2026).</summary>
+    public bool TryLightCandleAtFire(Inventory inv, GameObject who)
+    {
+        int candle = inv != null ? inv.IndexOf(ItemType.Candle) : -1;
         if (candle < 0) { HUD.Message("Il te faut une bougie."); return false; }
-        if (match < 0) { HUD.Message("Il te faut une allumette."); return false; }
         if (litCandleItem == null) { Debug.LogError("RitualManager : 'Bougie allumée' non assignée.", this); return false; }
 
         inv.SetAt(candle, litCandleItem);
-        inv.RemoveAt(match);
+        trackedInv = inv;
+        candleEnds.Add(Time.time + candleLifetime);
         SoundManager.Play(Sfx.FlashlightClick, who.transform.position, .8f, 10f, .3f);
         NoiseSystem.MakeNoise(who.transform.position, lightCandleNoise, who);
-        HUD.Message("La bougie s'allume... trouve une photo posée sur son réceptacle.", 3f);
+        HUD.Message($"La bougie s'allume. Elle tiendra {Mathf.RoundToInt(candleLifetime / 60f)} minutes... vite, une photo.", 3f);
         return true;
+    }
+
+    /// <summary>Ancien appel (allumette) : renvoie vers le feu de camp.</summary>
+    public bool TryLightCandle(Inventory inv, GameObject who)
+    {
+        HUD.Message("Allume la bougie au feu de camp, dans le jardin.");
+        return false;
+    }
+
+    private void Update()
+    {
+        if (trackedInv == null || candleEnds.Count == 0) return;
+        // Bougie allumée utilisée (photo brûlée) ou lâchée : on oublie son minuteur
+        int lit = 0;
+        for (int i = 0; i < trackedInv.SlotCount; i++)
+        {
+            var it = trackedInv.GetItem(i);
+            if (it != null && it.type == ItemType.LitCandle) lit++;
+        }
+        while (candleEnds.Count > lit) candleEnds.RemoveAt(0);
+
+        // Bougie éteinte : elle est perdue, une nouvelle apparaît ailleurs
+        if (candleEnds.Count > 0 && Time.time >= candleEnds[0])
+        {
+            candleEnds.RemoveAt(0);
+            int idx = trackedInv.IndexOf(ItemType.LitCandle);
+            if (idx >= 0) trackedInv.RemoveAt(idx);
+            HUD.Message("La bougie s'est éteinte. Elle est perdue.", 3f);
+            if (SpawnManager.Instance != null) SpawnManager.Instance.OnCandleUsed();
+        }
     }
 
     public bool HasLitCandle(Inventory inv) => inv != null && inv.IndexOf(ItemType.LitCandle) >= 0;
@@ -92,6 +147,8 @@ public class RitualManager : MonoBehaviour
         if (lit < 0) { HUD.Message("Il faut une bougie allumée pour brûler la photo."); return false; }
 
         inv.RemoveAt(lit);
+        if (candleEnds.Count > 0) candleEnds.RemoveAt(0);
+        if (SpawnManager.Instance != null) SpawnManager.Instance.OnCandleUsed(); // bougie utilisée → une nouvelle apparaît
         NoiseSystem.MakeNoise(receptacle.transform.position, burnBookNoise, who);
         SoundManager.Play(Sfx.AltarDeposit, receptacle.transform.position, 1f, 40f, 0f);
         receptacle.Burn(burnDuration, OnRitualDone);
@@ -165,6 +222,8 @@ public class RitualManager : MonoBehaviour
     {
         BooksBurned++;
         UpdateObjective();
+        // Consigne 25/11/2026 : progression affichée quelques secondes seulement, puis fondu
+        HUD.ShowProgress($"Rituel {BooksBurned} / {booksToWin}", 4f);
         Debug.Log($"[Rituel] Photo brûlée : {BooksBurned}/{booksToWin}");
         OnBookBurned?.Invoke(BooksBurned);
 

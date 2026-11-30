@@ -89,6 +89,11 @@ public static class PropsDressing
         // Jardin (objets isolés)
         ["Buisson"] = new[] { "Jardin/Haie" },
         ["Pierre"] = new[] { "Jardin/Rochers" },
+        ["Tombe"] = new[] { "Jardin/Tombe_Croix", "Jardin/Tombe_Stele", "Jardin/Tombe_Croix_2" },
+        ["BoiteAuxLettres"] = new[] { "Jardin/Boite_Lettres" },
+        ["Epouvantail"] = new[] { "Jardin/Epouvantail" },
+        ["Souche"] = new[] { "Jardin/Souche" },
+        ["SacsJute"] = new[] { "Jardin/Sacs_Jute" },
     };
 
     // Ensembles (plusieurs cubes sous un même parent) -> un modèle pour tout l'ensemble
@@ -180,6 +185,7 @@ public static class PropsDressing
             Quaternion rot = t.rotation;
             if (Objets.TryGetValue(key, out var m)) models = m;
             else if (key == "PH_Tableau") { models = Tableaux; rot = FaceInside(t.position); }
+            else if (key.StartsWith("P_")) models = new[] { key.Substring(2).Replace('-', '/') }; // aménagement : « P_<Catégorie>-<Modèle> », cube à la taille du modèle
             if (models == null) continue;
             // cube déjà habillé = rendu désactivé (testé plus haut) ; plusieurs cubes peuvent porter le même nom
             if (Place(Pick(models, key, turn), t, rot, rend.bounds, cache, key == "Pierre" || key == "Buisson" ? 2.5f : 1.6f))
@@ -222,8 +228,11 @@ public static class PropsDressing
         // taille du modèle dans son propre repère (orientation finale)
         var mb = LocalBounds(inst, yawRot);
         var bx = LocalSize(box, yawRot);
-        float s = Mathf.Min(bx.x / Mathf.Max(mb.x, .001f), bx.z / Mathf.Max(mb.z, .001f), bx.y / Mathf.Max(mb.y, .001f));
-        s = Mathf.Clamp(s, .45f, maxScale);
+        // Consigne 25/11/2026 : échelle réelle. Les modèles Blender sont en mètres : on garde leur taille (x1)
+        // quand elle est plausible pour l'emplacement ; sinon on ajuste sur la hauteur (pas sur l'axe le plus petit,
+        // qui rétrécissait les objets).
+        float sh = bx.y / Mathf.Max(mb.y, .001f);
+        float s = sh > .5f && sh < 2f ? 1f : Mathf.Clamp(sh, .45f, maxScale);
         inst.transform.localScale = Vector3.one * s / Lossy(parent);
 
         var wb = WorldBounds(inst);
