@@ -172,7 +172,7 @@ public class MonsterDirector : MonoBehaviour
         if (mood != null && mood.patrolsHidingSpots)
         {
             var extra = new System.Collections.Generic.List<Transform>();
-            foreach (var spot in FindObjectsByType<HidingSpot>(FindObjectsSortMode.None))
+            foreach (var spot in FindObjectsByType<HidingSpot>())
                 foreach (Transform p in points)
                 {
                     if (p == null) continue;

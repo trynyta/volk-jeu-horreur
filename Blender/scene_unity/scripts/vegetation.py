@@ -38,8 +38,10 @@ def famille(bib, prefixe):
 def collision_de(nom):
     if nom.startswith(("I_", "P_Arbre_Mort")):
         return "tronc"
-    if nom.startswith(("P_Cloture", "P_Grillage", "P_Haie", "P_Portail", "P_Tombe", "V_rock", "V_tree_stump", "V_root", "P_Rochers", "P_Souche")):
+    if nom.startswith(("P_Cloture", "P_Grillage", "P_Haie", "P_Portail", "P_Tombe")):
         return "boite"
+    if nom.startswith(("V_rock", "V_tree_stump", "V_root", "P_Rochers", "P_Souche")):
+        return "sol"   # tas de débris : une boîte englobante ferait un mur invisible autour du tas
     return "aucune"
 
 

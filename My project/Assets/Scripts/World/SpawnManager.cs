@@ -132,7 +132,7 @@ public class SpawnManager : MonoBehaviour
     {
         zm = ZoneManager.Instance;
         if (zm == null) { Debug.LogError("SpawnManager : aucun ZoneManager.", this); enabled = false; return; }
-        doors = FindObjectsByType<Door>(FindObjectsSortMode.None);
+        doors = FindObjectsByType<Door>();
         foreach (Zone z in zm.AllZones)
         {
             foreach (Transform t in z.spawnPoints) if (t != null) pointZone[t] = z;

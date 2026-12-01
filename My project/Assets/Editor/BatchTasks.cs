@@ -33,7 +33,7 @@ public static class BatchTasks
         if (System.IO.File.Exists(MenuScene))
         {
             var scene = UnityEditor.SceneManagement.EditorSceneManager.OpenScene(MenuScene);
-            foreach (var menu in UnityEngine.Object.FindObjectsByType<MainMenu>(FindObjectsSortMode.None))
+            foreach (var menu in UnityEngine.Object.FindObjectsByType<MainMenu>())
             {
                 var so = new SerializedObject(menu);
                 so.FindProperty("gameSceneName").stringValue = "Maison";

@@ -30,7 +30,7 @@ public class ZoneManager : MonoBehaviour
     private void Awake()
     {
         Instance = this;
-        zones = FindObjectsByType<Zone>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        zones = FindObjectsByType<Zone>(FindObjectsInactive.Include);
         GenerateCodes();
 
         foreach (Zone z in zones)

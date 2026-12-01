@@ -185,14 +185,14 @@ public class GameManager : MonoBehaviour
     /// <summary>Silence total : plus aucun son d'ambiance ni du monstre.</summary>
     private static void SilenceAll()
     {
-        foreach (var src in FindObjectsByType<AudioSource>(FindObjectsSortMode.None))
+        foreach (var src in FindObjectsByType<AudioSource>())
         {
             src.Stop();
             // Les voix du SoundManager restent utilisables (pas du joueur, tête arrachée...)
             if (src.GetComponentInParent<SoundManager>() == null) src.enabled = false;
         }
-        foreach (var amb in FindObjectsByType<AmbienceController>(FindObjectsSortMode.None)) amb.enabled = false;
-        foreach (var ma in FindObjectsByType<MonsterAudio>(FindObjectsSortMode.None)) ma.enabled = false;
+        foreach (var amb in FindObjectsByType<AmbienceController>()) amb.enabled = false;
+        foreach (var ma in FindObjectsByType<MonsterAudio>()) ma.enabled = false;
     }
 
     /// <summary>Le joueur arrache la tête du monstre vaincu : fin de la partie.</summary>

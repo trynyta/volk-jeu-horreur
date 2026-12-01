@@ -85,7 +85,7 @@ public static partial class WorldBlockoutBuilder
     static List<Vector3> KeepFreePoints()
     {
         var pts = new List<Vector3>();
-        foreach (var t in Object.FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        foreach (var t in Object.FindObjectsByType<Transform>(FindObjectsInactive.Include))
         {
             if (!t.name.StartsWith("Cachette_")) continue;
             pts.Add(t.position);

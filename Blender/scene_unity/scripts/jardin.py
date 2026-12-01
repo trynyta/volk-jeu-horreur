@@ -57,14 +57,20 @@ def run():
         g = obj(gnom)
         if g and g.parent == zone:
             groupe_abri += list(g.children) if gnom != "SousZone_Abri" else [g]
-    pts = obj("PointsApparition")
-    for p in list(pts.children):
+    # points d'apparition eux-mêmes (SP_*), pas leurs dossiers par pièce qui restent à l'origine
+    for p in [o for o in bpy.data.objects if o.name.startswith("SP_")]:
         t = p.matrix_world.translation
         if lo.x - 1 <= t.x <= hi.x + 1 and lo.y - 1 <= t.y <= hi.y + 1:
             groupe_abri.append(p)
     for o in groupe_abri:
         deplacer_monde(o, delta_abri)
         o["deja_place"] = True
+    # points du jardin restés dans l'ancien grand jardin, hors de la nouvelle clôture : ramenés à 1,5 m à l'intérieur
+    lim = NOUVEAU - 1.5
+    for p in [o for o in bpy.data.objects if o.name.startswith("SP_Jardin_")]:
+        t = p.matrix_world.translation
+        if abs(t.x) > lim or abs(t.y) > lim:
+            deplacer_monde(p, V((max(-lim, min(lim, t.x)) - t.x, max(-lim, min(lim, t.y)) - t.y, 0)))
 
     # 2) Terrain, clôtures et chemin : reconstruits plus tard aux nouvelles limites
     for gnom in ("Terrain", "Cloture", "Grillage", "Chemin"):

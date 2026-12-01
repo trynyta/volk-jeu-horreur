@@ -122,7 +122,7 @@ public static class RefonteImport
             if (p.nom.StartsWith("Papier_Peint_Lambeaux")) PlaquerAuMur(go, 0.3f);
             // collisions : seulement les objets qui doivent arrêter le joueur. Les petits objets (< 35 cm : papiers, livres, rats,
             // bouteilles...) et la déco murale n'en ont aucune, sinon le joueur bute dessus ou flotte au-dessus.
-            bool bloque = (p.collision == "boite" || p.collision == "tronc") && b.size.y >= 0.35f;
+            bool bloque = (p.collision == "boite" || p.collision == "tronc" || p.collision == "sol") && b.size.y >= 0.35f;
             foreach (var c in go.GetComponentsInChildren<Collider>(true)) c.enabled = bloque;
             if (bloque) AjouterCollision(go, p.collision);
             nProps++;
@@ -158,7 +158,7 @@ public static class RefonteImport
         // 6) NavMesh (NavMeshSurface du paquet AI Navigation, s'il est utilisé)
         var typeSurface = AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType("Unity.AI.Navigation.NavMeshSurface")).FirstOrDefault(t => t != null);
         if (typeSurface != null)
-            foreach (var s in UnityEngine.Object.FindObjectsByType(typeSurface, FindObjectsSortMode.None))
+            foreach (var s in UnityEngine.Object.FindObjectsByType(typeSurface))
                 typeSurface.GetMethod("BuildNavMesh")?.Invoke(s, null);
 
         EditorSceneManager.MarkSceneDirty(scene);
@@ -175,10 +175,23 @@ public static class RefonteImport
         Physics.SyncTransforms();
         var props = racine.transform.Cast<Transform>().Where(t => t.gameObject.activeSelf).ToList();
         // meubles du blockout encore affichés (ils portent les collisions et parfois un script : on garde ceux-là)
-        var modeles = UnityEngine.Object.FindObjectsByType<Transform>(FindObjectsSortMode.None)
+        var modeles = UnityEngine.Object.FindObjectsByType<Transform>()
             .Where(t => t.name.StartsWith("Modele_") && t.gameObject.activeInHierarchy && t.root.name != "Zone_Jardin"
                         && t.GetComponentsInChildren<Renderer>().Any(r => r.enabled)).ToList();
-        int nLustre = 0, nMasque = 0, nMonte = 0;
+        int nLustre = 0, nMasque = 0, nMonte = 0, nReleve = 0, nOrphelin = 0;
+
+        // 0) props exportés 20 cm sous le plancher (malles, tonneaux, cartons...) : reposés sur la dalle
+        foreach (var p in props)
+        {
+            var b = Englobante(p.gameObject);
+            var propres = p.GetComponentsInChildren<Collider>(true);
+            var sol = Physics.RaycastAll(new Vector3(b.center.x, b.min.y + 0.3f, b.center.z), Vector3.down, 0.6f, ~0, QueryTriggerInteraction.Ignore)
+                .Where(h => !propres.Contains(h.collider)).OrderBy(h => h.distance).FirstOrDefault();
+            if (sol.collider == null || !sol.collider.name.StartsWith("Dalle")) continue;
+            float enfonce = sol.point.y - b.min.y;
+            if (enfonce > 0.15f && enfonce < 0.25f) { p.position += Vector3.up * enfonce; nReleve++; }
+        }
+        Physics.SyncTransforms();
 
         foreach (var p in props)
         {
@@ -215,15 +228,27 @@ public static class RefonteImport
             if (fenetres.Any(f => Recouvre(Englobante(m.gameObject), f) > 0.25f))
             { foreach (var r in m.GetComponentsInChildren<Renderer>()) r.enabled = false; nMasque++; }
 
+        // 4 bis) petit objet plat (couverts, assiettes) dont le meuble porteur a été retiré ou masqué : il flotterait, on le retire
+        var visibles = UnityEngine.Object.FindObjectsByType<Renderer>().Where(r => r.enabled && r.gameObject.activeInHierarchy).ToList();
+        foreach (var p in props.Where(t => t.gameObject.activeSelf))
+        {
+            var b = Englobante(p.gameObject);
+            if (b.size.y >= 0.15f) continue;
+            bool porte = visibles.Any(r => !r.transform.IsChildOf(p) && Mathf.Abs(r.bounds.max.y - b.min.y) < 0.06f
+                && b.center.x >= r.bounds.min.x && b.center.x <= r.bounds.max.x && b.center.z >= r.bounds.min.z && b.center.z <= r.bounds.max.z);
+            if (!porte) { p.gameObject.SetActive(false); nOrphelin++; }
+        }
+
         // 5) vitres : le verre glTF arrive en opaque (plaques grises) -> verre sale transparent du projet
         int nVitre = 0;
         var verre = AssetDatabase.LoadAssetAtPath<Material>(Path.Combine(Dossier, "Verre_Sale_Transparent.mat"));
         if (verre != null)
-            foreach (var r in UnityEngine.Object.FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None))
+            foreach (var r in UnityEngine.Object.FindObjectsByType<MeshRenderer>())
                 if (r.sharedMaterial != null && r.sharedMaterial.name == "Verre_Sale") { r.sharedMaterial = verre; nVitre++; }
 
         EditorSceneManager.MarkSceneDirty(racine.scene);
-        Debug.Log($"[Refonte] corrections : {nVitre} vitres transparentes, {nLustre} lustres accrochés, {nMonte} objets muraux remontés, {nMasque} doublons/objets encastrés retirés.");
+        Debug.Log($"[Refonte] corrections : {nVitre} vitres transparentes, {nLustre} lustres accrochés, {nMonte} objets muraux remontés, {nMasque} doublons/objets encastrés retirés, "
+            + $"{nReleve} props enfoncés reposés au sol, {nOrphelin} petits objets sans support retirés.");
     }
 
     static float Horiz(Vector3 v) => new Vector2(v.x, v.z).magnitude;
@@ -313,9 +338,9 @@ public static class RefonteImport
         var inv = go.transform.worldToLocalMatrix;
         var centreLocal = inv.MultiplyPoint3x4(b.center);
         if (type == "sol")
-        {   // terrain : collision exacte (le joueur marche dessus, le NavMesh s'y appuie)
-            var mf = go.GetComponent<MeshFilter>();
-            if (mf && mf.sharedMesh) go.AddComponent<MeshCollider>().sharedMesh = mf.sharedMesh;
+        {   // collision exacte (terrain, porche, tas de débris) : le joueur marche dessus et passe dans les vides
+            foreach (var mf in go.GetComponentsInChildren<MeshFilter>())
+                if (mf.sharedMesh) mf.gameObject.AddComponent<MeshCollider>().sharedMesh = mf.sharedMesh;
             return;
         }
         if (type == "tronc")

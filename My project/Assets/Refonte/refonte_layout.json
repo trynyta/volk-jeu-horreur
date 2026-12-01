@@ -5297,6 +5297,106 @@
 "up": []
 },
 {
+"path": "Zone_Jardin/PointsApparition/Jardin/SP_Jardin_03",
+"pos0": [
+25.0,
+0.05,
+0.0
+],
+"remplace": false,
+"nom": "SP_Jardin_03",
+"pos": [
+21.5,
+0.05,
+0.0
+],
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"up": [
+0.0,
+1.0,
+0.0
+]
+},
+{
+"path": "Zone_Jardin/PointsApparition/Jardin/SP_Jardin_04",
+"pos0": [
+-25.0,
+0.05,
+0.0
+],
+"remplace": false,
+"nom": "SP_Jardin_04",
+"pos": [
+-19.0,
+0.05,
+-1.0
+],
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"up": [
+0.0,
+1.0,
+0.0
+]
+},
+{
+"path": "Zone_Jardin/PointsApparition/Jardin/SP_Jardin_08",
+"pos0": [
+20.0,
+0.05,
+-30.0
+],
+"remplace": false,
+"nom": "SP_Jardin_08",
+"pos": [
+20.0,
+0.05,
+-20.0
+],
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"up": [
+0.0,
+1.0,
+0.0
+]
+},
+{
+"path": "Zone_Jardin/PointsApparition/Abri/SP_Abri_01",
+"pos0": [
+-24.0,
+0.05,
+-14.0
+],
+"remplace": false,
+"nom": "SP_Abri_01",
+"pos": [
+-19.5,
+0.05,
+19.5
+],
+"fwd": [
+0.0,
+0.0,
+1.0
+],
+"up": [
+0.0,
+1.0,
+0.0
+]
+},
+{
 "path": "Zone_Jardin/Lumieres/Lumiere_Abri",
 "pos0": [
 -24.0,
@@ -27996,211 +28096,211 @@
 },
 {
 "nom": "Auvent_Bois",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_00",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_01",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_02",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_03",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_05",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_06",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_07",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_09",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_10",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_11",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_12",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_13",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_14",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_15",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_17",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_18",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_19",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_20",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_21",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_23",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_25",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_26",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_27",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_28",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_29",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_30",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_32",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_33",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_Foret_00",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_Foret_01",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_Foret_02",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_Foret_03",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_Foret_04",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_Foret_05",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_Foret_07",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_Foret_08",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_Foret_09",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_Foret_10",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_Foret_11",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_Foret_12",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_Foret_13",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_Foret_14",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_Foret_16",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_Foret_17",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_Foret_18",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_Foret_19",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_Foret_20",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_Foret_21",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_Foret_23",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_Foret_24",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Debris_Foret_25",
-"type": "boite"
+"type": "sol"
 },
 {
 "nom": "Foret_Sapin_000",

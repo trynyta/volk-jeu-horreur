@@ -11,7 +11,7 @@ using UnityEngine.UI;
 public class MainMenu : MonoBehaviour
 {
     [Header("Scène du jeu")]
-    [SerializeField] private string gameSceneName = "MaisonTest";
+    [SerializeField] private string gameSceneName = "Maison";
 
     [Header("Panneaux")]
     [SerializeField] private GameObject mainPanel;

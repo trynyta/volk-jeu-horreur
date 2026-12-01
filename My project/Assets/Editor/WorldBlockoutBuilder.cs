@@ -852,9 +852,9 @@ public static partial class WorldBlockoutBuilder
     static void WireSwitches()
     {
         var lightsByPiece = new Dictionary<string, Light>();
-        foreach (var l in Object.FindObjectsByType<Light>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        foreach (var l in Object.FindObjectsByType<Light>(FindObjectsInactive.Include))
             if (l.name.StartsWith("Lumiere_")) lightsByPiece[l.name.Substring("Lumiere_".Length)] = l;
-        foreach (var t in Object.FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        foreach (var t in Object.FindObjectsByType<Transform>(FindObjectsInactive.Include))
         {
             if (!t.name.StartsWith("Interrupteur_")) continue;
             string piece = t.name.Substring("Interrupteur_".Length);
@@ -1078,7 +1078,7 @@ public static partial class WorldBlockoutBuilder
         var surface = go.AddComponent<Unity.AI.Navigation.NavMeshSurface>();
         surface.collectObjects = Unity.AI.Navigation.CollectObjects.All;
         surface.useGeometry = UnityEngine.AI.NavMeshCollectGeometry.PhysicsColliders;
-        foreach (var d in Object.FindObjectsByType<Door>(FindObjectsSortMode.None))
+        foreach (var d in Object.FindObjectsByType<Door>())
             d.gameObject.AddComponent<Unity.AI.Navigation.NavMeshModifier>().ignoreFromBuild = true;
         var player = Object.FindAnyObjectByType<PlayerController>();
         if (player != null) player.gameObject.AddComponent<Unity.AI.Navigation.NavMeshModifier>().ignoreFromBuild = true;

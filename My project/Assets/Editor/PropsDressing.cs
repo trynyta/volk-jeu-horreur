@@ -149,7 +149,7 @@ public static class PropsDressing
         var cache = new Dictionary<string, GameObject>();
         var turn = new Dictionary<string, int>();
         int placed = 0;
-        var all = Object.FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None)
+        var all = Object.FindObjectsByType<Transform>(FindObjectsInactive.Include)
                         .OrderBy(t => GetPath(t)).ToList();
 
         foreach (var t in all)

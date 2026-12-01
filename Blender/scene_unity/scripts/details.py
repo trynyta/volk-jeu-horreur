@@ -195,7 +195,7 @@ def auvent_et_soubassement(parent):
     boite(bois, V((cx, MUR_Y + P - 0.1, H - 0.05)), (L, 0.12, 0.14))
     boite(bois, V((cx, MUR_Y + 0.55, 0.09)), (L, 1.1, 0.18))                                    # perron
     objet("Auvent_Toit", toit, parent, "toit")
-    objet("Auvent_Bois", bois, parent, "planches_brutes", "boite")
+    objet("Auvent_Bois", bois, parent, "planches_brutes", "sol")  # collision exacte : on passe sous l'auvent
 
 
 def ampoules(parent, plan):

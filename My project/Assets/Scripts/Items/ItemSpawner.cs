@@ -29,7 +29,7 @@ public class ItemSpawner : MonoBehaviour
 #if UNITY_6000_4_OR_NEWER
         return FindObjectsByType<Chest>();
 #else
-        return FindObjectsByType<Chest>(FindObjectsSortMode.None);
+        return FindObjectsByType<Chest>();
 #endif
     }
 
