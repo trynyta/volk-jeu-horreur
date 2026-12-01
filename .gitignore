@@ -12,3 +12,6 @@ My project/Logs/
 *.blend2
 __pycache__/
 *.pyc
+
+# Builds du jeu (trop lourds pour GitHub)
+/Build/
