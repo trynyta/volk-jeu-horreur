@@ -1,0 +1,972 @@
+{
+ "Armoire_Pharmacie": [
+  {
+   "type": "porte",
+   "axe": 2,
+   "signe": -1,
+   "amplitude": 1.7453,
+   "profil": "porte",
+   "ferme": 0.0,
+   "noeud": "porte",
+   "variantes": [
+    "lente_grincante",
+    "normale",
+    "rapide",
+    "coincee_forcee",
+    "entrouverte_seule",
+    "fermeture_douce",
+    "fermeture_claquee"
+   ]
+  }
+ ],
+ "Boite_Musique": [
+  {
+   "type": "couvercle",
+   "axe": 0,
+   "signe": -1,
+   "amplitude": 1.7453,
+   "profil": "couvercle",
+   "ferme": 0.0,
+   "noeud": "couvercle",
+   "variantes": [
+    "lourd",
+    "grince",
+    "claque"
+   ]
+  }
+ ],
+ "Chaudiere": [
+  {
+   "type": "porte",
+   "axe": 2,
+   "signe": 1,
+   "amplitude": 1.7453,
+   "profil": "porte",
+   "ferme": 0.0,
+   "noeud": "porte_cendrier",
+   "variantes": [
+    "lente_grincante",
+    "normale",
+    "rapide",
+    "coincee_forcee",
+    "entrouverte_seule",
+    "fermeture_douce",
+    "fermeture_claquee"
+   ]
+  },
+  {
+   "type": "porte",
+   "axe": 2,
+   "signe": -1,
+   "amplitude": 1.7453,
+   "profil": "porte",
+   "ferme": 0.0,
+   "noeud": "porte_foyer",
+   "variantes": [
+    "lente_grincante",
+    "normale",
+    "rapide",
+    "coincee_forcee",
+    "entrouverte_seule",
+    "fermeture_douce",
+    "fermeture_claquee"
+   ]
+  }
+ ],
+ "Horloge_Coucou": [
+  {
+   "type": "couvercle",
+   "axe": 0,
+   "signe": -1,
+   "amplitude": 1.309,
+   "profil": "couvercle",
+   "ferme": 0.0,
+   "noeud": "trappe",
+   "variantes": [
+    "lourd",
+    "grince",
+    "claque"
+   ]
+  }
+ ],
+ "WC": [
+  {
+   "type": "couvercle",
+   "axe": 0,
+   "signe": -1,
+   "amplitude": 1.6057,
+   "profil": "couvercle",
+   "ferme": 0.0,
+   "noeud": "abattant",
+   "variantes": [
+    "lourd",
+    "grince",
+    "claque"
+   ]
+  }
+ ],
+ "Armoire": [
+  {
+   "type": "porte",
+   "axe": 2,
+   "signe": -1,
+   "amplitude": 1.7453,
+   "profil": "porte",
+   "ferme": 0.0,
+   "noeud": "porte0",
+   "variantes": [
+    "lente_grincante",
+    "normale",
+    "rapide",
+    "coincee_forcee",
+    "entrouverte_seule",
+    "fermeture_douce",
+    "fermeture_claquee"
+   ]
+  },
+  {
+   "type": "porte",
+   "axe": 2,
+   "signe": 1,
+   "amplitude": 1.7453,
+   "profil": "porte",
+   "ferme": 0.0,
+   "noeud": "porte1",
+   "variantes": [
+    "lente_grincante",
+    "normale",
+    "rapide",
+    "coincee_forcee",
+    "entrouverte_seule",
+    "fermeture_douce",
+    "fermeture_claquee"
+   ]
+  }
+ ],
+ "Armoire_Une_Porte": [
+  {
+   "type": "porte",
+   "axe": 2,
+   "signe": -1,
+   "amplitude": 1.7453,
+   "profil": "porte",
+   "ferme": 0.0,
+   "noeud": "porte0.001",
+   "variantes": [
+    "lente_grincante",
+    "normale",
+    "rapide",
+    "coincee_forcee",
+    "entrouverte_seule",
+    "fermeture_douce",
+    "fermeture_claquee"
+   ]
+  },
+  {
+   "type": "porte",
+   "axe": 2,
+   "signe": 1,
+   "amplitude": 1.7453,
+   "profil": "porte",
+   "ferme": 0.0,
+   "noeud": "porte1.001",
+   "variantes": [
+    "lente_grincante",
+    "normale",
+    "rapide",
+    "coincee_forcee",
+    "entrouverte_seule",
+    "fermeture_douce",
+    "fermeture_claquee"
+   ]
+  }
+ ],
+ "Coiffeuse": [
+  {
+   "type": "tiroir",
+   "axe": 1,
+   "signe": -1,
+   "amplitude": 0.296,
+   "profil": "tiroir",
+   "ferme": -0.22,
+   "noeud": "tiroir-10",
+   "variantes": [
+    "normal",
+    "coince",
+    "rapide",
+    "fermeture"
+   ]
+  },
+  {
+   "type": "tiroir",
+   "axe": 1,
+   "signe": -1,
+   "amplitude": 0.296,
+   "profil": "tiroir",
+   "ferme": -0.22,
+   "noeud": "tiroir-11",
+   "variantes": [
+    "normal",
+    "coince",
+    "rapide",
+    "fermeture"
+   ]
+  },
+  {
+   "type": "tiroir",
+   "axe": 1,
+   "signe": -1,
+   "amplitude": 0.296,
+   "profil": "tiroir",
+   "ferme": -0.22,
+   "noeud": "tiroir-12",
+   "variantes": [
+    "normal",
+    "coince",
+    "rapide",
+    "fermeture"
+   ]
+  },
+  {
+   "type": "tiroir",
+   "axe": 1,
+   "signe": -1,
+   "amplitude": 0.296,
+   "profil": "tiroir",
+   "ferme": -0.22,
+   "noeud": "tiroir10",
+   "variantes": [
+    "normal",
+    "coince",
+    "rapide",
+    "fermeture"
+   ]
+  },
+  {
+   "type": "tiroir",
+   "axe": 1,
+   "signe": -1,
+   "amplitude": 0.296,
+   "profil": "tiroir",
+   "ferme": -0.22,
+   "noeud": "tiroir11",
+   "variantes": [
+    "normal",
+    "coince",
+    "rapide",
+    "fermeture"
+   ]
+  },
+  {
+   "type": "tiroir",
+   "axe": 1,
+   "signe": -1,
+   "amplitude": 0.296,
+   "profil": "tiroir",
+   "ferme": -0.22,
+   "noeud": "tiroir12",
+   "variantes": [
+    "normal",
+    "coince",
+    "rapide",
+    "fermeture"
+   ]
+  }
+ ],
+ "Commode": [
+  {
+   "type": "tiroir",
+   "axe": 1,
+   "signe": -1,
+   "amplitude": 0.381,
+   "profil": "tiroir",
+   "ferme": -0.26,
+   "noeud": "tiroir0",
+   "variantes": [
+    "normal",
+    "coince",
+    "rapide",
+    "fermeture"
+   ]
+  },
+  {
+   "type": "tiroir",
+   "axe": 1,
+   "signe": -1,
+   "amplitude": 0.381,
+   "profil": "tiroir",
+   "ferme": -0.26,
+   "noeud": "tiroir1",
+   "variantes": [
+    "normal",
+    "coince",
+    "rapide",
+    "fermeture"
+   ]
+  },
+  {
+   "type": "tiroir",
+   "axe": 1,
+   "signe": -1,
+   "amplitude": 0.381,
+   "profil": "tiroir",
+   "ferme": -0.26,
+   "noeud": "tiroir2",
+   "variantes": [
+    "normal",
+    "coince",
+    "rapide",
+    "fermeture"
+   ]
+  },
+  {
+   "type": "tiroir",
+   "axe": 1,
+   "signe": -1,
+   "amplitude": 0.381,
+   "profil": "tiroir",
+   "ferme": -0.26,
+   "noeud": "tiroir3",
+   "variantes": [
+    "normal",
+    "coince",
+    "rapide",
+    "fermeture"
+   ]
+  }
+ ],
+ "Commode_Peinte": [
+  {
+   "type": "tiroir",
+   "axe": 1,
+   "signe": -1,
+   "amplitude": 0.342,
+   "profil": "tiroir",
+   "ferme": -0.235,
+   "noeud": "tiroir0.001",
+   "variantes": [
+    "normal",
+    "coince",
+    "rapide",
+    "fermeture"
+   ]
+  },
+  {
+   "type": "tiroir",
+   "axe": 1,
+   "signe": -1,
+   "amplitude": 0.342,
+   "profil": "tiroir",
+   "ferme": -0.235,
+   "noeud": "tiroir1.001",
+   "variantes": [
+    "normal",
+    "coince",
+    "rapide",
+    "fermeture"
+   ]
+  },
+  {
+   "type": "tiroir",
+   "axe": 1,
+   "signe": -1,
+   "amplitude": 0.342,
+   "profil": "tiroir",
+   "ferme": -0.235,
+   "noeud": "tiroir2.001",
+   "variantes": [
+    "normal",
+    "coince",
+    "rapide",
+    "fermeture"
+   ]
+  },
+  {
+   "type": "tiroir",
+   "axe": 1,
+   "signe": -1,
+   "amplitude": 0.342,
+   "profil": "tiroir",
+   "ferme": -0.235,
+   "noeud": "tiroir3.001",
+   "variantes": [
+    "normal",
+    "coince",
+    "rapide",
+    "fermeture"
+   ]
+  }
+ ],
+ "Table_Chevet": [
+  {
+   "type": "porte",
+   "axe": 2,
+   "signe": -1,
+   "amplitude": 1.7453,
+   "profil": "porte",
+   "ferme": 0.0,
+   "noeud": "porte",
+   "variantes": [
+    "lente_grincante",
+    "normale",
+    "rapide",
+    "coincee_forcee",
+    "entrouverte_seule",
+    "fermeture_douce",
+    "fermeture_claquee"
+   ]
+  },
+  {
+   "type": "tiroir",
+   "axe": 1,
+   "signe": -1,
+   "amplitude": 0.265,
+   "profil": "tiroir",
+   "ferme": -0.2,
+   "noeud": "tiroir",
+   "variantes": [
+    "normal",
+    "coince",
+    "rapide",
+    "fermeture"
+   ]
+  }
+ ],
+ "Boite_Fusibles": [
+  {
+   "type": "porte",
+   "axe": 2,
+   "signe": -1,
+   "amplitude": 1.7453,
+   "profil": "porte",
+   "ferme": 0.0,
+   "noeud": "porte.001",
+   "variantes": [
+    "lente_grincante",
+    "normale",
+    "rapide",
+    "coincee_forcee",
+    "entrouverte_seule",
+    "fermeture_douce",
+    "fermeture_claquee"
+   ]
+  }
+ ],
+ "Cage_Oiseau": [
+  {
+   "type": "porte",
+   "axe": 2,
+   "signe": 1,
+   "amplitude": 1.7453,
+   "profil": "porte",
+   "ferme": 0.0,
+   "noeud": "porte",
+   "variantes": [
+    "lente_grincante",
+    "normale",
+    "rapide",
+    "coincee_forcee",
+    "entrouverte_seule",
+    "fermeture_douce",
+    "fermeture_claquee"
+   ]
+  }
+ ],
+ "Boite_Lettres": [
+  {
+   "type": "porte",
+   "axe": 2,
+   "signe": -1,
+   "amplitude": 1.7453,
+   "profil": "porte",
+   "ferme": 0.0,
+   "noeud": "porte",
+   "variantes": [
+    "lente_grincante",
+    "normale",
+    "rapide",
+    "coincee_forcee",
+    "entrouverte_seule",
+    "fermeture_douce",
+    "fermeture_claquee"
+   ]
+  }
+ ],
+ "Boite_Allumettes": [
+  {
+   "type": "tiroir",
+   "axe": 1,
+   "signe": -1,
+   "amplitude": 0.08,
+   "profil": "tiroir",
+   "ferme": 0.0,
+   "noeud": "tiroir",
+   "variantes": [
+    "normal",
+    "coince",
+    "rapide",
+    "fermeture"
+   ]
+  }
+ ],
+ "Coffre": [
+  {
+   "type": "couvercle",
+   "axe": 0,
+   "signe": -1,
+   "amplitude": 1.7453,
+   "profil": "couvercle",
+   "ferme": 0.0,
+   "noeud": "couvercle.001",
+   "variantes": [
+    "lourd",
+    "grince",
+    "claque"
+   ]
+  }
+ ],
+ "Coffre_Petit": [
+  {
+   "type": "couvercle",
+   "axe": 0,
+   "signe": -1,
+   "amplitude": 1.7453,
+   "profil": "couvercle",
+   "ferme": 0.0,
+   "noeud": "couvercle.002",
+   "variantes": [
+    "lourd",
+    "grince",
+    "claque"
+   ]
+  }
+ ],
+ "Poele_Faience": [
+  {
+   "type": "porte",
+   "axe": 2,
+   "signe": -1,
+   "amplitude": 1.7453,
+   "profil": "porte",
+   "ferme": 0.0,
+   "noeud": "porte_foyer",
+   "variantes": [
+    "lente_grincante",
+    "normale",
+    "rapide",
+    "coincee_forcee",
+    "entrouverte_seule",
+    "fermeture_douce",
+    "fermeture_claquee"
+   ]
+  },
+  {
+   "type": "porte",
+   "axe": 2,
+   "signe": 1,
+   "amplitude": 1.7453,
+   "profil": "porte",
+   "ferme": 0.0,
+   "noeud": "porte_haut",
+   "variantes": [
+    "lente_grincante",
+    "normale",
+    "rapide",
+    "coincee_forcee",
+    "entrouverte_seule",
+    "fermeture_douce",
+    "fermeture_claquee"
+   ]
+  }
+ ],
+ "Armoire_Sculptee": [
+  {
+   "type": "porte",
+   "axe": 2,
+   "signe": -1,
+   "amplitude": 1.7453,
+   "profil": "porte",
+   "ferme": 0.0,
+   "noeud": "porte0",
+   "variantes": [
+    "lente_grincante",
+    "normale",
+    "rapide",
+    "coincee_forcee",
+    "entrouverte_seule",
+    "fermeture_douce",
+    "fermeture_claquee"
+   ]
+  },
+  {
+   "type": "porte",
+   "axe": 2,
+   "signe": 1,
+   "amplitude": 1.7453,
+   "profil": "porte",
+   "ferme": 0.0,
+   "noeud": "porte1",
+   "variantes": [
+    "lente_grincante",
+    "normale",
+    "rapide",
+    "coincee_forcee",
+    "entrouverte_seule",
+    "fermeture_douce",
+    "fermeture_claquee"
+   ]
+  }
+ ],
+ "Enfilade": [
+  {
+   "type": "porte",
+   "axe": 2,
+   "signe": -1,
+   "amplitude": 1.7453,
+   "profil": "porte",
+   "ferme": 0.0,
+   "noeud": "porte0",
+   "variantes": [
+    "lente_grincante",
+    "normale",
+    "rapide",
+    "coincee_forcee",
+    "entrouverte_seule",
+    "fermeture_douce",
+    "fermeture_claquee"
+   ]
+  },
+  {
+   "type": "porte",
+   "axe": 2,
+   "signe": -1,
+   "amplitude": 1.7453,
+   "profil": "porte",
+   "ferme": 0.0,
+   "noeud": "porte1",
+   "variantes": [
+    "lente_grincante",
+    "normale",
+    "rapide",
+    "coincee_forcee",
+    "entrouverte_seule",
+    "fermeture_douce",
+    "fermeture_claquee"
+   ]
+  },
+  {
+   "type": "porte",
+   "axe": 2,
+   "signe": -1,
+   "amplitude": 1.7453,
+   "profil": "porte",
+   "ferme": 0.0,
+   "noeud": "porte2",
+   "variantes": [
+    "lente_grincante",
+    "normale",
+    "rapide",
+    "coincee_forcee",
+    "entrouverte_seule",
+    "fermeture_douce",
+    "fermeture_claquee"
+   ]
+  }
+ ],
+ "Machine_Laver": [
+  {
+   "type": "couvercle",
+   "axe": 0,
+   "signe": -1,
+   "amplitude": 1.7453,
+   "profil": "couvercle",
+   "ferme": 0.0,
+   "noeud": "couvercle",
+   "variantes": [
+    "lourd",
+    "grince",
+    "claque"
+   ]
+  }
+ ],
+ "Horloge_Comtoise": [
+  {
+   "type": "porte",
+   "axe": 2,
+   "signe": -1,
+   "amplitude": 1.7453,
+   "profil": "porte",
+   "ferme": 0.0,
+   "noeud": "porte",
+   "variantes": [
+    "lente_grincante",
+    "normale",
+    "rapide",
+    "coincee_forcee",
+    "entrouverte_seule",
+    "fermeture_douce",
+    "fermeture_claquee"
+   ]
+  }
+ ],
+ "Piano": [
+  {
+   "type": "couvercle",
+   "axe": 0,
+   "signe": 1,
+   "amplitude": 1.7453,
+   "profil": "couvercle",
+   "ferme": 0.0,
+   "noeud": "couvercle",
+   "variantes": [
+    "lourd",
+    "grince",
+    "claque"
+   ]
+  }
+ ],
+ "Vaisselier": [
+  {
+   "type": "porte",
+   "axe": 2,
+   "signe": -1,
+   "amplitude": 1.7453,
+   "profil": "porte",
+   "ferme": 0.0,
+   "noeud": "porte_bas0",
+   "variantes": [
+    "lente_grincante",
+    "normale",
+    "rapide",
+    "coincee_forcee",
+    "entrouverte_seule",
+    "fermeture_douce",
+    "fermeture_claquee"
+   ]
+  },
+  {
+   "type": "porte",
+   "axe": 2,
+   "signe": 1,
+   "amplitude": 1.7453,
+   "profil": "porte",
+   "ferme": 0.0,
+   "noeud": "porte_bas1",
+   "variantes": [
+    "lente_grincante",
+    "normale",
+    "rapide",
+    "coincee_forcee",
+    "entrouverte_seule",
+    "fermeture_douce",
+    "fermeture_claquee"
+   ]
+  },
+  {
+   "type": "tiroir",
+   "axe": 1,
+   "signe": -1,
+   "amplitude": 0.358,
+   "profil": "tiroir",
+   "ferme": -0.252,
+   "noeud": "tiroir0",
+   "variantes": [
+    "normal",
+    "coince",
+    "rapide",
+    "fermeture"
+   ]
+  },
+  {
+   "type": "tiroir",
+   "axe": 1,
+   "signe": -1,
+   "amplitude": 0.358,
+   "profil": "tiroir",
+   "ferme": -0.252,
+   "noeud": "tiroir1",
+   "variantes": [
+    "normal",
+    "coince",
+    "rapide",
+    "fermeture"
+   ]
+  }
+ ],
+ "Cuisiniere": [
+  {
+   "type": "couvercle",
+   "axe": 0,
+   "signe": 1,
+   "amplitude": 1.4835,
+   "profil": "couvercle",
+   "ferme": 0.0,
+   "noeud": "porte_four",
+   "variantes": [
+    "lourd",
+    "grince",
+    "claque"
+   ]
+  },
+  {
+   "type": "tiroir",
+   "axe": 1,
+   "signe": -1,
+   "amplitude": 0.08,
+   "profil": "tiroir",
+   "ferme": -0.31,
+   "noeud": "tiroir",
+   "variantes": [
+    "normal",
+    "coince",
+    "rapide",
+    "fermeture"
+   ]
+  }
+ ],
+ "Evier": [
+  {
+   "type": "porte",
+   "axe": 2,
+   "signe": -1,
+   "amplitude": 1.7453,
+   "profil": "porte",
+   "ferme": 0.0,
+   "noeud": "porte0",
+   "variantes": [
+    "lente_grincante",
+    "normale",
+    "rapide",
+    "coincee_forcee",
+    "entrouverte_seule",
+    "fermeture_douce",
+    "fermeture_claquee"
+   ]
+  },
+  {
+   "type": "porte",
+   "axe": 2,
+   "signe": 1,
+   "amplitude": 1.7453,
+   "profil": "porte",
+   "ferme": 0.0,
+   "noeud": "porte1",
+   "variantes": [
+    "lente_grincante",
+    "normale",
+    "rapide",
+    "coincee_forcee",
+    "entrouverte_seule",
+    "fermeture_douce",
+    "fermeture_claquee"
+   ]
+  }
+ ],
+ "Frigo": [
+  {
+   "type": "frigo",
+   "axe": 2,
+   "signe": -1,
+   "amplitude": 1.8326,
+   "profil": "frigo",
+   "ferme": 0.0,
+   "noeud": "porte",
+   "variantes": [
+    "ventouse",
+    "fermeture"
+   ]
+  }
+ ],
+ "Placard_Mural": [
+  {
+   "type": "porte",
+   "axe": 2,
+   "signe": -1,
+   "amplitude": 1.7453,
+   "profil": "porte",
+   "ferme": 0.0,
+   "noeud": "porte0.001",
+   "variantes": [
+    "lente_grincante",
+    "normale",
+    "rapide",
+    "coincee_forcee",
+    "entrouverte_seule",
+    "fermeture_douce",
+    "fermeture_claquee"
+   ]
+  },
+  {
+   "type": "porte",
+   "axe": 2,
+   "signe": 1,
+   "amplitude": 1.7453,
+   "profil": "porte",
+   "ferme": 0.0,
+   "noeud": "porte1.001",
+   "variantes": [
+    "lente_grincante",
+    "normale",
+    "rapide",
+    "coincee_forcee",
+    "entrouverte_seule",
+    "fermeture_douce",
+    "fermeture_claquee"
+   ]
+  }
+ ],
+ "Placard_Mural_Vitre": [
+  {
+   "type": "porte",
+   "axe": 2,
+   "signe": -1,
+   "amplitude": 1.7453,
+   "profil": "porte",
+   "ferme": 0.0,
+   "noeud": "porte0.002",
+   "variantes": [
+    "lente_grincante",
+    "normale",
+    "rapide",
+    "coincee_forcee",
+    "entrouverte_seule",
+    "fermeture_douce",
+    "fermeture_claquee"
+   ]
+  },
+  {
+   "type": "porte",
+   "axe": 2,
+   "signe": 1,
+   "amplitude": 1.7453,
+   "profil": "porte",
+   "ferme": 0.0,
+   "noeud": "porte1.002",
+   "variantes": [
+    "lente_grincante",
+    "normale",
+    "rapide",
+    "coincee_forcee",
+    "entrouverte_seule",
+    "fermeture_douce",
+    "fermeture_claquee"
+   ]
+  }
+ ],
+ "Poubelle": [
+  {
+   "type": "couvercle",
+   "axe": 0,
+   "signe": -1,
+   "amplitude": 1.7453,
+   "profil": "couvercle",
+   "ferme": 0.0,
+   "noeud": "couvercle",
+   "variantes": [
+    "lourd",
+    "grince",
+    "claque"
+   ]
+  }
+ ]
+}

@@ -12,3 +12,14 @@ My project/Logs/
 *.blend2
 __pycache__/
 *.pyc
+
+# Refonte Blender : fichiers de travail lourds, régénérables par scripts/refonte.py (restent en local)
+Blender/scene_unity/*.blend
+Blender/scene_unity/*.glb
+Blender/scene_unity/controle/
+Blender/scene_unity/pour_unity/
+Blender/scene_unity/animations/sortie/
+Blender/scene_unity/assets_ph/
+!Blender/scene_unity/bibliotheque.blend
+!Blender/scene_unity/props.blend
+My project/Assets/Screenshots/

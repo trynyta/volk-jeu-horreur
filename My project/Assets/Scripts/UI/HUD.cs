@@ -46,7 +46,14 @@ public class HUD : MonoBehaviour
         if (staminaBar != null && player != null)
         {
             SetBar(staminaBar, player.Stamina01);
-            if (hideFullStamina) staminaBar.gameObject.SetActive(player.Stamina01 < 0.999f);
+            // on cache tout le groupe (rail + libellé), pas seulement le remplissage
+            if (hideFullStamina)
+            {
+                var groupe = staminaBar.parent != null && staminaBar.parent != transform ? staminaBar.parent.gameObject : staminaBar.gameObject;
+                bool visible = player.Stamina01 < 0.999f;
+                if (groupe.activeSelf != visible) groupe.SetActive(visible);
+                if (!staminaBar.gameObject.activeSelf) staminaBar.gameObject.SetActive(true);
+            }
         }
 
         if (messageTimer > 0f)

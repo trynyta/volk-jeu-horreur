@@ -117,7 +117,7 @@ public static class PlayerPrefabBuilder
             labels[i] = Text(rt, "Nom", new Vector2(.5f, .5f), Vector2.zero, 20, TextAlignmentOptions.Center);
             labels[i].rectTransform.sizeDelta = new Vector2(110, 100);
             labels[i].textWrappingMode = TextWrappingModes.Normal;
-            labels[i].color = Color.black;
+            labels[i].color = new Color(.95f, .93f, .88f);   // cases sombres (InventoryUI) : texte clair
         }
         var selName = Text(canvasGo.transform, "ObjetSelectionne", new Vector2(.5f, 0), new Vector2(0, 175), 24, TextAlignmentOptions.Center);
         Set(invUi, "inventory", inv);
@@ -220,7 +220,7 @@ public static class PlayerPrefabBuilder
         bgRt.pivot = Vector2.zero;
         bgRt.anchoredPosition = pos;
         bgRt.sizeDelta = new Vector2(260, 14);
-        bg.GetComponent<Image>().color = new Color(0, 0, 0, .55f);
+        bg.GetComponent<Image>().color = new Color(1, 1, 1, .15f);   // rail clair : visible sur une scène très sombre
 
         var fill = new GameObject(name, typeof(RectTransform), typeof(Image));
         var rt = (RectTransform)fill.transform;
@@ -230,9 +230,11 @@ public static class PlayerPrefabBuilder
         rt.offsetMin = new Vector2(2, 2); rt.offsetMax = new Vector2(-2, -2);
         fill.GetComponent<Image>().color = color;
 
-        var label = Text(bgRt, name + "_Label", new Vector2(0, 0), new Vector2(270, -6), 18, TextAlignmentOptions.Left);
+        // libellé juste au-dessus de la barre, aligné à gauche
+        var label = Text(bgRt, name + "_Label", new Vector2(0, 0), new Vector2(0, 16), 16, TextAlignmentOptions.BottomLeft);
         label.rectTransform.anchorMin = label.rectTransform.anchorMax = new Vector2(0, 0);
         label.rectTransform.pivot = new Vector2(0, 0);
+        label.rectTransform.sizeDelta = new Vector2(260, 22);
         label.text = name;
         return rt;
     }

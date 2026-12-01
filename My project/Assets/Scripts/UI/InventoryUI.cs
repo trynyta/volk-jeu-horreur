@@ -15,8 +15,10 @@ public class InventoryUI : MonoBehaviour
     [SerializeField] private TMP_Text[] slotLabels;
     [SerializeField] private TMP_Text selectedNameText;
 
-    [SerializeField] private Color normalColor = new Color(1f, 1f, 1f, 0.2f);
-    [SerializeField] private Color selectedColor = new Color(1f, 1f, 1f, 0.85f);
+    // aplats translucides : la scène est très sombre, une case opaque blanche masquait le jeu et rendait le nom illisible
+    // (projet en espace linéaire : un alpha de 8 % s'affiche déjà en gris moyen, d'où ces valeurs faibles)
+    [SerializeField] private Color normalColor = new Color(1f, 1f, 1f, 0.025f);
+    [SerializeField] private Color selectedColor = new Color(1f, 0.9f, 0.6f, 0.1f);
 
     private void Start()
     {

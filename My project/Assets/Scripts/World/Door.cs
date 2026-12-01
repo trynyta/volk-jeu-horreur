@@ -23,6 +23,15 @@ public class Door : MonoBehaviour, IInteractable
     [SerializeField] private float noiseRadius = 8f;
     [SerializeField] private bool startOpen;
 
+    [Header("Mouvements réalistes (profils simulés dans Blender, Resources/profils_mouvements.json)")]
+    [Tooltip("Tirées au hasard quand le joueur ouvre (répéter un nom = plus fréquent)")]
+    [SerializeField] private string[] variantesJoueur = { "normale", "normale", "normale", "normale", "lente_grincante", "lente_grincante", "rapide", "coincee_forcee" };
+    [SerializeField] private string varianteMonstre = "rapide";
+    [SerializeField] private string[] variantesFermeture = { "fermeture_douce", "fermeture_douce", "fermeture_claquee" };
+    private string profil;          // variante en cours (null = immobile)
+    private float tProfil;
+    private float angleDepart;      // angle réel au lancement (évite tout saut si la porte n'était pas à fond)
+
     [Tooltip("Largeur de l'ouverture (pour l'obstacle de navigation du monstre)")]
     [SerializeField] private float width = 1.1f;
 
@@ -55,6 +64,7 @@ public class Door : MonoBehaviour, IInteractable
     {
         if (IsLocked || isOpen) return false;
         isOpen = true;
+        Lancer(varianteMonstre);
         SoundManager.Play(Sfx.DoorOpen, transform.position + Vector3.up, .8f, 15f);
         NoiseSystem.MakeNoise(transform.position, noiseRadius, who);
         return true;
@@ -115,6 +125,8 @@ public class Door : MonoBehaviour, IInteractable
     public void Toggle()
     {
         isOpen = !isOpen;
+        Lancer(isOpen ? variantesJoueur[Random.Range(0, variantesJoueur.Length)]
+                      : variantesFermeture[Random.Range(0, variantesFermeture.Length)]);
         SoundManager.Play(isOpen ? Sfx.DoorOpen : Sfx.DoorClose, transform.position + Vector3.up, .8f, 15f);
         NoiseSystem.MakeNoise(transform.position, noiseRadius, gameObject);
     }
@@ -129,10 +141,29 @@ public class Door : MonoBehaviour, IInteractable
     private void Update()
     {
         if (obstacle != null && obstacle.enabled != IsLocked) obstacle.enabled = IsLocked;
+        if (profil != null)
+        {   // ouverture / fermeture réaliste : décollement, à-coups, rebond en butée, loquet
+            tProfil += Time.deltaTime;
+            float u = MouvementsPieces.Echantillon("porte", profil, tProfil);
+            angle = isOpen ? angleDepart + (openAngle - angleDepart) * u   // ouverture : de l'angle actuel vers l'ouvert
+                           : angleDepart * u;                              // fermeture : u va de 1 à 0
+            ApplyAngle();
+            if (tProfil >= MouvementsPieces.Duree("porte", profil)) profil = null;
+            return;
+        }
         float target = isOpen ? openAngle : 0f;
         if (Mathf.Approximately(angle, target)) return;
         angle = Mathf.MoveTowards(angle, target, swingSpeed * Time.deltaTime);
         ApplyAngle();
+    }
+
+    private void Lancer(string variante)
+    {
+        // pas de profil chargé (fichier absent) : on retombe sur l'ancienne rotation à vitesse constante
+        if (MouvementsPieces.Duree("porte", variante) <= 0f) { profil = null; return; }
+        profil = variante;
+        tProfil = 0f;
+        angleDepart = angle;
     }
 
     private void ApplyAngle()
