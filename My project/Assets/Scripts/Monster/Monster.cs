@@ -79,6 +79,14 @@ public class Monster : MonoBehaviour
     [SerializeField] private Vector2 feintDuration = new Vector2(6f, 10f);
     [SerializeField] private float feintWanderRadius = 12f;
 
+    [Header("Instinct de chasseur (patrouille orientée vers le joueur)")]
+    [Tooltip("Chance, par niveau de rituel au-delà du premier, que le prochain point de patrouille soit près du joueur. 0 = patrouille purement au hasard.")]
+    [SerializeField, Range(0f, .3f)] private float huntBiasPerLevel = .12f;
+    [Tooltip("Rayon autour du joueur où il vient rôder (jamais pile sur lui)")]
+    [SerializeField] private float huntRoamRadius = 9f;
+    [Tooltip("Bloqué sans avancer pendant ce temps (s) : il change de destination")]
+    [SerializeField] private float stuckTimeout = 3f;
+
     [Header("Recherche")]
     [SerializeField] private float searchDuration = 10f;
     [SerializeField] private float searchRadius = 5f;
@@ -134,6 +142,8 @@ public class Monster : MonoBehaviour
     private float hideCatchTimer = -1f;
     private float feintTimer;
     private float feintRetarget;
+    private float huntBias;
+    private float stuckTime;
 
     /// <summary>Temps de réveil restant : il erre, n'entend rien et ne poursuit pas (sauf tout près).</summary>
     public float CalmTimer => calmTimer;
@@ -301,7 +311,21 @@ public class Monster : MonoBehaviour
         }
 
         agent.speed = BaseSpeed(state) * slowMultiplier * speedMultiplier * moodSpeed * (1f + rage * rageSpeedBonus);
+        CheckStuck(agentReady);
         UpdateAnimator();
+    }
+
+    /// <summary>Coincé contre un meuble ou une porte sans avancer : il abandonne cette destination et en choisit une autre.</summary>
+    private void CheckStuck(bool agentReady)
+    {
+        bool moving = agentReady && !agent.isStopped && !agent.pathPending && agent.hasPath && !waiting
+                      && agent.remainingDistance > agent.stoppingDistance + .5f;
+        if (!moving || state == MonsterState.Chase || agent.velocity.sqrMagnitude > .04f) { stuckTime = 0f; return; }
+        stuckTime += Time.deltaTime;
+        if (stuckTime < stuckTimeout) return;
+        stuckTime = 0f;
+        if (state == MonsterState.Patrol) GoToNextPatrolPoint();
+        else if (RandomNavPoint(transform.position, 6f, out Vector3 p)) agent.SetDestination(p);
     }
 
     // ---------- États ----------
@@ -452,6 +476,13 @@ public class Monster : MonoBehaviour
         else if (RandomNavPoint(homePosition, randomPatrolRadius, out Vector3 random))
         {
             agent.SetDestination(random);
+        }
+
+        // Instinct : plus il est avancé, plus souvent il rôde dans le coin du joueur (jamais pendant son réveil)
+        if (!alwaysHunt && huntBias > 0f && calmTimer <= 0f && player != null && !PlayerHiding.IsHidden && Random.value < huntBias
+            && RandomNavPoint(player.position, huntRoamRadius, out Vector3 roam) && Vector3.Distance(roam, player.position) > 4f)
+        {
+            agent.SetDestination(roam);
         }
 
         // Niveau 5 : chasse en permanence (se rapproche du joueur sans l'avoir entendu)
@@ -721,6 +752,8 @@ public class Monster : MonoBehaviour
         patrolRunChance = level.patrolRunChance;
         searchDuration = level.searchDuration;
         alwaysHunt = level.alwaysHunt;
+        int niveau = Mathf.Clamp((RitualManager.Instance != null ? RitualManager.Instance.BooksBurned : 1) - 1, 0, 4);
+        huntBias = niveau * huntBiasPerLevel;
         chaseOnSightChance = level.chaseOnSightChance;
         moodSpeed = MonsterProgression.MoodSpeed;
         moodHearing = MonsterProgression.MoodHearing;

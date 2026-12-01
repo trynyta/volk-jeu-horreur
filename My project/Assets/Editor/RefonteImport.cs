@@ -173,6 +173,45 @@ public static class RefonteImport
         var racine = GameObject.Find("Refonte_Props");
         if (racine == null) { Debug.LogWarning("[Refonte] Refonte_Props introuvable."); return; }
         Physics.SyncTransforms();
+        // L'auvent du porche est plus bas que le monstre (2 m) : sans cette exclusion, le NavMesh n'a plus de trou devant la porte d'entrée
+        // et le monstre fait le tour de la maison. Le joueur, lui, passe dessous (collision exacte).
+        foreach (var t in UnityEngine.Object.FindObjectsByType<Transform>().Where(t => t.name == "Auvent_Bois"))
+        {
+            var mod = t.GetComponent<Unity.AI.Navigation.NavMeshModifier>() ?? t.gameObject.AddComponent<Unity.AI.Navigation.NavMeshModifier>();
+            mod.ignoreFromBuild = true;
+        }
+        // Fente de 10 cm entre la dernière marche et la dalle de l'étage : le NavMesh la prend pour un précipice et
+        // coupe le haut de l'escalier (le monstre ne pouvait pas monter). On la comble avec un raccord invisible.
+        int nRaccord = 0;
+        foreach (var esc in UnityEngine.Object.FindObjectsByType<Transform>().Where(t => t.name.StartsWith("Escalier_")).ToList())
+        {
+            if (esc.Find("Raccord_Escalier") != null) continue;
+            var marches = esc.GetComponentsInChildren<BoxCollider>().OrderBy(c => c.bounds.max.y).ToList();
+            if (marches.Count < 3) continue;
+            Bounds haut = marches[marches.Count - 1].bounds, bas = marches[0].bounds;
+            Vector3 dir = new Vector3(haut.center.x - bas.center.x, 0f, haut.center.z - bas.center.z).normalized;
+            if (Mathf.Abs(dir.z) < .7f) continue;   // escaliers le long de l'axe Z uniquement (tous ceux de la maison)
+            float sens = Mathf.Sign(dir.z);
+            foreach (var dalle in UnityEngine.Object.FindObjectsByType<BoxCollider>().Where(c => c.name.StartsWith("Dalle")))
+            {
+                Bounds d = dalle.bounds;
+                if (Mathf.Abs(d.max.y - haut.max.y) > .03f || haut.center.x < d.min.x || haut.center.x > d.max.x) continue;
+                float bordMarche = sens > 0 ? haut.max.z : haut.min.z;
+                float bordDalle = sens > 0 ? d.min.z : d.max.z;
+                float fente = (bordDalle - bordMarche) * sens;
+                if (fente <= .005f || fente > .5f) continue;
+                var r = new GameObject("Raccord_Escalier");
+                r.transform.SetParent(esc, true);
+                var bc = r.AddComponent<BoxCollider>();
+                r.transform.position = new Vector3(haut.center.x, haut.max.y - .1f, (bordMarche + bordDalle) / 2f);
+                r.transform.rotation = Quaternion.identity;
+                bc.size = new Vector3(haut.size.x, .2f, fente + .1f);
+                nRaccord++;
+                break;
+            }
+        }
+        if (nRaccord > 0) Physics.SyncTransforms();
+        Debug.Log($"[Refonte] raccords d'escalier ajoutés : {nRaccord}");
         var props = racine.transform.Cast<Transform>().Where(t => t.gameObject.activeSelf).ToList();
         // meubles du blockout encore affichés (ils portent les collisions et parfois un script : on garde ceux-là)
         var modeles = UnityEngine.Object.FindObjectsByType<Transform>()

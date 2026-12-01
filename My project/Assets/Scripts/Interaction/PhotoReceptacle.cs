@@ -23,6 +23,11 @@ public class PhotoReceptacle : MonoBehaviour, IInteractable
 
     public FamilyMember Member => member;
     public bool IsDone => step == Step.Termine;
+    /// <summary>Photo posée, pas encore brûlée (lu par le robot de test).</summary>
+    public bool HasPhoto => step == Step.PhotoPosee;
+    /// <summary>Photo brûlée : le morceau de miroir attend d'être pris.</summary>
+    public bool ShardReady => step == Step.MorceauPret;
+    public bool NeedsPhoto => step == Step.Vide;
 
     public string Prompt
     {
