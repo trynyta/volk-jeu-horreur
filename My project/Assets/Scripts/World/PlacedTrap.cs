@@ -111,7 +111,7 @@ public class PlacedTrap : MonoBehaviour
         }
 
         var player = PlayerRef();
-        if (player != null && !PlayerHiding.IsHidden && Flat(player.transform.position - transform.position) <= playerRadius
+        if (player != null && !PlayerHiding.IsHidden && !Cheats.Invisible && Flat(player.transform.position - transform.position) <= playerRadius
             && Mathf.Abs(player.transform.position.y - transform.position.y) < 1f)
             TriggerOnPlayer(player);
     }

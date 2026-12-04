@@ -1,0 +1,191 @@
+PARTIE DU ROBOT — 2026-12-03 15:06
+Résultat : VICTOIRE   Durée : 13 min 13 s   Distance : 1209 m   Anomalies : 2   Erreurs console : 0
+
+[00:00] Mode invincible : les captures du monstre sont comptées, sans mort
+[00:01] Départ en (0.0, 0.0, -19.8). Inventaire : vide / vide
+[00:07] Code « Cuisine » trouvé en 6 s (13 m)
+[00:07] ** Premier code (distance parcourue 13 m)
+[00:16] Porte « Cuisine » (code) : ouverte en 16 s
+[00:16] ** Zone ouverte : Cuisine (distance parcourue 25 m)
+[00:33] Clé « la clé de la salle à manger » (Salle à manger) : ramassée en 17 s (38 m)
+[00:33] ** Première clé (distance parcourue 63 m)
+[00:51] Clé « la clé de l'abri » (Abri de jardin) : ramassée en 18 s (38 m)
+[00:54] Porte « Salle à manger » (clé) : ouverte en 3 s (5 m)
+[00:54] ** Zone ouverte : Salle à manger (distance parcourue 106 m)
+[00:58] Code « Étage 1 » trouvé en 4 s (6 m)
+[01:10] Porte « Étage 1 » (code) : ouverte en 16 s
+[01:10] ** Zone ouverte : Étage 1 (distance parcourue 121 m)
+[01:10] (état : rituels 0/6, miroir 0/6, inventaire vide / vide, position (2, 0, -6))
+[01:10] ** Première photo repérée (distance parcourue 121 m)
+[01:10]    photo Photo de grand-mère en (2.5, 3.1, 2.5), chemin 12 m
+[01:17] Photo Photo de grand-mère : ramassé en 7 s (9 m)
+[01:41] Clé « la clé du débarras » (Débarras) : ramassée en 15 s (16 m)
+[01:49] Porte « Débarras » (clé) : ouverte en 8 s (15 m)
+[01:49] ** Zone ouverte : Débarras (distance parcourue 178 m)
+[01:49] ** Première bougie (distance parcourue 178 m)
+[01:50] Bougie : ramassé en 1 s (0 m)
+[01:50] ** Première allumette (distance parcourue 178 m)
+[01:52] Allumette : ramassé en 2 s (1 m)
+[01:53] Bougie allumée
+[02:04]    [monstre +0s] Patrol réveil 25 s, distance 19,2 m, me voit False, piloté False, vitesse 0,0, en (-8.5, 0.0, 5.5) vers (-7.9, 0.0, -2.5)
+[02:05] ** Rituel 1 accompli (distance parcourue 196 m)
+[02:05] Le monstre apparaît en (-8.0, 0.0, 4.6) (distance 18 m)
+[02:05] ** Morceau en main (distance parcourue 196 m)
+[02:06]    [monstre +2s] Patrol réveil 23 s, distance 16,3 m, me voit False, piloté False, vitesse 1,2, en (-7.4, 0.0, 3.4) vers (-7.9, 0.0, -2.5)
+[02:08]    [monstre +4s] Patrol réveil 21 s, distance 11,6 m, me voit False, piloté False, vitesse 1,2, en (-6.2, 0.0, 1.3) vers (-7.9, 0.0, -2.5)
+[02:10]    [monstre +6s] Patrol réveil 19 s, distance 11,4 m, me voit False, piloté False, vitesse 2,1, en (-7.1, 0.0, -0.9) vers (-7.9, 0.0, -2.5)
+[02:12]    [monstre +8s] Patrol réveil 17 s, distance 11,6 m, me voit False, piloté False, vitesse 0,0, en (-7.9, 0.0, -2.5) vers -
+[02:14]    [monstre +10s] Patrol réveil 15 s, distance 11,2 m, me voit False, piloté False, vitesse 0,8, en (-7.9, 0.0, -2.5) vers (22.0, 0.0, 0.0)
+[02:16]    [monstre +12s] Patrol réveil 13 s, distance 7,4 m, me voit False, piloté False, vitesse 1,4, en (-6.2, 0.1, -1.3) vers (-7.0, 0.0, -0.1)
+[02:18]    [monstre +14s] Patrol réveil 11 s, distance 8,9 m, me voit False, piloté True, vitesse 0,0, en (-7.0, 0.0, -0.1) vers -
+[02:20]    [monstre +16s] Patrol réveil 9 s, distance 8,6 m, me voit False, piloté True, vitesse 0,0, en (-7.1, 0.0, -2.0) vers -
+[02:22]    [monstre +18s] Patrol réveil 7 s, distance 6,1 m, me voit False, piloté True, vitesse 0,0, en (-7.3, 0.0, -4.4) vers -
+[02:24]    [monstre +20s] Patrol réveil 5 s, distance 4,9 m, me voit False, piloté True, vitesse 0,0, en (-7.4, 0.0, -5.9) vers -
+[02:26] (état : rituels 1/6, miroir 1/6, inventaire vide / vide, position (-4, 0, -5))
+[02:26]    photo Photo de grand-père en (-6.3, 3.1, -3.0), chemin 27 m
+[02:26]    [monstre +22s] Patrol réveil 3 s, distance 3,7 m, me voit False, piloté False, vitesse 1,2, en (-7.2, 0.0, -4.9) vers (4.0, 0.0, -1.1)
+[02:28]    [monstre +24s] Patrol réveil 1 s, distance 2,2 m, me voit True, piloté False, vitesse 1,2, en (-5.2, 0.3, -3.8) vers (4.0, 0.0, -1.1)
+[02:29]    [monstre +25s] CAPTURE (Chase, réveil 0 s, rituels 1)
+[02:30]    [monstre +26s] Chase réveil 0 s, distance 0,8 m, me voit True, piloté False, vitesse 0,0, en (-3.0, 0.0, -4.0) vers -
+[02:32]    [monstre +28s] Chase réveil 0 s, distance 0,5 m, me voit True, piloté False, vitesse 3,2, en (-3.4, 0.0, -3.1) vers (-3.0, 0.1, -3.2)
+[02:34]    [monstre +30s] Chase réveil 0 s, distance 0,4 m, me voit True, piloté False, vitesse 2,3, en (0.7, 0.0, -5.5) vers (1.0, 0.0, -5.7)
+[02:36]    [monstre +32s] Chase réveil 0 s, distance 0,6 m, me voit True, piloté False, vitesse 3,4, en (1.5, 1.8, -2.2) vers (1.6, 2.0, -1.7)
+[02:38]    [monstre +34s] Chase réveil 0 s, distance 1,0 m, me voit True, piloté False, vitesse 3,3, en (0.3, 3.1, -1.1) vers (0.2, 3.1, -2.1)
+[02:40]    [monstre +36s] Chase réveil 0 s, distance 0,5 m, me voit True, piloté False, vitesse 3,2, en (-1.6, 3.1, -5.9) vers (-2.0, 3.1, -5.8)
+[02:42]    [monstre +38s] Chase réveil 0 s, distance 0,1 m, me voit True, piloté False, vitesse 0,0, en (-5.4, 3.1, -3.7) vers -
+[02:42] Photo Photo de grand-père : ramassé en 17 s (22 m)
+[02:42] Le monstre me poursuit (distance 0 m)
+[02:44]    [monstre +40s] Chase réveil 0 s, distance 0,0 m, me voit True, piloté False, vitesse 0,0, en (-4.5, 3.1, -1.6) vers -
+[02:46]    [monstre +42s] Chase réveil 0 s, distance 0,0 m, me voit True, piloté False, vitesse 0,0, en (-7.4, 3.1, -0.8) vers -
+[02:48]    [monstre +44s] Chase réveil 0 s, distance 0,5 m, me voit True, piloté False, vitesse 2,5, en (-5.2, 3.1, -3.9) vers (-5.0, 3.1, -4.3)
+[02:50]    [monstre +46s] Chase réveil 0 s, distance 0,5 m, me voit True, piloté False, vitesse 2,6, en (-1.7, 3.1, -6.0) vers (-1.3, 3.1, -6.0)
+[02:52]    [monstre +48s] Chase réveil 0 s, distance 0,3 m, me voit True, piloté False, vitesse 1,9, en (3.3, 3.1, -5.9) vers (3.5, 3.1, -5.9)
+[02:54]    [monstre +50s] Chase réveil 0 s, distance 0,1 m, me voit True, piloté False, vitesse 0,0, en (5.3, 3.1, -3.6) vers -
+[02:56] Coffre à code (Sous-sol) : ouvert en 11 s (18 m)
+[02:56] Clé « la clé du sous-sol » (Sous-sol) : ramassée en 1 s (0 m)
+[02:56]    [monstre +52s] Chase réveil 0 s, distance 0,1 m, me voit True, piloté False, vitesse 0,0, en (5.3, 3.1, -3.6) vers -
+[02:58]    [monstre +54s] Chase réveil 0 s, distance 0,0 m, me voit True, piloté False, vitesse 0,1, en (3.0, 3.1, -5.0) vers (3.0, 3.1, -5.0)
+[03:00]    [monstre +56s] Chase réveil 0 s, distance 0,0 m, me voit True, piloté False, vitesse 0,0, en (3.0, 3.1, -5.0) vers (3.0, 3.1, -5.0)
+[03:02]    [monstre +58s] Chase réveil 0 s, distance 0,2 m, me voit True, piloté False, vitesse 0,0, en (3.0, 3.1, -5.0) vers (3.1, 3.1, -5.0)
+[03:04]    [monstre +60s] Chase réveil 0 s, distance 0,4 m, me voit True, piloté False, vitesse 2,2, en (1.8, 3.1, -5.8) vers (1.5, 3.1, -5.5)
+[03:06]    [monstre +62s] Chase réveil 0 s, distance 0,4 m, me voit True, piloté False, vitesse 2,6, en (0.6, 3.1, -1.3) vers (0.6, 3.1, -0.9)
+[03:08]    [monstre +64s] Chase réveil 0 s, distance 0,9 m, me voit True, piloté False, vitesse 3,0, en (1.6, 1.6, -2.3) vers (1.7, 1.3, -3.1)
+[03:10]    [monstre +66s] Chase réveil 0 s, distance 0,3 m, me voit True, piloté False, vitesse 0,0, en (3.0, 0.0, -5.9) vers (3.3, 0.0, -5.9)
+[03:12]    [monstre +68s] Chase réveil 0 s, distance 0,5 m, me voit True, piloté False, vitesse 2,6, en (5.5, 0.0, -3.5) vers (5.5, 0.0, -3.0)
+[03:14] Porte « Sous-sol » (clé) : ouverte en 18 s (23 m)
+[03:14] ** Zone ouverte : Sous-sol (distance parcourue 285 m)
+[03:14]    [monstre +70s] Chase réveil 0 s, distance 0,0 m, me voit True, piloté False, vitesse 0,0, en (6.7, 0.0, -0.2) vers -
+[03:16]    [monstre +72s] Chase réveil 0 s, distance 0,6 m, me voit True, piloté False, vitesse 1,7, en (4.1, 0.0, -3.0) vers (3.9, 0.0, -3.6)
+[03:18]    [monstre +74s] Chase réveil 0 s, distance 0,0 m, me voit True, piloté False, vitesse 0,0, en (3.0, 0.0, -5.0) vers -
+[03:20]    [monstre +76s] Chase réveil 0 s, distance 0,2 m, me voit True, piloté False, vitesse 0,0, en (3.0, 0.0, -5.0) vers -
+[03:22]    [monstre +78s] Chase réveil 0 s, distance 0,2 m, me voit True, piloté False, vitesse 0,0, en (3.9, 0.0, -5.5) vers (3.8, 0.0, -5.7)
+[03:24]    [monstre +80s] Chase réveil 0 s, distance 0,6 m, me voit True, piloté False, vitesse 3,4, en (1.7, 0.8, -3.5) vers (1.6, 1.2, -3.1)
+[03:26]    [monstre +82s] Chase réveil 0 s, distance 0,5 m, me voit True, piloté False, vitesse 3,3, en (0.7, 3.1, 0.4) vers (0.2, 3.1, 0.5)
+[03:28]    [monstre +84s] Chase réveil 0 s, distance 0,4 m, me voit True, piloté False, vitesse 2,5, en (2.7, 3.1, 3.4) vers (3.0, 3.1, 3.7)
+[03:30]    [monstre +86s] Chase réveil 0 s, distance 0,0 m, me voit True, piloté False, vitesse 0,0, en (4.8, 3.1, 4.1) vers (4.9, 3.1, 4.1)
+[03:32]    [monstre +88s] Chase réveil 0 s, distance 0,0 m, me voit True, piloté False, vitesse 0,0, en (4.8, 3.1, 4.1) vers (4.9, 3.1, 4.1)
+[03:34]    [monstre +90s] Chase réveil 0 s, distance 0,4 m, me voit True, piloté False, vitesse 1,3, en (4.8, 3.1, 4.1) vers (4.3, 3.1, 4.1)
+[03:36]    [monstre +92s] Chase réveil 0 s, distance 0,1 m, me voit True, piloté False, vitesse 1,2, en (5.8, 3.1, 4.9) vers (5.9, 3.1, 5.0)
+[03:37] Clé « la clé de la chaufferie » (Chaufferie) : ramassée en 23 s (21 m)
+[03:37] (état : rituels 1/6, miroir 1/6, inventaire vide / vide, position (5, 3, 5))
+[03:38]    [monstre +94s] Chase réveil 0 s, distance 0,2 m, me voit True, piloté False, vitesse 0,0, en (4.7, 3.1, 5.0) vers (4.5, 3.1, 4.9)
+[03:40]    [monstre +96s] Chase réveil 0 s, distance 0,2 m, me voit True, piloté False, vitesse 0,0, en (4.7, 3.1, 5.0) vers (4.5, 3.1, 4.9)
+[03:42]    [monstre +98s] Chase réveil 0 s, distance 0,1 m, me voit True, piloté False, vitesse 0,0, en (4.7, 3.1, 5.0) vers (4.6, 3.1, 4.9)
+[03:44]    [monstre +100s] Chase réveil 0 s, distance 0,5 m, me voit True, piloté False, vitesse 3,0, en (4.6, 3.1, 4.1) vers (4.2, 3.1, 4.1)
+[03:47]    [monstre +102s] Chase réveil 0 s, distance 0,4 m, me voit True, piloté False, vitesse 2,5, en (0.4, 3.1, 1.5) vers (0.2, 3.1, 1.3)
+[03:49]    [monstre +104s] Chase réveil 0 s, distance 0,6 m, me voit True, piloté False, vitesse 3,5, en (1.6, 1.9, -1.9) vers (1.6, 1.6, -2.4)
+[03:51]    [monstre +106s] Chase réveil 0 s, distance 0,3 m, me voit True, piloté False, vitesse 1,7, en (2.8, 0.0, -5.9) vers (3.1, 0.0, -5.9)
+[03:53]    [monstre +109s] Chase réveil 0 s, distance 0,4 m, me voit True, piloté False, vitesse 2,7, en (4.0, 0.0, -3.8) vers (4.1, 0.0, -3.4)
+[03:55]    [monstre +111s] Chase réveil 0 s, distance 0,2 m, me voit True, piloté False, vitesse 1,9, en (6.6, 0.0, 0.4) vers (6.7, 0.0, 0.5)
+[03:57]    [monstre +113s] Chase réveil 0 s, distance 0,4 m, me voit True, piloté False, vitesse 2,5, en (8.6, 0.0, 4.1) vers (8.7, 0.0, 4.5)
+[03:59]    [monstre +115s] Chase réveil 0 s, distance 1,0 m, me voit True, piloté False, vitesse 3,7, en (6.0, -2.0, 5.9) vers (5.1, -2.5, 5.9)
+[04:01]    [monstre +117s] Chase réveil 0 s, distance 0,4 m, me voit True, piloté False, vitesse 2,6, en (1.8, -3.0, 2.7) vers (1.5, -3.0, 2.5)
+[04:02] Porte « Chaufferie » (clé) : ouverte en 25 s (40 m)
+[04:02] ** Zone ouverte : Chaufferie (distance parcourue 346 m)
+[04:03]    [monstre +119s] Chase réveil 0 s, distance 0,6 m, me voit True, piloté False, vitesse 1,7, en (-0.8, -3.0, 0.2) vers (-1.4, -3.0, 0.1)
+[04:05]    [monstre +121s] Chase réveil 0 s, distance 0,4 m, me voit True, piloté False, vitesse 2,6, en (-5.5, -3.0, -1.7) vers (-5.7, -3.0, -2.0)
+[04:06] Bougie : ramassé en 4 s (8 m)
+[04:07]    [monstre +123s] Chase réveil 0 s, distance 0,0 m, me voit True, piloté False, vitesse 0,0, en (-8.1, -3.0, -4.4) vers -
+[04:09]    [monstre +125s] Chase réveil 0 s, distance 0,4 m, me voit True, piloté False, vitesse 2,7, en (-5.0, -3.0, -1.2) vers (-4.8, -3.0, -1.0)
+[04:11]    [monstre +127s] Chase réveil 0 s, distance 0,4 m, me voit True, piloté False, vitesse 2,4, en (-1.0, -3.0, 1.0) vers (-0.9, -3.0, 1.3)
+[04:12] Allumette : ramassé en 6 s (11 m)
+[04:13] Bougie allumée
+[04:13]    [monstre +129s] Chase réveil 0 s, distance 0,1 m, me voit True, piloté False, vitesse 0,0, en (-0.7, -3.0, 4.6) vers (-0.7, -3.0, 4.7)
+[04:15]    [monstre +131s] Chase réveil 0 s, distance 0,4 m, me voit True, piloté False, vitesse 2,5, en (3.7, -3.0, 5.8) vers (4.2, -3.0, 5.8)
+[04:17]    [monstre +133s] Chase réveil 0 s, distance 0,6 m, me voit True, piloté False, vitesse 1,3, en (8.5, -0.3, 5.9) vers (8.8, 0.0, 5.6)
+[04:19]    [monstre +135s] Chase réveil 0 s, distance 0,4 m, me voit True, piloté False, vitesse 2,4, en (7.1, 0.0, 1.4) vers (7.0, 0.0, 1.1)
+[04:21]    [monstre +137s] Chase réveil 0 s, distance 0,4 m, me voit True, piloté False, vitesse 2,5, en (4.3, 0.0, -2.5) vers (4.2, 0.0, -2.8)
+[04:23]    [monstre +139s] Chase réveil 0 s, distance 0,0 m, me voit True, piloté False, vitesse 0,0, en (3.0, 0.0, -5.0) vers -
+[04:25]    [monstre +141s] Chase réveil 0 s, distance 0,2 m, me voit True, piloté False, vitesse 0,0, en (3.0, 0.0, -5.0) vers -
+[04:27]    [monstre +143s] Chase réveil 0 s, distance 0,2 m, me voit True, piloté False, vitesse 0,0, en (3.9, 0.0, -5.5) vers (3.8, 0.0, -5.7)
+[04:29]    [monstre +145s] Chase réveil 0 s, distance 0,7 m, me voit True, piloté False, vitesse 2,5, en (1.7, 0.7, -3.6) vers (1.6, 1.2, -3.2)
+[04:31]    [monstre +147s] Chase réveil 0 s, distance 1,2 m, me voit True, piloté False, vitesse 2,8, en (0.7, 3.1, 0.3) vers (0.5, 3.1, -0.8)
+[04:33]    [monstre +149s] Chase réveil 0 s, distance 0,4 m, me voit True, piloté False, vitesse 2,4, en (-0.5, 3.1, -5.3) vers (-0.7, 3.1, -5.6)
+[04:35]    [monstre +151s] Chase réveil 0 s, distance 0,4 m, me voit True, piloté False, vitesse 2,5, en (-4.7, 3.1, -4.6) vers (-4.7, 3.1, -4.3)
+[04:37]    [monstre +153s] Chase réveil 0 s, distance 0,0 m, me voit True, piloté False, vitesse 0,0, en (-4.3, 3.1, -1.7) vers -
+[04:39]    [monstre +155s] Chase réveil 0 s, distance 0,0 m, me voit True, piloté False, vitesse 0,0, en (-4.3, 3.1, -1.7) vers -
+[04:40] ** Rituel 2 accompli (distance parcourue 406 m)
+[04:40] (état : rituels 2/6, miroir 1/6, inventaire vide / vide, position (-4, 3, -2))
+[04:41]    [monstre +157s] Chase réveil 0 s, distance 0,3 m, me voit True, piloté False, vitesse 0,0, en (-4.3, 3.1, -1.7) vers (-4.2, 3.1, -1.9)
+[04:43]    [monstre +159s] Chase réveil 0 s, distance 0,2 m, me voit True, piloté False, vitesse 2,2, en (-3.2, 3.1, -5.6) vers (-3.0, 3.1, -5.7)
+[04:45]    [monstre +161s] Chase réveil 0 s, distance 0,4 m, me voit True, piloté False, vitesse 2,5, en (-0.2, 3.1, -3.9) vers (-0.2, 3.1, -3.7)
+[04:47]    [monstre +163s] Chase réveil 0 s, distance 0,8 m, me voit True, piloté False, vitesse 2,1, en (0.9, 3.1, 0.3) vers (1.4, 3.0, -0.2)
+[04:49]    [monstre +165s] Chase réveil 0 s, distance 0,4 m, me voit True, piloté False, vitesse 2,4, en (1.7, 0.0, -4.9) vers (1.7, 0.0, -5.2)
+[04:51]    [monstre +167s] Chase réveil 0 s, distance 0,4 m, me voit True, piloté False, vitesse 2,6, en (-1.6, 0.0, -3.7) vers (-1.8, 0.0, -3.5)
+[04:53]    [monstre +169s] Chase réveil 0 s, distance 0,3 m, me voit True, piloté False, vitesse 0,0, en (-3.1, 0.1, -3.1) vers (-3.3, 0.0, -3.1)
+[04:55]    [monstre +171s] Chase réveil 0 s, distance 0,8 m, me voit True, piloté False, vitesse 1,2, en (-3.1, 0.1, -3.1) vers (-4.0, 0.3, -2.9)
+[04:57]    [monstre +173s] Chase réveil 0 s, distance 0,0 m, me voit True, piloté False, vitesse 0,9, en (-3.2, 0.1, -3.1) vers (-3.2, 0.0, -3.1)
+[04:59]    [monstre +175s] Chase réveil 0 s, distance 0,0 m, me voit True, piloté False, vitesse 0,0, en (-3.6, 0.0, -4.9) vers -
+[04:59]    photo Photo du père en (0.8, 3.1, 4.0), chemin 18 m
+[05:01]    [monstre +177s] Chase réveil 0 s, distance 0,0 m, me voit True, piloté False, vitesse 0,0, en (-3.1, 0.0, -4.0) vers (-3.0, 0.0, -4.0)
+[05:03]    [monstre +179s] Chase réveil 0 s, distance 0,0 m, me voit True, piloté False, vitesse 0,0, en (-3.1, 0.0, -4.0) vers (-3.0, 0.0, -4.0)
+[05:12] Photo Photo du père : ramassé en 13 s (15 m)
+[05:45] Code « Étage 2 » trouvé en 12 s (24 m)
+[06:02] Porte « Étage 2 » (code) : ouverte en 29 s
+[06:02] ** Zone ouverte : Étage 2 (distance parcourue 528 m)
+[06:02] (état : rituels 2/6, miroir 2/6, inventaire vide / vide, position (-2, 3, -6))
+[06:21] Clé « la clé du placard » (Placard) : ramassée en 19 s (40 m)
+[06:48] Porte « Placard » (clé) : ouverte en 27 s (46 m)
+[06:48] ** Zone ouverte : Placard (distance parcourue 614 m)
+[06:53] Bougie : ramassé en 5 s (5 m)
+[06:54] Allumette : ramassé en 1 s (0 m)
+[06:54] Bougie allumée
+[07:31] ** Rituel 3 accompli (distance parcourue 675 m)
+[07:31] (état : rituels 3/6, miroir 2/6, inventaire vide / vide, position (-4, -3, 4))
+[07:56]    photo Photo de la mère en (4.0, 3.1, 0.0), chemin 29 m
+[08:14] Photo Photo de la mère : ramassé en 18 s (23 m)
+[08:29] Clé « la clé de la chambre 3 » (Chambre 3) : ramassée en 13 s (15 m)
+[08:36] Porte « Chambre 3 » (clé) : ouverte en 8 s (14 m)
+[08:36] ** Zone ouverte : Chambre 3 (distance parcourue 768 m)
+[08:36] (état : rituels 3/6, miroir 3/6, inventaire vide / vide, position (-6, 3, 0))
+[08:40] Bougie : ramassé en 4 s (5 m)
+[08:42] Allumette : ramassé en 2 s (2 m)
+[08:42] Bougie allumée
+[09:02] ** Rituel 4 accompli (distance parcourue 796 m)
+[09:28]    photo Photo de la petite sœur en (4.0, 6.1, 5.5), chemin 42 m
+[09:52] Photo Photo de la petite sœur : ramassé en 24 s (36 m)
+[09:52] (état : rituels 4/6, miroir 4/6, inventaire Photo de la petite sœur / vide, position (4, 6, 4))
+[10:29] Porte « Abri de jardin » (clé) : ouverte en 33 s (71 m)
+[10:29] ** Zone ouverte : Abri de jardin (distance parcourue 936 m)
+[10:30] Bougie : ramassé en 1 s (0 m)
+[10:43] Allumette : ramassé en 13 s (29 m)
+[10:43] Bougie allumée
+[11:11] ** Rituel 5 accompli (distance parcourue 1017 m)
+[11:11] (état : rituels 5/6, miroir 4/6, inventaire vide / vide, position (3, 6, -5))
+[11:27]    photo Photo de la grande sœur en (8.5, 6.1, 5.5), chemin 44 m
+[11:51] Photo Photo de la grande sœur : ramassé en 24 s (37 m)
+[12:12] Clé « la clé du grenier » (Grenier) : ramassée en 19 s (35 m)
+[12:12] (état : rituels 5/6, miroir 5/6, inventaire vide / vide, position (-7, 0, -3))
+[12:27] Porte « Grenier » (clé) : ouverte en 15 s (31 m)
+[12:27] ** Zone ouverte : Grenier (distance parcourue 1151 m)
+[12:32] Bougie : ramassé en 5 s (9 m)
+[12:38] Allumette : ramassé en 6 s (11 m)
+[12:38] Bougie allumée
+[12:45] ** Rituel 6 accompli (distance parcourue 1178 m)
+[13:09] ** Miroir complet (distance parcourue 1209 m)
+[13:10] ** Miroir en main (distance parcourue 1209 m)
+[13:12] ** Victoire : le miroir fait tomber le monstre (distance parcourue 1209 m)
+[13:13] !! [diag viser] angle 71,2°, cam.forward touche Mur_0 à 1,48, interacteur voit null, sa caméra = Camera (même)
+[13:13] !! Impossible de viser Monstre en (-3.74, 0.42, -4.80) (taille (2.00, 0.80, 2.16)) depuis (-3.74, 0.04, -4.80) : le rayon touche Monstre à 0,82 m, cible détectée=False
+[13:13] Captures par le monstre (ignorées) : 34305
+[13:13] FIN : VICTOIRE

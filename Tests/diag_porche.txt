@@ -1,0 +1,57 @@
+joueur Joueur pos (0.00, 0.05, -19.79) hauteur 1,8 rayon 0,35 centre (0.00, 0.90, 0.00) marche 0,35
+porte Porte_Jardin_vers_Entree verrouillée=True
+z=-10,0 sol=0,00 (Sol_Jardin) : 
+z=-9,9 sol=0,00 (Sol_Jardin) : 
+z=-9,8 sol=0,00 (Sol_Jardin) : 
+z=-9,7 sol=0,00 (Sol_Jardin) : 
+z=-9,6 sol=0,00 (Sol_Jardin) : 
+z=-9,5 sol=0,00 (Sol_Jardin) : 
+z=-9,4 sol=0,00 (Sol_Jardin) : 
+z=-9,3 sol=0,00 (Sol_Jardin) : 
+z=-9,2 sol=0,00 (Sol_Jardin) : 
+z=-9,1 sol=0,00 (Sol_Jardin) : 
+z=-9,0 sol=0,00 (Sol_Jardin) : 
+z=-8,9 sol=0,00 (Sol_Jardin) : 
+z=-8,8 sol=0,00 (Sol_Jardin) : 
+z=-8,7 sol=2,77 (Auvent_Bois) : 
+z=-8,6 sol=2,77 (Auvent_Bois) : 
+z=-8,5 sol=0,00 (Sol_Jardin) : Auvent_Bois[Details_Architecture] bas=0,00
+z=-8,4 sol=0,00 (Sol_Jardin) : Auvent_Bois[Details_Architecture] bas=0,00
+z=-8,3 sol=0,00 (Sol_Jardin) : Auvent_Bois[Details_Architecture] bas=0,00
+z=-8,2 sol=0,18 (Auvent_Bois) : 
+z=-8,1 sol=0,18 (Auvent_Bois) : 
+z=-8,0 sol=0,18 (Auvent_Bois) : 
+z=-7,9 sol=0,18 (Auvent_Bois) : 
+z=-7,8 sol=0,18 (Auvent_Bois) : 
+z=-7,7 sol=0,18 (Auvent_Bois) : 
+z=-7,6 sol=0,18 (Auvent_Bois) : 
+z=-7,5 sol=0,18 (Auvent_Bois) : 
+z=-7,4 sol=0,18 (Auvent_Bois) : 
+z=-7,3 sol=0,18 (Auvent_Bois) : 
+z=-7,2 sol=0,18 (Auvent_Bois) : 
+z=-7,1 sol=3,00 (Linteau_5) : Vitre_6[MurExt_Sud] bas=4,00, Console[Palier1] bas=3,00, Allege_5[MurExt_Sud] bas=3,00
+z=-7,0 sol=3,00 (Linteau_5) : Vitre_6[MurExt_Sud] bas=4,00, Console[Palier1] bas=3,00, Allege_5[MurExt_Sud] bas=3,00
+z=-6,9 sol=3,00 (Linteau_5) : Vitre_6[MurExt_Sud] bas=4,00, Console[Palier1] bas=3,00, Allege_5[MurExt_Sud] bas=3,00
+z=-6,8 sol=0,00 (Dalle_Sud) : 
+z=-6,7 sol=0,00 (Dalle_Sud) : 
+z=-6,6 sol=0,00 (Dalle_Sud) : 
+z=-6,5 sol=0,00 (Dalle_Sud) : 
+z=-6,4 sol=0,00 (Dalle_Sud) : 
+z=-6,3 sol=0,00 (Dalle_Sud) : 
+z=-6,2 sol=0,00 (Dalle_Sud) : 
+z=-6,1 sol=0,00 (Dalle_Sud) : 
+z=-6,0 sol=0,00 (Dalle_Sud) : 
+z=-5,9 sol=0,00 (Dalle_Sud) : 
+z=-5,8 sol=0,00 (Dalle_Sud) : 
+z=-5,7 sol=0,00 (Dalle_Sud) : 
+z=-5,6 sol=0,00 (Dalle_Sud) : 
+z=-5,5 sol=0,00 (Dalle_Sud) : 
+z=-5,4 sol=0,00 (Dalle_Sud) : 
+z=-5,3 sol=0,00 (Dalle_Sud) : 
+z=-5,2 sol=0,00 (Dalle_Sud) : 
+z=-5,1 sol=0,00 (Dalle_Sud) : 
+hauteur des yeux 1,60
+vise porte depuis (0.00, 1.82, -7.71) : Battant[Charniere] 0,98 m trig=False porte=oui | Dalle_Sud[Sol] 2,56 m trig=False porte=non
+vise porte depuis (0.00, 1.82, -7.90) : Battant[Charniere] 1,12 m trig=False porte=oui | Dalle_Sud[Sol] 2,91 m trig=False porte=non
+vise porte depuis (0.00, 1.82, -8.20) : Battant[Charniere] 1,37 m trig=False porte=oui
+AUVENT Auvent_Bois MeshCollider trigger=False enabled=True bounds (0.09, 1.39, -7.95) (2.80, 2.77, 1.60) bas=0,00

@@ -242,6 +242,7 @@ public class Monster : MonoBehaviour
         }
 
         // Il sait où tu te caches (caché trop longtemps, ou il t'a vu entrer) : il va droit à la cachette et t'attrape
+        if (Cheats.Invisible) huntingHidden = false;
         if (huntingHidden)
         {
             if (agentReady)
@@ -384,7 +385,7 @@ public class Monster : MonoBehaviour
     {
         // Il ne lâche plus : même hors de vue, il suit ta piste. Seuls l'étourdissement
         // ou une cachette où il ne t'a pas vu entrer (voir NotifyPlayerHid) te font perdre la trace.
-        if (PlayerHiding.IsHidden)
+        if (PlayerHiding.IsHidden || Cheats.Invisible)
         {
             searchCenter = lastKnownPlayerPosition;
             SetState(MonsterState.Search);
@@ -397,7 +398,7 @@ public class Monster : MonoBehaviour
 
         Vector3 flat = player.position - transform.position;
         flat.y = 0f;
-        if (!PlayerHiding.IsHidden && flat.magnitude <= catchDistance && HasLineOfSight(HeadPosition, PlayerTargetPoint()))
+        if (!PlayerHiding.IsHidden && !Cheats.Invisible && flat.magnitude <= catchDistance && HasLineOfSight(HeadPosition, PlayerTargetPoint()))
         {
             if (GameManager.Instance != null) GameManager.Instance.PlayerCaught(this);
             else Debug.Log("Le monstre t'a attrapé (ajoute un GameManager dans la scène).");
@@ -485,14 +486,14 @@ public class Monster : MonoBehaviour
         }
 
         // Instinct : plus il est avancé, plus souvent il rôde dans le coin du joueur (jamais pendant son réveil)
-        if (!alwaysHunt && huntBias > 0f && calmTimer <= 0f && player != null && !PlayerHiding.IsHidden && Random.value < huntBias
+        if (!alwaysHunt && huntBias > 0f && calmTimer <= 0f && player != null && !PlayerHiding.IsHidden && !Cheats.Invisible && Random.value < huntBias
             && RandomNavPoint(player.position, huntRoamRadius, out Vector3 roam) && Vector3.Distance(roam, player.position) > 4f)
         {
             agent.SetDestination(roam);
         }
 
         // Niveau 5 : chasse en permanence (se rapproche du joueur sans l'avoir entendu)
-        if (alwaysHunt && player != null && !PlayerHiding.IsHidden && RandomNavPoint(player.position, 5f, out Vector3 near))
+        if (alwaysHunt && player != null && !PlayerHiding.IsHidden && !Cheats.Invisible && RandomNavPoint(player.position, 5f, out Vector3 near))
         {
             patrolRunning = true;
             agent.SetDestination(near);
@@ -565,6 +566,7 @@ public class Monster : MonoBehaviour
     private void OnHeardNoise(NoiseEvent noise)
     {
         if (dead || Suspended || huntingHidden || stunTimer > 0f || noise.Source == gameObject || state == MonsterState.Chase) return;
+        if (Cheats.Invisible && playerController != null && noise.Source == playerController.gameObject) return;
         if (calmTimer > 0f) return; // encore en train de se réveiller
 
         float hearing = hearingMultiplier * moodHearing * (1f + rage * rageHearingBonus);
@@ -595,7 +597,7 @@ public class Monster : MonoBehaviour
 
     private bool CheckSight()
     {
-        if (player == null || PlayerHiding.IsHidden) return false;
+        if (player == null || PlayerHiding.IsHidden || Cheats.Invisible) return false;
 
         Vector3 from = HeadPosition;
         Vector3 to = PlayerTargetPoint();
