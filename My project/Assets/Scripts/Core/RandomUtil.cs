@@ -18,6 +18,20 @@ public static class RandomUtil
         return list == null || list.Count == 0 ? default : list[Random.Range(0, list.Count)];
     }
 
+    /// <summary>
+    /// Grossit un objet à ramasser (jusqu'à x3,5) pour qu'il soit bien visible, sans dépasser maxSize mètres. Le bas reste posé au même endroit.
+    /// </summary>
+    public static void Enlarge(Transform t, float factor = 3.5f, float maxSize = .7f)
+    {
+        var renderers = t.GetComponentsInChildren<Renderer>();
+        if (renderers.Length == 0) return;
+        Bounds b = renderers[0].bounds;
+        foreach (var r in renderers) b.Encapsulate(r.bounds);
+        float f = Mathf.Clamp(maxSize / Mathf.Max(.001f, Mathf.Max(b.size.x, b.size.y, b.size.z)), 1f, factor);
+        t.localScale *= f;
+        t.position += Vector3.up * ((t.position.y - b.min.y) * (f - 1f));
+    }
+
     /// <summary>Fait apparaître le prefab d'un item dans le monde, prêt à être ramassé.</summary>
     public static GameObject SpawnItem(ItemData item, Vector3 position, Quaternion rotation)
     {

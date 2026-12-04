@@ -76,7 +76,10 @@ def generer():
     # sang séché : traînée allongée + gouttes
     n = fbm()
     trainee = np.exp(-((x - 0.5 - 0.08 * (n - 0.5)) * 7) ** 2) * np.clip((1 - y) * 1.5, 0, 1) * (0.5 + 0.7 * n)
-    gouttes = (lisse(nrg.random((R, R)) ** 30, 2) * 400) * np.clip(1 - np.abs(x - 0.5) * 2, 0, 1)
+    # gouttes éparses (~1 point sur 1500, épaissi) ; l'ancienne formule (bruit ** 30, lissé, x 400) saturait
+    # partout : le décalque devenait un rectangle rouge plein (audit Unity du 03/12/2026)
+    g = lisse(lisse((nrg.random((R, R)) > 0.99935).astype(float), 2), 2)     # deux flous de boîte : gouttes rondes
+    gouttes = np.clip(g / g.max() * 3 - 0.5, 0, 1) * np.clip(1 - np.abs(x - 0.5) * 2.2, 0, 1)
     a = np.clip(trainee * 1.4 + gouttes, 0, 0.95)
     textures["sang"] = ecrire("D_sang", np.dstack([0.16 + 0.05 * n, 0.02 + 0 * n, 0.015 + 0 * n]), a)
     return textures

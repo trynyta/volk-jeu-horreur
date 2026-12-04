@@ -7,8 +7,138 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Black Quilted Fabric.001
+    second: {fileID: 2100000, guid: 6d4ff689a6ffe484b84eae923218d004, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Black Satin Fabric
+    second: {fileID: 2100000, guid: cbc613121c74f09489cbd2836a28708e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Horror_Blood
+    second: {fileID: 2100000, guid: fb5d74dc52be09c43a24d0884641174f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Horror_BloodStain
+    second: {fileID: 2100000, guid: 7ba6cd47e8f02464a8beb5935cccb23c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Horror_Gum
+    second: {fileID: 2100000, guid: 4510fafcef9cb82409fbaaba22fa122c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Horror_Pupil
+    second: {fileID: 2100000, guid: 9e8410e3e963d1f4aaebacbe0cb8da46, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Horror_Socket
+    second: {fileID: 2100000, guid: c2e01188bd24ec240a939dcbc34a8334, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Horror_Teeth
+    second: {fileID: 2100000, guid: 1721110fd38437141bc3185cf44d214c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Horror_Throat
+    second: {fileID: 2100000, guid: 0c430c90a46ed5346a1c52c48be40b6c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Iron01
+    second: {fileID: 2100000, guid: 87839834fcf7c494da7ddd5d5d24b26e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Iron02
+    second: {fileID: 2100000, guid: 754fc0581a35ada45b7d3251ae68f4e3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KNIFE_BLADE_2K
+    second: {fileID: 2100000, guid: dc4d28b577914784fa9c6586f0607b76, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KNIFE_HANDLE_2K
+    second: {fileID: 2100000, guid: eb7ce185ab023884f99f1e7154cff6de, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Monster_Baked
     second: {fileID: 2100000, guid: ea2b37527f6877c4c8b74bc6e801b63f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Plastic 01
+    second: {fileID: 2100000, guid: 9984fdff7aed3a64a8a4b8f45a892fe0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Plastic 01.001
+    second: {fileID: 2100000, guid: 3cd58c3fcdff54348abbfedb7d7f5542, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Plastic 01.002
+    second: {fileID: 2100000, guid: d11b5e0aa313f414fba75ba6179d6dcd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Room_Concrete
+    second: {fileID: 2100000, guid: 57d175b3eaca74e4baf722a5feb9ec06, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Skin Pustules
+    second: {fileID: 2100000, guid: 8a69858e8f4067c41bd3a03fe876457d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Stainless Steel
+    second: {fileID: 2100000, guid: 1aafe7ba7ebc2eb478d3e5ed4c95bc3e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Stainless Steel Nails
+    second: {fileID: 2100000, guid: fdca29e008caec14485a9e960f52602f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Stainless Steel Nails.001
+    second: {fileID: 2100000, guid: 3b43abaa720e36842b5afe5b0ffb1de2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Stainless Steel Nails.002
+    second: {fileID: 2100000, guid: b58c8c871c0ad8745b16dad55987ac62, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Stainless Steel.001
+    second: {fileID: 2100000, guid: 266ed2f60abd5a544b66bfc87ace4f2d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Stainless Steel.002
+    second: {fileID: 2100000, guid: 64500d2ef14779d4bbe21d2cc3e54b44, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wood
+    second: {fileID: 2100000, guid: cfc2a93105bf921469219bfebfd1983a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: copper
+    second: {fileID: 2100000, guid: 4f286fdf0ed8a2145a2fed3a1a47fb69, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

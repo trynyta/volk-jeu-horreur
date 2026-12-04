@@ -19,10 +19,7 @@ public static class ItemAssetsBuilder
     static Def[] Defs() => new[]
     {
         // Pile : recharge de la lampe (proposition : 150 s = moitié de l'autonomie, réglable)
-        new Def { id = "Pile", name = "Pile", desc = "Recharge la lampe torche.", type = ItemType.Battery, value = 150f,
-                  shape = PrimitiveType.Cylinder, size = new Vector3(.08f, .1f, .08f), color = new Color(.9f, .75f, .2f) },
-        // Boisson endurance : recharge l'endurance + vitesse +20 % pendant 10 s
-        new Def { id = "BoissonEndurance", name = "Boisson endurance", desc = "Recharge l'endurance. Vitesse +20 % pendant 10 s.",
+        new Def { id = "BoissonEndurance", name = "Boisson énergisante", desc = "Vitesse +20 % pendant 10 s.",
                   type = ItemType.SpeedBoost, value = 1.2f, duration = 10f,
                   shape = PrimitiveType.Cylinder, size = new Vector3(.1f, .14f, .1f), color = new Color(.2f, .8f, .9f) },
         new Def { id = "Allumette", name = "Allumette", desc = "Allume une bougie.", type = ItemType.Match,
@@ -176,7 +173,7 @@ public static class ItemAssetsBuilder
         so.FindProperty("lid").objectReferenceValue = lid;
         so.FindProperty("spawnPoint").objectReferenceValue = top;
         var table = so.FindProperty("lootTable");
-        var loot = new (string id, float w)[] { ("Pile", 3f), ("Allumette", 2f), ("BoissonEndurance", 2f), ("PiegeALoup", 1.5f), ("Mine", 1f), ("Bougie", .5f), ("Croix", .3f) };
+        var loot = new (string id, float w)[] { ("Allumette", 2f), ("BoissonEndurance", 2f), ("PiegeALoup", 1.5f), ("Mine", 1f), ("Bougie", .5f), ("Croix", .3f) };
         table.arraySize = loot.Length;
         for (int i = 0; i < loot.Length; i++)
         {

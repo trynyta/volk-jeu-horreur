@@ -56,8 +56,6 @@ public class Chest : MonoBehaviour, IHoldInteractable
     [SerializeField] private GameObject trapTell;
     [SerializeField] private float alarmNoiseRadius = 35f;
     [SerializeField] private AudioClip alarmClip;
-    [Tooltip("Secondes de batterie perdues")]
-    [SerializeField] private float batteryDrainAmount = 45f;
     [SerializeField] private float stunDuration = 2.5f;
 
     [Header("Debug (lecture seule)")]
@@ -178,13 +176,6 @@ public class Chest : MonoBehaviour, IHoldInteractable
                 HUD.Message("Un cri strident résonne dans toute la maison !", 3f);
                 break;
 
-            case ChestTrap.BatteryDrain:
-                Flashlight flashlight = interactor.GetComponentInChildren<Flashlight>();
-                if (flashlight != null) flashlight.DrainBattery(batteryDrainAmount);
-                SoundManager.Play2D(Sfx.TrapDrain, 0.9f);
-                HUD.Message("Un souffle glacé... ta lampe faiblit.", 3f);
-                break;
-
             case ChestTrap.Stun:
                 if (interactor.TryGetComponent(out PlayerController player)) player.ApplySlow(0.25f, stunDuration);
                 SoundManager.Play2D(Sfx.TrapBite, 1f);
@@ -192,6 +183,7 @@ public class Chest : MonoBehaviour, IHoldInteractable
                 HUD.Message("Quelque chose t'a mordu la main !", 3f);
                 break;
 
+            case ChestTrap.BatteryDrain:   // plus de batterie : même effet que la lampe coupée
             case ChestTrap.LampeCoupee:
                 Flashlight lamp = interactor.GetComponentInChildren<Flashlight>();
                 if (lamp != null) lamp.Cut(lampCutDuration);

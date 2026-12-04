@@ -79,7 +79,6 @@ def fauteuil_bascule():
         for k in range(7):
             box(f'barreau{k}', (0.022, 0.02, 0.55), (-0.21 + k * 0.07, 0.22, 0.78), w, bevel=0.003, rot=(-8, 0, 0))
         box('dossier_haut', (0.56, 0.05, 0.09), (0, 0.26, 1.08), w, bevel=0.01, rot=(-8, 0, 0))
-        cloth_drape('plaid', (0.5, 0.9), (0.05, 0.05, 0.62), mat('wool_red'), sag=0.05, rot=(0, 0, 10), subdivs=16, seed=2)
 
 def table_basse():
     with Asset('Table_Basse', 'Salon'):

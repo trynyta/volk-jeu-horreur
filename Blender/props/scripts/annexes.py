@@ -37,7 +37,6 @@ def baignoire():
         for s in (-1, 1):
             cyl(f'tete{s}', 0.02, 0.06, (-L / 2 + 0.05, s * 0.08, 0.6), c, verts=12)
         tube('chaine', [(-L / 2 + 0.2, 0, 0.55), (-L / 2 + 0.22, 0.02, 0.35), (-L / 2 + 0.28, 0, 0.23)], 0.002, c)
-        cloth_drape('rideau_tombe', (0.6, 0.9), (L / 2 - 0.1, -W / 2 - 0.1, 0.6), mat('fabric_dirty', tile=0.3, tint=(0.6, 0.65, 0.6), tint_mix=0.4, stains=3.0), sag=0.05, rot=(70, 0, 10), subdivs=16)
 
 def lavabo():
     with Asset('Lavabo', 'Salle_Bain'):
@@ -230,15 +229,17 @@ def caisse_bois():
         box('fond', (W, D, 0.018), (0, 0, 0.009), w, bevel=0.002)
         for x in (-W / 2 + 0.04, W / 2 - 0.04):
             box(f'montant{x}', (0.04, 0.025, H), (x, -D / 2 - 0.004, H / 2), w, bevel=0.003)
-        # paille qui dépasse + bouteilles
-        for k in range(10):
-            tube(f'paille{k}', [(random.uniform(-0.25, 0.25), random.uniform(-0.15, 0.15), 0.3), (random.uniform(-0.3, 0.3), random.uniform(-0.2, 0.2), 0.44)], 0.003, mat_color('paille', (0.45, 0.38, 0.2), 0.9), smooth=False)
+        # lit de paille sous les goulots (des brins isolés en l'air se lisaient comme des tiges plantées de travers)
+        box('paille', (0.56, 0.36, 0.02), (0, 0, 0.17), mat_color('paille', (0.12, 0.09, 0.04), 0.95), bevel=0.004)
+        for k in range(60):
+            x, y, a = random.uniform(-0.23, 0.2), random.uniform(-0.14, 0.14), random.uniform(0, 6.28)
+            tube(f'brin{k}', [(x, y, 0.183), (x + 0.05 * math.cos(a), y + 0.03 * math.sin(a), 0.19)], 0.002, mat_color('brin', (0.36, 0.29, 0.14), 0.9), smooth=False)
         for k in range(3):
             lathe(f'bouteille{k}', [(0, 0), (0.035, 0), (0.037, 0.2), (0.014, 0.26), (0.013, 0.3), (0, 0.3)], (-0.15 + k * 0.15, 0, 0.1), mat_glass('verre_vert', (0.3, 0.5, 0.35), 0.1), segs=16)
 
 def cartons():
     with Asset('Cartons', 'Grenier'):
-        cb = mat('cardboard', tile=0.6, stains=1.8)
+        cb = mat('cardboard', tile=0.6, stains=1.0, tint=(0.36, 0.21, 0.09), tint_mix=0.65)
         random.seed(11)
         specs = [((0.6, 0.45, 0.4), (0, 0, 0.2), 4), ((0.5, 0.4, 0.35), (0.05, 0.02, 0.575), -9), ((0.45, 0.35, 0.3), (0.7, -0.1, 0.15), 15),
                  ((0.4, 0.3, 0.3), (-0.65, 0.1, 0.15), -20)]

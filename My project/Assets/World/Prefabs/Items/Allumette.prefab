@@ -34,7 +34,7 @@ Transform:
   m_LocalScale: {x: 0.12, y: 0.04, z: 0.08}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 2228631717232724562}
+  - {fileID: 2563007235743261346}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &5270397318914335319
@@ -155,37 +155,57 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupItem
   data: {fileID: 11400000, guid: 0321113980844ae4cb4a200d3b8f57cb, type: 2}
---- !u!1001 &1830442495103610297
+--- !u!1 &7627376846776145817
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2563007235743261346}
+  m_Layer: 0
+  m_Name: Modele
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2563007235743261346
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7627376846776145817}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 8.333334, y: 25, z: 12.5}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 675943926567451615}
+  m_Father: {fileID: 5176760641309835801}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1075188326062873652
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 5176760641309835801}
+    m_TransformParent: {fileID: 2563007235743261346}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 32c60f75511fed14e825fd9dc3b42940, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 8.333334
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 32c60f75511fed14e825fd9dc3b42940, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 25
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 32c60f75511fed14e825fd9dc3b42940, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 12.5
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 32c60f75511fed14e825fd9dc3b42940, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.10382664
+      value: -0.012459196
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 32c60f75511fed14e825fd9dc3b42940, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.49999976
+      value: -0.019999988
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 32c60f75511fed14e825fd9dc3b42940, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.088969246
+      value: 0.0035587698
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 32c60f75511fed14e825fd9dc3b42940, type: 3}
       propertyPath: m_LocalRotation.w
@@ -217,7 +237,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 32c60f75511fed14e825fd9dc3b42940, type: 3}
       propertyPath: m_Name
-      value: Modele
+      value: Boite_Allumettes
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 4903675933905363031, guid: 32c60f75511fed14e825fd9dc3b42940, type: 3}
@@ -225,8 +245,8 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 32c60f75511fed14e825fd9dc3b42940, type: 3}
---- !u!4 &2228631717232724562 stripped
+--- !u!4 &675943926567451615 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 32c60f75511fed14e825fd9dc3b42940, type: 3}
-  m_PrefabInstance: {fileID: 1830442495103610297}
+  m_PrefabInstance: {fileID: 1075188326062873652}
   m_PrefabAsset: {fileID: 0}

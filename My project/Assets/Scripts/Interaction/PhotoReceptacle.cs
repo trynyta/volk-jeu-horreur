@@ -161,26 +161,45 @@ public class PhotoReceptacle : MonoBehaviour, IInteractable
         root.transform.SetPositionAndRotation(groundPos, Quaternion.Euler(0f, yaw, 0f));
         var wood = new Color(.22f, .13f, .07f);
 
-        Part(root.transform, "Pied", new Vector3(0f, .4f, 0f), new Vector3(.45f, .8f, .45f), wood, true);
-        Part(root.transform, "Plateau", new Vector3(0f, .83f, 0f), new Vector3(.6f, .06f, .5f), wood * .8f, true);
+        var spawn = SpawnManager.Instance;
+        var woodMat = spawn != null ? spawn.WoodMaterial : null;
+        var foot = Part(root.transform, "Pied", new Vector3(0f, .4f, 0f), new Vector3(.36f, .8f, .34f), wood, true);
+        var top = Part(root.transform, "Plateau", new Vector3(0f, .83f, 0f), new Vector3(.6f, .06f, .5f), wood * .8f, true);
+        if (woodMat != null) { foot.GetComponent<Renderer>().sharedMaterial = woodMat; top.GetComponent<Renderer>().sharedMaterial = woodMat; }
 
         // Coffret à couvercle (charnière à l'arrière)
-        Part(root.transform, "Coffret", new Vector3(0f, .92f, -.12f), new Vector3(.3f, .12f, .2f), wood * .6f, false);
         var hinge = new GameObject("Charniere").transform;
         hinge.SetParent(root.transform, false);
         hinge.localPosition = new Vector3(0f, .985f, -.22f);
-        Part(hinge, "Couvercle", new Vector3(0f, 0f, .1f), new Vector3(.3f, .02f, .2f), wood * .5f, false);
+        if (spawn != null && spawn.ReceptacleModel != null)
+        {
+            var box = SpawnManager.PlaceModel(spawn.ReceptacleModel, root.transform, new Vector3(0f, .86f, -.12f));
+            var modelLid = box.Find("couvercle");
+            if (modelLid != null) { hinge.position = modelLid.position; modelLid.SetParent(hinge, true); }
+        }
+        else
+        {
+            Part(root.transform, "Coffret", new Vector3(0f, .92f, -.12f), new Vector3(.3f, .12f, .2f), wood * .6f, false);
+            Part(hinge, "Couvercle", new Vector3(0f, 0f, .1f), new Vector3(.3f, .02f, .2f), wood * .5f, false);
+        }
 
         // Photo posée (cachée tant qu'elle n'est pas posée)
-        var photo = Part(root.transform, "PhotoPosee", new Vector3(0f, .875f, .12f), new Vector3(.17f, .01f, .22f), new Color(.62f, .5f, .33f), false);
+        var photoModel = spawn != null ? spawn.PhotoModel(m) : null;
+        var photo = photoModel != null ? SpawnManager.PlaceModel(photoModel, root.transform, new Vector3(0f, .86f, .12f))
+            : Part(root.transform, "PhotoPosee", new Vector3(0f, .875f, .12f), new Vector3(.17f, .01f, .22f), new Color(.62f, .5f, .33f), false);
         photo.gameObject.SetActive(false);
 
         // Morceau de miroir (caché tant que la photo n'a pas brûlé)
-        var shard = Part(root.transform, "MorceauDeMiroir", new Vector3(0f, .96f, -.12f), new Vector3(.12f, .01f, .16f), new Color(.75f, .82f, .9f), false);
-        var sm = shard.GetComponent<Renderer>().material;
-        if (sm.HasProperty("_Metallic")) sm.SetFloat("_Metallic", 1f);
-        if (sm.HasProperty("_Smoothness")) sm.SetFloat("_Smoothness", .95f);
-        if (sm.HasProperty("_EmissionColor")) { sm.EnableKeyword("_EMISSION"); sm.SetColor("_EmissionColor", new Color(.25f, .3f, .35f)); }
+        Transform shard;
+        if (spawn != null && spawn.ShardModel != null) shard = SpawnManager.PlaceModel(spawn.ShardModel, root.transform, new Vector3(0f, .96f, -.12f));
+        else
+        {
+            shard = Part(root.transform, "MorceauDeMiroir", new Vector3(0f, .96f, -.12f), new Vector3(.12f, .01f, .16f), new Color(.75f, .82f, .9f), false);
+            var sm = shard.GetComponent<Renderer>().material;
+            if (sm.HasProperty("_Metallic")) sm.SetFloat("_Metallic", 1f);
+            if (sm.HasProperty("_Smoothness")) sm.SetFloat("_Smoothness", .95f);
+            if (sm.HasProperty("_EmissionColor")) { sm.EnableKeyword("_EMISSION"); sm.SetColor("_EmissionColor", new Color(.25f, .3f, .35f)); }
+        }
         shard.gameObject.SetActive(false);
 
         // Zone de visée (toute la hauteur)

@@ -41,6 +41,8 @@ public class Door : MonoBehaviour, IInteractable
     private NavMeshObstacle obstacle;
 
     public bool IsOpen => isOpen;
+    public Transform Hinge => hinge;
+    public float OpenAngle => openAngle;
     public bool IsLocked => zone != null && !zone.IsOpen;
 
     private void Awake()

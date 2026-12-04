@@ -40,7 +40,7 @@ public static class PlayerPrefabBuilder
         lampe.transform.SetParent(cam.transform, false);
         lampe.transform.localPosition = new Vector3(.2f, -.15f, .1f);
         var l = lampe.AddComponent<Light>();
-        l.type = LightType.Spot; l.range = 18f; l.spotAngle = 55f; l.innerSpotAngle = 30f; l.intensity = 6f;
+        l.type = LightType.Spot; l.range = 18f; l.spotAngle = 93.4f; l.innerSpotAngle = 68.4f; l.intensity = 14.6f;
         l.color = new Color(1f, .95f, .85f); l.shadows = LightShadows.Soft;
         var fl = lampe.AddComponent<Flashlight>();
         Set(fl, "spotLight", l);
@@ -81,8 +81,6 @@ public static class PlayerPrefabBuilder
         scaler.referenceResolution = new Vector2(1920, 1080);
         canvasGo.AddComponent<GraphicRaycaster>();
 
-        var battery = Bar(canvasGo.transform, "Batterie", new Vector2(40, 70), new Color(1f, .9f, .5f));
-        var stamina = Bar(canvasGo.transform, "Endurance", new Vector2(40, 40), new Color(.6f, .85f, 1f));
         var message = Text(canvasGo.transform, "Message", new Vector2(.5f, 0), new Vector2(0, 160), 32, TextAlignmentOptions.Center);
         var prompt = Text(canvasGo.transform, "Prompt", new Vector2(.5f, .5f), new Vector2(0, -60), 26, TextAlignmentOptions.Center);
 
@@ -90,8 +88,6 @@ public static class PlayerPrefabBuilder
         objective.rectTransform.sizeDelta = new Vector2(480, 40);
         var hud = canvasGo.AddComponent<HUD>();
         Set(hud, "objectiveText", objective);
-        Set(hud, "batteryBar", battery);
-        Set(hud, "staminaBar", stamina);
         Set(hud, "messageText", message);
         Set(hud, "promptText", prompt);
         Set(hud, "flashlight", fl);

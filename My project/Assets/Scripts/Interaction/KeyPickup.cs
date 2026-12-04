@@ -10,6 +10,8 @@ public class KeyPickup : MonoBehaviour, IInteractable
     [Tooltip("Nom affiché au joueur")]
     public string displayName = "Clé";
 
+    private void Start() => RandomUtil.Enlarge(transform);
+
     public string Prompt => $"[E] Ramasser : {displayName}";
 
     public void Interact(GameObject interactor)

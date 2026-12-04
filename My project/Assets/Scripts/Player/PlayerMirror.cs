@@ -96,17 +96,37 @@ public class PlayerMirror : MonoBehaviour
         root.localPosition = new Vector3(.18f, -.22f, .45f);
         root.localRotation = Quaternion.Euler(0f, 180f, 0f);   // la face réfléchissante vers l'avant
 
+        var model = SpawnManager.Instance != null ? SpawnManager.Instance.HeldMirrorModel : null;
+        if (model != null)
+        {   // miroir à main (modèle couché dans Blender) : debout, poignée en bas, glace tournée vers le monstre
+            var m = Instantiate(model, root);
+            m.transform.localRotation = Quaternion.Euler(0f, 180f, 0f) * Quaternion.Euler(-90f, 0f, 0f) * model.transform.rotation;
+            m.transform.localScale = Vector3.one * .7f;
+            foreach (var c in m.GetComponentsInChildren<Collider>()) Destroy(c);
+            var rs = m.GetComponentsInChildren<Renderer>();
+            // tenu juste devant la lampe : son ombre couvrait tout le mur d'un ovale noir
+            foreach (var r in rs) r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            if (rs.Length > 0)
+            {
+                var b = rs[0].bounds; foreach (var r in rs) b.Encapsulate(r.bounds);
+                m.transform.position += root.position - b.center;
+            }
+            return root;
+        }
+
         var frame = GameObject.CreatePrimitive(PrimitiveType.Cube);
         Destroy(frame.GetComponent<Collider>());
         frame.transform.SetParent(root, false);
         frame.transform.localScale = new Vector3(.22f, .3f, .015f);
         frame.GetComponent<Renderer>().material.color = new Color(.2f, .12f, .06f);
+        frame.GetComponent<Renderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
 
         var glass = GameObject.CreatePrimitive(PrimitiveType.Cube);
         Destroy(glass.GetComponent<Collider>());
         glass.transform.SetParent(root, false);
         glass.transform.localPosition = new Vector3(0f, 0f, -.009f);
         glass.transform.localScale = new Vector3(.19f, .27f, .004f);
+        glass.GetComponent<Renderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         var mat = glass.GetComponent<Renderer>().material;
         mat.color = new Color(.75f, .82f, .9f);
         if (mat.HasProperty("_Metallic")) mat.SetFloat("_Metallic", 1f);

@@ -1,4 +1,4 @@
-> **Copie locale.** La référence est le doc en ligne (épinglé sur claude.ai) : https://claude.ai/artifact/HzMFhMidDt27FPfyhjyZc4. Synchronisé le 25/11/2026.
+> **Copie locale.** La référence est le doc en ligne (épinglé sur claude.ai) : https://claude.ai/artifact/HzMFhMidDt27FPfyhjyZc4. Synchronisé le 03/12/2026.
 
 # Volk — dossier de consigne du jeu d'horreur (Unity)
 
@@ -86,20 +86,19 @@ Parties variées : à chaque partie, la position des clés et des objets de ritu
 Vue à la première personne. Actions : marcher, courir, s'accroupir, sauter,interagir, se cacher dans une armoire ou sous un lit.
 
 - Inventaire : **2**** emplacements**. La lampe torche et les clés ne comptent pas dans ces 2 emplacements.
-- Lampe torche : item de base, impossible à lâcher. Autonomie de 5 minutes, rechargeable avec des piles.
-- Course liée à une endurance (jauge), que la boisson endurance recharge sinon recharge automatique)
+- Lampe torche : item de base, impossible à lâcher. Autonomie illimitée : pas de batterie, pas de piles (décidé le 03/12/2026).
+- Course illimitée, sans jauge d'endurance (décidé le 03/12/2026). La boisson énergisante donne seulement un boost de vitesse.
 - Chaque déplacement fait du bruit : accroupi<marche < course. Pas de sprint pour le joueur (réservé au monstre). Ouvrir certains objets et utiliser certains items fait aussi du bruit (voir section 10).
 
 ## 5. Items
 
 | Item | Effet | Notes |
 | --- | --- | --- |
-| Lampe torche | Éclaire | Item de base, 5 min d'autonomie, impossible à lâcher, hors inventaire |
-| Pile | Recharge la lampe torche | Prend 1 emplacement |
+| Lampe torche | Éclaire | Item de base, autonomie illimitée, impossible à lâcher, hors inventaire |
 | Clé | Ouvre une porte précise | Hors inventaire |
 | Allumette | Allume une bougie | Nécessaire aux rituels |
 | Bougie | Brûle une photo une fois allumée | Placée dans des pièces verrouillées |
-| Boisson endurance | Recharge l'endurance de la course | ajoute un boost de vitesse 20% pendant 10s |
+| Boisson énergisante | Fait courir plus vite | ajoute un boost de vitesse 20% pendant 10s |
 | Piège à loup | Posé au sol, ralentit le monstre  | Si le joueur marche dessus : bloqué, 5 s pour le réouvrir |
 | Mine explosive | Posée au sol, étourdit le monstre étourdit le monstre avec une explosion | Si le joueur marche dessus : plus de course pendant 20 s |
 | Croix | Le joueur l'utilise pour étourdir le monstre | Brûle après 1 utilisation. Apparaît au hasard, en nombre suffisant |
@@ -108,7 +107,7 @@ Ajouts du rituel miroir (24/11/2026) :
 
 - **Photo de famille** : se pose sur son réceptacle puis se brûle. 6 en tout (grand-mère, grand-père, mère, père, 2 petites filles), chacune dans la pièce de la personne. Prend 1 emplacement.
 - **Morceau de miroir** : donné par un réceptacle ouvert, se pose sur le socle. 6 en tout. Proposition : hors inventaire (comme les clés), compteur à l'écran. À confirmer.
-- **Lampe UV** : révèle des secrets invisibles : tags sur les murs, dessins effrayants (loup, enfant), taches de sang, traces. Décor et ambiance uniquement pour l'instant (pas d'indice de jeu). Proposition : objet à trouver dans la maison, hors inventaire, touche U, batterie séparée (~3 min) rechargée par les piles ; secrets placés au hasard dans toutes les zones, même fermées. À confirmer.
+- **Lampe UV** : révèle des secrets invisibles : tags sur les murs, dessins effrayants (loup, enfant), taches de sang, traces. Décor et ambiance uniquement pour l'instant (pas d'indice de jeu). Proposition : objet à trouver dans la maison, hors inventaire, touche U, autonomie illimitée ; secrets placés au hasard dans toutes les zones, même fermées. À confirmer.
 
 Pièges, mines et croix perdent en efficacité à chaque rituel accompli (tableau en section 8). Ils restent toujours un peu efficaces, jamais à zéro.
 
@@ -282,8 +281,8 @@ Construis le jeu dans cet ordre. Ne passe pas à l'étape suivante tant que la v
 
 | Étape | Contenu | Validation |
 | --- | --- | --- |
-| 1 | Contrôleur joueur FPS, endurance, lampe torche 5 min | Le joueur marche, court, s'accroupit, la lampe s'éteint après 5 min |
-| 2 | Inventaire 2 emplacements, items, piles, boisson | Lampe et clés hors inventaire, 3e item refusé |
+| 1 | Contrôleur joueur FPS, course illimitée, lampe torche illimitée | Le joueur marche, court sans limite, s'accroupit ; la lampe ne s'éteint jamais d'elle-même |
+| 2 | Inventaire 2 emplacements, items, boisson | Lampe et clés hors inventaire, 3e item refusé |
 | 3 | Zones, portes à clé, portes à code 4 chiffres | Une zone ouverte s'ajoute aux zones de spawn |
 | 4 | Spawn aléatoire photos, réceptacles, codes, croix, coffres (à adapter au rituel miroir) | Jamais de code derrière sa propre porte, jamais bloqué |
 | 5 | Rituels : photo sur réceptacle, allumette, bougie, morceau de miroir, socle (à refaire) | 2 photos au départ, 1 nouvelle par rituel, 6 au total ; 6 morceaux assemblent le miroir |
@@ -300,6 +299,13 @@ Questions encore ouvertes à trancher avec l'auteur :
 
 Décisions à venir :
 
-- Rituel miroir : lampe UV (où la trouve-t-on ? proposition : objet à trouver, hors inventaire, touche U, batterie séparée) ; morceaux de miroir hors inventaire ou 1 emplacement chacun ? ; reflet (distance, durée, animation de chute, clic droit pour lever le miroir ?) ; quelle pièce pour chaque membre (à décider avec la map définitive, la map actuelle étant un essai, puis à faire correspondre à l'ordre de déverrouillage, sinon une photo serait derrière une porte fermée trop tôt), où sont les réceptacles, lieu du socle. Étapes à ajouter en section 11 : 5 bis lampe UV et secrets, 5 ter fin par le reflet ; la victoire de l'étape 9 est à rebrancher sur le reflet.
+- Rituel miroir : lampe UV (où la trouve-t-on ? proposition : objet à trouver, hors inventaire, touche U, autonomie illimitée) ; morceaux de miroir hors inventaire ou 1 emplacement chacun ? ; reflet (distance, durée, animation de chute, clic droit pour lever le miroir ?) ; quelle pièce pour chaque membre (à décider avec la map définitive, la map actuelle étant un essai, puis à faire correspondre à l'ordre de déverrouillage, sinon une photo serait derrière une porte fermée trop tôt), où sont les réceptacles, lieu du socle. Étapes à ajouter en section 11 : 5 bis lampe UV et secrets, 5 ter fin par le reflet ; la victoire de l'étape 9 est à rebrancher sur le reflet.
 - Coop en réseau : plus tard, après une version solo finie.
 - Valeurs des humeurs et des signaux de danger, à régler en test.
+
+## Changements demandés le 04/12/2026 (copie locale, doc en ligne pas encore mis à jour)
+
+- Joueur 30 % plus petit ; objets à ramasser jusqu'à 3,5 fois plus gros.
+- Une seule clé dehors (clé de l'abri), sur le capot de la voiture ; les autres clés dans la maison.
+- Poursuite : plus de bords d'écran rouges, battements de cœur à la place.
+- Jardin : réduction de 30 % essayée puis annulée (taille d'origine). Lumières de la maison 3 fois plus puissantes.

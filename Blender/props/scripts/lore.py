@@ -76,22 +76,39 @@ def autel():
         box('carnet_berceuse', (0.1, 0.14, 0.015), (-0.12, 0.05, 0.795), mat('leather', tile=0.1), bevel=0.003, rot=(0, 0, -15))
 
 def griffures_mur():
-    """Panneau de mur lacéré par le monstre (griffures profondes, plâtre arraché)."""
+    """Griffures du monstre : entailles effilées posées à même le mur (plâtre arraché, fond sombre).
+    Faces simples tournées vers la pièce (-Y) : AmenagementPieces.Griffures() s'oriente sur leur normale."""
     with Asset('Griffures_Mur', 'Lore', wall=True):
-        base = box('panneau', (1.2, 0.04, 1.6), (0, -0.02, 1.2), mat('wallpaper', tile=1.0), bevel=0.002)
+        platre = mat('plaster', tile=0.3, tint=(0.62, 0.56, 0.48), tint_mix=0.5)
+        creux = mat_color('creux_griffure', (0.025, 0.012, 0.008), 0.95)
         random.seed(62)
+
+        def entaille(name, x, z, ang, L, larg, y, m):
+            # lame courbe : pointue aux deux bouts, bords irréguliers
+            a = math.radians(ang); d = (math.sin(a), -math.cos(a)); n = (-d[1], d[0])
+            N = 9; bord = ([], [])
+            for i in range(N + 1):
+                t = i / N
+                w = larg * math.sin(math.pi * t) ** 0.7 * random.uniform(0.7, 1.15)
+                c = 0.025 * math.sin(math.pi * t)
+                for s, side in zip((1, -1), bord):
+                    o = c + s * w / 2
+                    side.append((x + d[0] * L * t + n[0] * o, y, z + d[1] * L * t + n[1] * o))
+            verts = bord[0] + bord[1]
+            faces = [(i, i + 1, N + 2 + i, N + 1 + i) for i in range(N)]
+            me = bpy.data.meshes.new(name); me.from_pydata(verts, [], faces); me.update()
+            if sum(p.normal.y for p in me.polygons) > 0: me.flip_normals()
+            me.materials.append(m)
+            lib._link(bpy.data.objects.new(name, me))
+
         for grp, (x0, z0, ang) in enumerate([(-0.3, 1.6, -20), (0.25, 1.1, 15), (-0.1, 0.7, -5)]):
             for k in range(4):
-                L = random.uniform(0.45, 0.7)
-                c = box(f'entaille{grp}{k}', (0.022, 0.06, L), (x0 + k * 0.06, -0.035, z0 - L / 2), None, bevel=0.01,
-                        rot=(0, ang + random.uniform(-4, 4), 0))
-                cut(base, c)
-        # fond des entailles : plâtre clair, lattes
-        box('platre', (1.15, 0.01, 1.55), (0, -0.002, 1.2), mat('plaster', tile=0.5, tint=(0.7, 0.66, 0.6), tint_mix=0.5), bevel=0)
-        for k in range(8):
-            box(f'latte{k}', (1.15, 0.008, 0.04), (0, -0.004, 0.5 + k * 0.2), mat('wood_raw', tile=0.4), bevel=0.001)
-        for k in range(10):
-            sphere(f'debris{k}', random.uniform(0.01, 0.03), (random.uniform(-0.5, 0.5), -0.15 - random.uniform(0, 0.2), 0.01), mat('plaster', tile=0.3), segs=6, rings=4, scale=(1.3, 1, 0.5))
+                L = random.uniform(0.45, 0.65); a = ang + random.uniform(-4, 4)
+                x, z = x0 + k * 0.06, z0 - random.uniform(0, 0.05)
+                st = random.getstate()
+                entaille(f'bord{grp}{k}', x, z, a, L, 0.028, -0.004, platre)
+                random.setstate(st)
+                entaille(f'creux{grp}{k}', x, z, a, L, 0.012, -0.005, creux)
 
 def porte_entree():
     """Porte d'entrée en bois massif avec imposte vitrée, heurtoir, verrous, planches clouées en travers."""

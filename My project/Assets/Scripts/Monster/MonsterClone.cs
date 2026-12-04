@@ -29,6 +29,7 @@ public class MonsterClone : MonoBehaviour
     private Vector3 lastPos;
     private float stepAcc;
     private float retarget;
+    private float voiceTimer;
     private static readonly int SpeedId = Animator.StringToHash("Speed");
     private static readonly int ChasingId = Animator.StringToHash("Chasing");
 
@@ -61,6 +62,9 @@ public class MonsterClone : MonoBehaviour
         breath.pitch = 1.3f;
         breath.Play();
         lastPos = transform.position;
+        // Même cri que le vrai à son apparition, puis les mêmes murmures
+        SoundManager.Play(Sfx.MonsterGrowl, transform.position + Vector3.up * 1.5f, 1f, 30f);
+        voiceTimer = Random.Range(2f, 5f);
         NewDestination();
     }
 
@@ -74,6 +78,13 @@ public class MonsterClone : MonoBehaviour
         {
             Vector3 d = player.position - transform.position; d.y = 0f;
             if (d.magnitude <= touchDistance && Mathf.Abs(player.position.y - transform.position.y) < 1.5f) { Vanish(); return; }
+        }
+
+        voiceTimer -= Time.deltaTime;
+        if (voiceTimer <= 0f)
+        {
+            voiceTimer = Random.Range(5f, 9f);
+            SoundManager.Play(Sfx.MonsterVoice, transform.position + Vector3.up * 1.5f, .6f, 20f, .08f);
         }
 
         retarget -= Time.deltaTime;

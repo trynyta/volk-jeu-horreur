@@ -51,8 +51,11 @@ public class MirrorPedestal : MonoBehaviour, IInteractable
         root.transform.SetPositionAndRotation(groundPos, Quaternion.Euler(0f, yaw, 0f));
         var wood = new Color(.2f, .12f, .06f);
 
-        Part(root.transform, "Pied", new Vector3(0f, .45f, 0f), new Vector3(.25f, .9f, .25f), wood, true);
-        Part(root.transform, "Base", new Vector3(0f, .03f, 0f), new Vector3(.6f, .06f, .45f), wood * .8f, true);
+        var sm = SpawnManager.Instance;
+        var woodMat = sm != null ? sm.WoodMaterial : null;
+        var foot = Part(root.transform, "Pied", new Vector3(0f, .45f, 0f), new Vector3(.2f, .9f, .2f), wood, true);
+        var plinth = Part(root.transform, "Base", new Vector3(0f, .03f, 0f), new Vector3(.6f, .06f, .45f), wood * .8f, true);
+        if (woodMat != null) { foot.GetComponent<Renderer>().sharedMaterial = woodMat; plinth.GetComponent<Renderer>().sharedMaterial = woodMat; }
 
         var mirror = new GameObject("Miroir").transform;
         mirror.SetParent(root.transform, false);
@@ -63,6 +66,7 @@ public class MirrorPedestal : MonoBehaviour, IInteractable
         Part(mirror, "CadreBas", new Vector3(0f, -.42f, 0f), new Vector3(.62f, .06f, .06f), wood * .7f, false);
         Part(mirror, "CadreG", new Vector3(-.3f, 0f, 0f), new Vector3(.06f, .9f, .06f), wood * .7f, false);
         Part(mirror, "CadreD", new Vector3(.3f, 0f, 0f), new Vector3(.06f, .9f, .06f), wood * .7f, false);
+        if (woodMat != null) foreach (var r in mirror.GetComponentsInChildren<Renderer>()) r.sharedMaterial = woodMat;
         // Fond sombre (place des morceaux manquants)
         Part(mirror, "Fond", new Vector3(0f, 0f, .02f), new Vector3(.54f, .78f, .01f), new Color(.04f, .04f, .05f), false);
 

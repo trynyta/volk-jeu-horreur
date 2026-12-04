@@ -220,6 +220,7 @@ public class Monster : MonoBehaviour
 
         if (Suspended)
         {
+            if (calmTimer > 0f) calmTimer -= Time.deltaTime;   // le réveil (25 s) court aussi pendant un passage au mur / plafond
             if (agentReady) UpdateAnimator();
             return;
         }
@@ -288,8 +289,9 @@ public class Monster : MonoBehaviour
 
         CanSeePlayer = CheckSight();
         // Pendant la feinte il fait semblant de ne rien voir, sauf si tu es tout près
+        // tirage seulement quand il te voit (avant : tiré à chaque image hors de vue -> tirages gâchés, attente de 6 s relancée)
         bool wantsChase = state == MonsterState.Chase
-                          || (state == MonsterState.Feint ? IsPlayerClose() : DecidesToChase());
+                          || (CanSeePlayer && (state == MonsterState.Feint ? IsPlayerClose() : DecidesToChase()));
         if (CanSeePlayer && wantsChase)
         {
             lastKnownPlayerPosition = player.position;
@@ -318,13 +320,17 @@ public class Monster : MonoBehaviour
     /// <summary>Coincé contre un meuble ou une porte sans avancer : il abandonne cette destination et en choisit une autre.</summary>
     private void CheckStuck(bool agentReady)
     {
+        agentReady = agentReady && agent.enabled && agent.isOnNavMesh;   // l'agent peut être coupé pendant l'image (passage au mur / plafond)
         bool moving = agentReady && !agent.isStopped && !agent.pathPending && agent.hasPath && !waiting
                       && agent.remainingDistance > agent.stoppingDistance + .5f;
-        if (!moving || state == MonsterState.Chase || agent.velocity.sqrMagnitude > .04f) { stuckTime = 0f; return; }
+        // En poursuite, un chemin incomplet le laisse planté dans un coin : on compte aussi ce cas
+        if (agentReady && state == MonsterState.Chase && !agent.isStopped && !agent.pathPending) moving = true;
+        if (!moving || agent.velocity.sqrMagnitude > .04f) { stuckTime = 0f; return; }
         stuckTime += Time.deltaTime;
         if (stuckTime < stuckTimeout) return;
         stuckTime = 0f;
-        if (state == MonsterState.Patrol) GoToNextPatrolPoint();
+        if (state == MonsterState.Chase) { if (RandomNavPoint(transform.position, 3f, out Vector3 free)) agent.Warp(free); }
+        else if (state == MonsterState.Patrol) GoToNextPatrolPoint();
         else if (RandomNavPoint(transform.position, 6f, out Vector3 p)) agent.SetDestination(p);
     }
 
@@ -334,7 +340,7 @@ public class Monster : MonoBehaviour
     {
         state = newState;
         waiting = false;
-        agent.isStopped = false;
+        if (agent.enabled && agent.isOnNavMesh) agent.isStopped = false;   // hors NavMesh (mur, plafond, apparition) : erreur Unity sinon
 
         switch (newState)
         {

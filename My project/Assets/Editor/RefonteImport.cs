@@ -102,23 +102,8 @@ public static class RefonteImport
         {
             var modele = AssetDatabase.LoadAssetAtPath<GameObject>(p.fbx);
             if (modele == null) { manquants.Add(p.fbx); continue; }
-            var go = (GameObject)PrefabUtility.InstantiatePrefab(modele, racineProps);
-            go.name = p.nom;
-            // le FBX venu de Blender porte une rotation de racine (Z-haut -> Y-haut) : on la garde, sinon l'objet est couché
-            var r0 = modele.transform.localRotation;
-            // pivot : dans Blender le modèle est posé par le milieu de sa base ; on mesure la base réelle du FBX
-            go.transform.SetPositionAndRotation(Vector3.zero, r0);
-            go.transform.localScale = Vector3.Scale(modele.transform.localScale, Vector3.one * (p.echelle > 0 ? p.echelle : 1f));
+            var go = InstancierProp(modele, racineProps, p.nom, V(p.pos), Quaternion.LookRotation(V(p.fwd), V(p.up)), p.echelle, p.hauteur);
             var b = Englobante(go);
-            // certains FBX du projet n'ont pas la même taille que le modèle Blender : on recale sur la hauteur réelle
-            if (p.hauteur > 0.01f && b.size.y > 0.01f && Mathf.Abs(p.hauteur / b.size.y - 1f) > 0.08f)
-            {
-                go.transform.localScale *= p.hauteur / b.size.y;
-                b = Englobante(go);
-            }
-            var pied = new Vector3(b.center.x, b.min.y, b.center.z);
-            var rot = Quaternion.LookRotation(V(p.fwd), V(p.up));
-            go.transform.SetPositionAndRotation(V(p.pos) - rot * pied, rot * r0);
             if (p.nom.StartsWith("Papier_Peint_Lambeaux")) PlaquerAuMur(go, 0.3f);
             // collisions : seulement les objets qui doivent arrêter le joueur. Les petits objets (< 35 cm : papiers, livres, rats,
             // bouteilles...) et la déco murale n'en ont aucune, sinon le joueur bute dessus ou flotte au-dessus.
@@ -288,6 +273,29 @@ public static class RefonteImport
         EditorSceneManager.MarkSceneDirty(racine.scene);
         Debug.Log($"[Refonte] corrections : {nVitre} vitres transparentes, {nLustre} lustres accrochés, {nMonte} objets muraux remontés, {nMasque} doublons/objets encastrés retirés, "
             + $"{nReleve} props enfoncés reposés au sol, {nOrphelin} petits objets sans support retirés.");
+        AmenagementPieces.Appliquer();   // corrections pièce par pièce (audit du 02/12/2026)
+    }
+
+    // Pose un modèle du projet : milieu de sa base en « pos », orientation « rot » (repère Blender converti), hauteur recalée
+    public static GameObject InstancierProp(GameObject modele, Transform parent, string nom, Vector3 pos, Quaternion rot, float echelle, float hauteur)
+    {
+        var go = (GameObject)PrefabUtility.InstantiatePrefab(modele, parent);
+        go.name = nom;
+        // le FBX venu de Blender porte une rotation de racine (Z-haut -> Y-haut) : on la garde, sinon l'objet est couché
+        var r0 = modele.transform.localRotation;
+        // pivot : dans Blender le modèle est posé par le milieu de sa base ; on mesure la base réelle du FBX
+        go.transform.SetPositionAndRotation(Vector3.zero, r0);
+        go.transform.localScale = Vector3.Scale(modele.transform.localScale, Vector3.one * (echelle > 0 ? echelle : 1f));
+        var b = Englobante(go);
+        // certains FBX du projet n'ont pas la même taille que le modèle Blender : on recale sur la hauteur réelle
+        if (hauteur > 0.01f && b.size.y > 0.01f && Mathf.Abs(hauteur / b.size.y - 1f) > 0.08f)
+        {
+            go.transform.localScale *= hauteur / b.size.y;
+            b = Englobante(go);
+        }
+        var pied = new Vector3(b.center.x, b.min.y, b.center.z);
+        go.transform.SetPositionAndRotation(pos - rot * pied, rot * r0);
+        return go;
     }
 
     static float Horiz(Vector3 v) => new Vector2(v.x, v.z).magnitude;
@@ -306,8 +314,10 @@ public static class RefonteImport
     // dans ce cas on applique la même échelle sur les 3 axes (volume conservé) et on garde le bas de l'objet au même niveau.
     static void AppliquerMult(Transform t, Vector3 mult)
     {
-        var e = t.localEulerAngles;
-        bool droit = new[] { e.x, e.y, e.z }.All(a => Mathf.Abs(Mathf.DeltaAngle(a, Mathf.Round(a / 90f) * 90f)) < 1f);
+        // droit : t a un axe vertical et aucune pièce visible n'est penchée de plus de 15° (télé, horloge).
+        // Un meuble simplement tourné dans la pièce, ou au corps à peine incliné dans le FBX, garde ses proportions par axe.
+        bool Debout(Transform x, float cos) => new[] { x.right, x.up, x.forward }.Any(a => Mathf.Abs(a.y) > cos);
+        bool droit = Debout(t, .9998f) && t.GetComponentsInChildren<Renderer>(true).All(r => Debout(r.transform, .966f));
         var s0 = t.localScale;
         t.localScale = Vector3.Scale(s0, mult);
         if (droit) return;
@@ -370,7 +380,7 @@ public static class RefonteImport
         return b;
     }
 
-    static void AjouterCollision(GameObject go, string type)
+    internal static void AjouterCollision(GameObject go, string type)
     {
         if (go.GetComponentInChildren<Collider>()) return;
         var b = Englobante(go);

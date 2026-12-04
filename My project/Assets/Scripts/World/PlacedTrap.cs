@@ -30,16 +30,40 @@ public class PlacedTrap : MonoBehaviour
     /// <summary>Dernier piège / mine posé (utilisé par le test automatique).</summary>
     public static PlacedTrap LastCreated { get; private set; }
 
-    /// <summary>Crée le piège (formes simples) à la position donnée.</summary>
-    public static PlacedTrap Create(Kind kind, Vector3 pos, float yaw)
+    /// <summary>Crée le piège à la position donnée : modèle de l'item ("Modele" de son prefab), sinon formes simples.</summary>
+    public static PlacedTrap Create(Kind kind, Vector3 pos, float yaw, GameObject itemPrefab = null)
     {
         var root = new GameObject(kind == Kind.Mine ? "Mine_Posee" : "PiegeALoup_Pose");
         root.transform.SetPositionAndRotation(pos, Quaternion.Euler(0, yaw, 0));
         var t = root.AddComponent<PlacedTrap>();
         t.kind = kind;
-        t.BuildVisual();
+        if (!t.BuildModel(itemPrefab)) t.BuildVisual();
         LastCreated = t;
         return t;
+    }
+
+    // Modèle Blender de l'item, posé à plat sur le sol (mâchoires ouvertes, pas d'animation de fermeture)
+    private bool BuildModel(GameObject itemPrefab)
+    {
+        var src = itemPrefab != null ? itemPrefab.transform.Find("Modele") : null;
+        if (src == null) return false;
+        var m = Instantiate(src.gameObject, transform);
+        m.transform.localPosition = Vector3.zero;
+        m.transform.localRotation = Quaternion.identity;
+        m.transform.localScale = Vector3.one;
+        foreach (var c in m.GetComponentsInChildren<Collider>()) Destroy(c);
+        var rs = m.GetComponentsInChildren<Renderer>();
+        if (rs.Length == 0) return false;
+        var b = rs[0].bounds; foreach (var r in rs) b.Encapsulate(r.bounds);
+        m.transform.position += Vector3.up * (transform.position.y - b.min.y);
+        if (kind == Kind.Mine)
+        {
+            blink = new GameObject("Voyant").AddComponent<Light>();
+            blink.transform.SetParent(transform, false);
+            blink.transform.position = new Vector3(b.center.x, transform.position.y + b.size.y + .05f, b.center.z);
+            blink.type = LightType.Point; blink.color = Color.red; blink.range = 1.2f; blink.intensity = .8f;
+        }
+        return true;
     }
 
     private void BuildVisual()

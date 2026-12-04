@@ -24,6 +24,51 @@ public static class NavDiag
     }
 
 
+    // Porche : colliders rencontrés par la capsule du joueur entre l'allée et le hall (x = 0, z -10 -> -5), porte d'entrée ouverte
+    public static void Porche()
+    {
+        EditorSceneManager.OpenScene("Assets/Scenes/Maison.unity");
+        var sb = new StringBuilder();
+        var cc = Object.FindFirstObjectByType<CharacterController>();
+        sb.AppendLine(cc ? $"joueur {cc.name} pos {cc.transform.position:F2} hauteur {cc.height} rayon {cc.radius} centre {cc.center} marche {cc.stepOffset}" : "pas de CharacterController");
+        foreach (var d in Object.FindObjectsByType<Door>())
+            if (d.name == "Porte_Jardin_vers_Entree") { var h = d.transform.Find("Charniere"); if (h) h.localRotation = Quaternion.Euler(0, -90f, 0); sb.AppendLine($"porte {d.name} verrouillée={d.IsLocked}"); }
+        Physics.SyncTransforms();
+        float hgt = cc ? cc.height : 1.8f, r = cc ? cc.radius : .3f;
+        for (float z = -10f; z <= -5f; z += .1f)
+        {
+            float sol = Physics.Raycast(new Vector3(0, 3f, z), Vector3.down, out var hs, 5f, ~0, QueryTriggerInteraction.Ignore) ? hs.point.y : 0f;
+            var a = new Vector3(0, sol + r + .05f, z); var b = new Vector3(0, sol + hgt - r, z);
+            var noms = new List<string>();
+            foreach (var c in Physics.OverlapCapsule(a, b, r, ~0, QueryTriggerInteraction.Ignore))
+                if (!(cc && c.transform.IsChildOf(cc.transform))) noms.Add($"{c.name}[{c.transform.parent?.name}] bas={c.bounds.min.y:F2}");
+            sb.AppendLine($"z={z:F1} sol={sol:F2} ({(hs.collider ? hs.collider.name : "-")}) : {string.Join(", ", noms)}");
+        }
+        // rayon d'interaction depuis l'endroit où le robot reste coincé, porte d'entrée FERMÉE, visée au centre du battant
+        foreach (var d in Object.FindObjectsByType<Door>())
+            if (d.name == "Porte_Jardin_vers_Entree") { var h = d.transform.Find("Charniere"); if (h) h.localRotation = Quaternion.identity; }
+        Physics.SyncTransforms();
+        var camT = cc ? cc.GetComponentInChildren<Camera>()?.transform : null;
+        float oeil = camT ? camT.position.y - cc.transform.position.y : 1.6f;
+        sb.AppendLine($"hauteur des yeux {oeil:F2}");
+        foreach (var dep in new[] { new Vector3(0, .22f, -7.71f), new Vector3(0, .22f, -7.9f), new Vector3(0, .22f, -8.2f) })
+        {
+            var o = dep + Vector3.up * oeil;
+            var dir = (new Vector3(0, 1.1f, -7f) - o).normalized;
+            var hits = Physics.RaycastAll(o, dir, 3f, ~0, QueryTriggerInteraction.Collide);
+            System.Array.Sort(hits, (x, y) => x.distance.CompareTo(y.distance));
+            var l = new List<string>();
+            foreach (var h in hits) l.Add($"{h.collider.name}[{h.collider.transform.parent?.name}] {h.distance:F2} m trig={h.collider.isTrigger} porte={(h.collider.GetComponentInParent<Door>() ? "oui" : "non")}");
+            sb.AppendLine($"vise porte depuis {o:F2} : {string.Join(" | ", l)}");
+        }
+        foreach (var c in Object.FindObjectsByType<Collider>())
+            if (c.name.Contains("Auvent") || (c.transform.parent && c.transform.parent.name.Contains("Auvent")))
+                sb.AppendLine($"AUVENT {c.name} {c.GetType().Name} trigger={c.isTrigger} enabled={c.enabled} bounds {c.bounds.center:F2} {c.bounds.size:F2} bas={c.bounds.min.y:F2}");
+        string root = Path.GetFullPath(Path.Combine(Application.dataPath, "..", ".."));
+        File.WriteAllText(Path.Combine(root, "Tests", "diag_porche.txt"), sb.ToString());
+        EditorApplication.Exit(0);
+    }
+
     // Carte ASCII du hall d'entrée (colliders à 1 m de haut), porte de la cuisine fermée puis ouverte
     public static void Hall()
     {

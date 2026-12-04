@@ -64,9 +64,14 @@ public class GameManager : MonoBehaviour
 
     // ------------------------------------------------------------------ Mort
 
+    /// <summary>Tests uniquement (robot) : les captures sont comptées mais ne tuent pas, pour vérifier la partie jusqu'à la victoire.</summary>
+    public static bool TestInvincible;
+    public static int TestCaptures;
+
     public void PlayerCaught(Monster monster)
     {
         if (IsGameOver || IsVictory) return;
+        if (TestInvincible) { TestCaptures++; return; }
         IsGameOver = true;
         if (player != null) player.CanMove = false;
         HUD.Prompt(string.Empty);

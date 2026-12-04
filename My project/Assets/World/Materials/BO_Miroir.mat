@@ -30,6 +30,8 @@ Material:
     m_Ints: []
     m_Floats:
     - _Dirt: 0.35
+    - _Ovale: 0
+    - _Poussiere: 0.05
     m_Colors:
     - _Tint: {r: 0.72, g: 0.76, b: 0.8, a: 1}
   m_BuildTextureStacks: []

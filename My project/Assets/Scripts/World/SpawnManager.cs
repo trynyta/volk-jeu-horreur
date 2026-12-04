@@ -24,6 +24,28 @@ public class SpawnManager : MonoBehaviour
     [SerializeField] private GameObject bookPrefab;
     [SerializeField] private GameObject chestPrefab;
     [SerializeField] private GameObject codeChestPrefab;
+    [Header("Socle et réceptacles (bois et modèle Blender, branchés par AmenagementPieces)")]
+    [SerializeField] private Material woodMaterial;
+    [SerializeField] private GameObject receptacleModel;
+    public Material WoodMaterial => woodMaterial;
+    public GameObject ReceptacleModel => receptacleModel;
+    [Tooltip("Modèles des 6 photos, dans l'ordre de FamilyMember")]
+    [SerializeField] private GameObject[] photoModels;
+    [SerializeField] private GameObject shardModel;
+    public GameObject PhotoModel(FamilyMember m) => photoModels != null && (int)m < photoModels.Length ? photoModels[(int)m] : null;
+    public GameObject ShardModel => shardModel;
+    [SerializeField] private GameObject heldMirrorModel;
+    public GameObject HeldMirrorModel => heldMirrorModel;
+
+    /// <summary>Modèle FBX posé tel quel (sans ses collisions) sous un objet créé en jeu.</summary>
+    public static Transform PlaceModel(GameObject model, Transform parent, Vector3 localPos)
+    {
+        var go = Instantiate(model, parent);
+        go.transform.localPosition = localPos;
+        go.transform.localRotation = Quaternion.Euler(0f, 180f, 0f) * model.transform.rotation;
+        foreach (var c in go.GetComponentsInChildren<Collider>()) Destroy(c);
+        return go.transform;
+    }
     [SerializeField] private ItemData matchItem;
     [SerializeField] private ItemData candleItem;
     [Header("TEMPORAIRE — test (à remettre à 0 / vide après les tests)")]
@@ -252,10 +274,30 @@ public class SpawnManager : MonoBehaviour
         }
         else
         {
-            var (point, inZone) = FreeOpenPoint();
+            // Une seule clé dehors, bien en vue sur le capot de la voiture ; les autres sont dans la maison
+            var car = z.zoneId == "Abri" ? GameObject.Find("Voiture_Abandonnee_Mesh") : null;
+            if (car != null && car.TryGetComponent(out Renderer body))
+            {
+                SpawnKeyAt(z.keyId, Capitalize(z.keyName), HoodPoint(body), null, z);
+                return;
+            }
+            var (point, inZone) = FreeOpenPoint(o => !IsOutside(o));
             if (point == null) return;
             SpawnKeyAt(z.keyId, Capitalize(z.keyName), point.position + Vector3.up * .06f, inZone, z);
         }
+    }
+
+    /// <summary>Dessus du capot : à un tiers de la longueur, hauteur trouvée sur le maillage.</summary>
+    private static Vector3 HoodPoint(Renderer car)
+    {
+        Bounds b = car.bounds;
+        Vector3 along = b.size.x > b.size.z ? Vector3.right * b.size.x : Vector3.forward * b.size.z;
+        Vector3 p = b.center + along * .35f;
+        var col = car.GetComponent<MeshCollider>();
+        if (col == null) col = car.gameObject.AddComponent<MeshCollider>();
+        var ray = new Ray(new Vector3(p.x, b.max.y + 1f, p.z), Vector3.down);
+        p.y = col.Raycast(ray, out RaycastHit hit, b.size.y + 2f) ? hit.point.y : b.max.y;
+        return p + Vector3.up * .05f;
     }
 
     public KeyPickup SpawnKeyAt(string keyId, string name, Vector3 pos, Zone inZone, Zone forZone = null)

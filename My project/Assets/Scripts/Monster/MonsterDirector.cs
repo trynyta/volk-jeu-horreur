@@ -202,7 +202,8 @@ public class MonsterDirector : MonoBehaviour
                 if (t == null || !NavMesh.SamplePosition(t.position, out NavMeshHit hit, 1f, NavMesh.AllAreas)) continue;
                 float d = Vector3.Distance(hit.position, p);
                 // Loin du joueur, mais pas forcément le plus loin : un peu de hasard
-                float score = (d >= minSpawnDistance ? 100f : 0f) + UnityEngine.Random.Range(0f, 30f) + d * 2f;
+                // aucun point assez loin (maison petite vue de certaines pièces) : le plus loin possible, sans hasard
+                float score = d >= minSpawnDistance ? 1000f + UnityEngine.Random.Range(0f, 30f) + d * 2f : d;
                 if (score > bestScore) { bestScore = score; best = hit.position; }
             }
         }

@@ -15,16 +15,6 @@ public class HUD : MonoBehaviour
     [Tooltip("Objectif en cours (ex. Rituel : 2/5)")]
     [SerializeField] private TMP_Text objectiveText;
 
-    [Header("Barres (Pivot X = 0)")]
-    [SerializeField] private RectTransform batteryBar;
-    [SerializeField] private RectTransform staminaBar;
-    [Tooltip("Cache la barre d'endurance quand elle est pleine")]
-    [SerializeField] private bool hideFullStamina = true;
-
-    [Header("Joueur")]
-    [SerializeField] private Flashlight flashlight;
-    [SerializeField] private PlayerController player;
-
     private float messageTimer;
 
     private void Awake()
@@ -41,21 +31,6 @@ public class HUD : MonoBehaviour
 
     private void Update()
     {
-        if (batteryBar != null && flashlight != null) SetBar(batteryBar, flashlight.Battery01);
-
-        if (staminaBar != null && player != null)
-        {
-            SetBar(staminaBar, player.Stamina01);
-            // on cache tout le groupe (rail + libellé), pas seulement le remplissage
-            if (hideFullStamina)
-            {
-                var groupe = staminaBar.parent != null && staminaBar.parent != transform ? staminaBar.parent.gameObject : staminaBar.gameObject;
-                bool visible = player.Stamina01 < 0.999f;
-                if (groupe.activeSelf != visible) groupe.SetActive(visible);
-                if (!staminaBar.gameObject.activeSelf) staminaBar.gameObject.SetActive(true);
-            }
-        }
-
         if (messageTimer > 0f)
         {
             messageTimer -= Time.deltaTime;
@@ -63,12 +38,6 @@ public class HUD : MonoBehaviour
         }
     }
 
-    private static void SetBar(RectTransform bar, float value01)
-    {
-        Vector3 scale = bar.localScale;
-        scale.x = Mathf.Clamp01(value01);
-        bar.localScale = scale;
-    }
 
     public static void Prompt(string text)
     {

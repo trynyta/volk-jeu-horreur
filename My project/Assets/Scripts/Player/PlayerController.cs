@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 public enum MoveState { Idle, Crouch, Walk, Run }
 
 /// <summary>
-/// Déplacement à la 1re personne : marche (défaut), course (Maj maintenue, consomme l'endurance),
+/// Déplacement à la 1re personne : marche (défaut), course (Maj maintenue, sans limite),
 /// accroupi (Ctrl ou C), saut, boost de vitesse et bruit des pas (accroupi < marche < course).
 /// Pas de sprint pour le joueur (réservé au monstre).
 /// Les touches sont lues par position physique : WASD sur un clavier QWERTY
@@ -28,13 +28,6 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float mouseSensitivity = 0.1f;
     [SerializeField] private float maxLookAngle = 85f;
 
-    [Header("Endurance (course)")]
-    [Tooltip("Secondes de course possibles avec l'endurance pleine")]
-    [SerializeField] private float maxStamina = 5f;
-    [SerializeField] private float staminaRegenPerSecond = 1f;
-    [Tooltip("Délai avant que l'endurance remonte après avoir couru")]
-    [SerializeField] private float staminaRegenDelay = 1f;
-
     [Header("Accroupi (Ctrl ou C)")]
     [SerializeField] private float standHeight = 1.8f;
     [SerializeField] private float crouchHeight = 1.0f;
@@ -52,8 +45,6 @@ public class PlayerController : MonoBehaviour
     [Header("Saut (Espace)")]
     [Tooltip("Hauteur du saut en mètres")]
     [SerializeField] private float jumpHeight = 1f;
-    [Tooltip("Endurance consommée par saut (en secondes de course)")]
-    [SerializeField] private float jumpStaminaCost = 0.6f;
     [Tooltip("Petit bruit au moment de sauter")]
     [SerializeField] private float jumpNoiseRadius = 2f;
     [Tooltip("Bruit maximum à la réception (une chute haute fait plus de bruit)")]
@@ -63,14 +54,14 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private AudioSource footstepSource;
     [SerializeField] private AudioClip[] footstepClips;
 
+    [Tooltip("Taille du joueur (0,7 = 30 % plus petit)")]
+    [SerializeField] private float bodyScale = .7f;
+
     private CharacterController controller;
     private float pitch;
     private float verticalVelocity;
-    private float stamina;
-    private float staminaRegenTimer;
     private float stepTimer;
     private bool isCrouching;
-    private bool exhausted;
     private float boostMultiplier = 1f;
     private float boostTimer;
     private float slowMultiplier = 1f;
@@ -81,7 +72,6 @@ public class PlayerController : MonoBehaviour
 
     public MoveState State { get; private set; }
     public bool IsCrouching => isCrouching;
-    public float Stamina01 => maxStamina > 0f ? stamina / maxStamina : 0f;
     public bool IsBoosted => boostTimer > 0f;
     /// <summary>Faux pendant "Jambes lourdes" (coffre piégé) ou après avoir marché sur une mine.</summary>
     public bool CanRun => noRunTimer <= 0f;
@@ -95,8 +85,8 @@ public class PlayerController : MonoBehaviour
     private void Awake()
     {
         controller = GetComponent<CharacterController>();
-        stamina = maxStamina;
         mouseSensitivity *= GameSettings.Sensitivity;
+        transform.localScale = Vector3.one * bodyScale;   // hauteur, largeur et yeux suivent
         SetControllerHeight(standHeight);
 
         if (cameraTransform == null && Camera.main != null) cameraTransform = Camera.main.transform;
@@ -154,9 +144,10 @@ public class PlayerController : MonoBehaviour
 
     private bool CanStandUp()
     {
-        float radius = controller.radius * 0.9f;
-        Vector3 origin = transform.position + Vector3.up * (controller.height - radius);
-        float distance = standHeight - controller.height + 0.05f;
+        float s = transform.localScale.y;
+        float radius = controller.radius * 0.9f * s;
+        Vector3 origin = transform.position + Vector3.up * (controller.height * s - radius);
+        float distance = (standHeight - controller.height) * s + 0.05f;
         return !Physics.SphereCast(origin, radius, Vector3.up, out _, distance, ~0, QueryTriggerInteraction.Ignore);
     }
 
@@ -173,12 +164,8 @@ public class PlayerController : MonoBehaviour
         input = Vector2.ClampMagnitude(input, 1f);
         bool moving = input.sqrMagnitude > 0.01f;
 
-        // Course (Maj maintenue) : vers l'avant, pas accroupi, et avec de l'endurance.
-        bool wantsRun = CanMove && CanRun && kb.leftShiftKey.isPressed && moving && !isCrouching && input.y > 0f;
-        if (exhausted && stamina >= maxStamina * 0.3f) exhausted = false;
-        bool running = wantsRun && !exhausted && stamina > 0f;
-
-        UpdateStamina(running);
+        // Course (Maj maintenue) : vers l'avant, pas accroupi.
+        bool running = CanMove && CanRun && kb.leftShiftKey.isPressed && moving && !isCrouching && input.y > 0f;
 
         if (!moving) State = MoveState.Idle;
         else if (isCrouching) State = MoveState.Crouch;
@@ -211,12 +198,9 @@ public class PlayerController : MonoBehaviour
 
     private void TryJump()
     {
-        if (isCrouching || exhausted) return;
+        if (isCrouching) return;
 
         verticalVelocity = Mathf.Sqrt(2f * jumpHeight * -gravity);
-        stamina = Mathf.Max(0f, stamina - jumpStaminaCost);
-        staminaRegenTimer = staminaRegenDelay;
-        if (stamina <= 0f) exhausted = true;
 
         NoiseSystem.MakeNoise(transform.position, jumpNoiseRadius, gameObject);
         SoundManager.Play(Sfx.Jump, transform.position + Vector3.up * 1.5f, 0.5f, 6f);
@@ -242,28 +226,6 @@ public class PlayerController : MonoBehaviour
         }
         airTime = 0f;
         fallSpeed = 0f;
-    }
-
-    private void UpdateStamina(bool running)
-    {
-        if (running)
-        {
-            stamina -= Time.deltaTime;
-            staminaRegenTimer = staminaRegenDelay;
-            if (stamina <= 0f)
-            {
-                stamina = 0f;
-                exhausted = true; // il faut récupérer 30 % avant de pouvoir recourir
-            }
-        }
-        else if (staminaRegenTimer > 0f)
-        {
-            staminaRegenTimer -= Time.deltaTime;
-        }
-        else
-        {
-            stamina = Mathf.Min(maxStamina, stamina + staminaRegenPerSecond * Time.deltaTime);
-        }
     }
 
     private void HandleFootsteps()
@@ -300,13 +262,11 @@ public class PlayerController : MonoBehaviour
             SoundManager.Play(Sfx.Footstep, transform.position, volume, 12f, 0.1f);
     }
 
-    /// <summary>Boost de vitesse : multiplie la vitesse pendant "duration" secondes et remplit l'endurance.</summary>
+    /// <summary>Boost de vitesse : multiplie la vitesse pendant "duration" secondes.</summary>
     public void ApplySpeedBoost(float multiplier, float duration)
     {
         boostMultiplier = Mathf.Max(1f, multiplier);
         boostTimer = duration;
-        stamina = maxStamina;
-        exhausted = false;
     }
 
     /// <summary>Ralentit le joueur (piège, blessure...). multiplier 0.25 = 25 % de sa vitesse.</summary>

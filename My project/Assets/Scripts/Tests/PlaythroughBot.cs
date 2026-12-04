@@ -22,6 +22,31 @@ public class PlaythroughBot : MonoBehaviour
     public static float TimeScale = 3f;
     public static float TimeLimit = 2400f;   // secondes de jeu
     public static event Action<string> Finished;
+    /// <summary>Diagnostic : { départ, arrivée } → le robot ne fait que ce trajet, toutes zones ouvertes, avec une trace.</summary>
+    public static Vector3[] TestWalk;
+    public static bool Invincible;   // le monstre attrape sans tuer (captures comptées) : vérifie la chaîne complète jusqu'à la victoire
+    private bool trace;
+    private float nextTrace;
+
+    // Le NavMesh de la scène est cuit pour le monstre (marche 0,75 m) : le robot passerait sur les chaises et les caisses.
+    // On cuit au lancement un NavMesh aux mesures du joueur (CharacterController : marche 0,35, rayon 0,35, hauteur 1,8),
+    // avec les mêmes réglages et NavMeshModifier (portes, joueur ignorés) que la surface d'origine.
+    private NavMeshQueryFilter qf = new NavMeshQueryFilter { agentTypeID = 0, areaMask = NavMesh.AllAreas };
+    private void ConstruireNavJoueur()
+    {
+        var src = FindAnyObjectByType<Unity.AI.Navigation.NavMeshSurface>();
+        if (src == null) { Log("!! Pas de NavMeshSurface : NavMesh du monstre utilisé"); return; }
+        var st = NavMesh.CreateSettings();   // copie : les valeurs modifiées ne vont que dans BuildNavMeshData
+        st.agentRadius = .35f; st.agentHeight = 1.8f; st.agentClimb = .34f; st.agentSlope = 45f; st.minRegionArea = src.minRegionArea;
+        var markups = new List<NavMeshBuildMarkup>();
+        foreach (var m in FindObjectsByType<Unity.AI.Navigation.NavMeshModifier>())
+            markups.Add(new NavMeshBuildMarkup { root = m.transform, overrideArea = m.overrideArea, area = m.area, ignoreFromBuild = m.ignoreFromBuild });
+        var sources = new List<NavMeshBuildSource>();
+        NavMeshBuilder.CollectSources(null, src.layerMask, src.useGeometry, src.defaultArea, markups, sources);
+        var data = NavMeshBuilder.BuildNavMeshData(st, sources, new Bounds(Vector3.zero, Vector3.one * 500f), Vector3.zero, Quaternion.identity);
+        NavMesh.AddNavMeshData(data);
+        qf = new NavMeshQueryFilter { agentTypeID = st.agentTypeID, areaMask = NavMesh.AllAreas };
+    }
 
     public static PlaythroughBot Launch()
     {
@@ -65,7 +90,7 @@ public class PlaythroughBot : MonoBehaviour
 
     private void OnLog(string msg, string stack, LogType type)
     {
-        if ((type == LogType.Error || type == LogType.Exception || type == LogType.Assert) && !msg.StartsWith("RenderTexture.Create") && !msg.StartsWith("DrawDepthNormalPrepass") && !msg.StartsWith("EndRenderPass"))
+        if ((type == LogType.Error || type == LogType.Exception || type == LogType.Assert) && !msg.StartsWith("RenderTexture.Create") && !msg.StartsWith("DrawDepthNormalPrepass") && !msg.StartsWith("EndRenderPass") && !msg.StartsWith("RuntimeNavMeshBuilder"))
             consoleErrors.Add($"{type}: {msg}");
     }
 
@@ -137,8 +162,16 @@ public class PlaythroughBot : MonoBehaviour
 
     private bool Sample(Vector3 p, out Vector3 onMesh)
     {
-        if (NavMesh.SamplePosition(p, out var h, 2.5f, NavMesh.AllAreas)) { onMesh = h.position; return true; }
+        if (NavMesh.SamplePosition(p, out var h, 2.5f, qf)) { onMesh = h.position; return true; }
         onMesh = p; return false;
+    }
+
+    /// <summary>Un objet physique (hors joueur et déclencheurs) occupe-t-il la place d'un joueur debout ici ?</summary>
+    private bool Occupe(Vector3 pied, GameObject cible = null)
+    {
+        foreach (var c in Physics.OverlapCapsule(pied + Vector3.up * .45f, pied + Vector3.up * 1.5f, .3f, ~0, QueryTriggerInteraction.Ignore))
+            if (!c.transform.IsChildOf(player.transform) && (cible == null || !c.transform.IsChildOf(cible.transform))) return true;   // la cible elle-même ne gêne pas
+        return false;
     }
 
     /// <summary>Longueur du trajet à pied (NavMesh) jusqu'à un point ; -1 si impossible.</summary>
@@ -146,7 +179,7 @@ public class PlaythroughBot : MonoBehaviour
     {
         if (!Sample(player.transform.position, out var a) || !Sample(to, out var b)) return -1f;
         var path = new NavMeshPath();
-        if (!NavMesh.CalculatePath(a, b, NavMesh.AllAreas, path) || path.status != NavMeshPathStatus.PathComplete) return -1f;
+        if (!NavMesh.CalculatePath(a, b, qf, path) || path.status != NavMeshPathStatus.PathComplete) return -1f;
         float len = 0;
         for (int i = 1; i < path.corners.Length; i++) len += Vector3.Distance(path.corners[i - 1], path.corners[i]);
         return len;
@@ -182,14 +215,15 @@ public class PlaythroughBot : MonoBehaviour
             {
                 repath = 1f; idx = 1;
                 if (Sample(pos, out var a) && Sample(target, out var b))
-                    NavMesh.CalculatePath(a, b, NavMesh.AllAreas, path);
+                    NavMesh.CalculatePath(a, b, qf, path);
                 if (path.status == NavMeshPathStatus.PathInvalid || path.corners.Length < 2 || (!allowPartial && path.status != NavMeshPathStatus.PathComplete))
                 {
                     Anomaly($"Aucun chemin complet vers {target:F1} depuis {pos:F1} ({path.status})");
                     break;
                 }
             }
-            while (idx < path.corners.Length - 1 && Flat(path.corners[idx] - pos).magnitude < .6f) idx++;
+            // coin proche passé seulement si le suivant est en vue (sinon on coupe à travers le mur, ex. bas de l'escalier)
+            while (idx < path.corners.Length - 1 && (Flat(path.corners[idx] - pos).magnitude < .25f || Flat(path.corners[idx] - pos).magnitude < .6f && !NavMesh.Raycast(pos, path.corners[idx + 1], out _, qf))) idx++;
             Vector3 c = path.corners[Mathf.Min(idx, path.corners.Length - 1)];
             // Porte proche sur le trajet : on la passe bien au centre (l'ouverture n'a que 20 cm de marge de chaque côté)
             foreach (var dd in doorsCache)
@@ -198,14 +232,35 @@ public class PlaythroughBot : MonoBehaviour
                 Vector3 dp = dd.transform.position, f = Flat(dd.transform.forward).normalized;
                 Vector3 rel = Flat(pos - dp);
                 float along = Vector3.Dot(rel, f), lateral = Vector3.Dot(rel, Flat(dd.transform.right).normalized);
-                if (Mathf.Abs(along) > 1.6f || Mathf.Abs(lateral) > 1.2f || Mathf.Abs(pos.y - dp.y) > 1f) continue;
-                Vector3 toCorner = Flat(c - pos);
-                if (toCorner.sqrMagnitude < .01f || Vector3.Dot(toCorner.normalized, -f * Mathf.Sign(along)) < .3f) continue; // on ne va pas vers la porte
-                Vector3 sidePt = dp + f * Mathf.Sign(along) * .7f;
-                c = Mathf.Abs(along) > .45f ? sidePt : dp - f * Mathf.Sign(along) * .8f;
+                if (Mathf.Abs(along) > 2f || Mathf.Abs(lateral) > 1.2f || Mathf.Abs(pos.y - dp.y) > 1f) continue;
+                // côté visé = côté du coin du chemin (fixe), pas le signe de « along » qui bascule dans l'embrasure -> va-et-vient
+                Vector3 relC = Flat(c - dp);
+                float aC = Vector3.Dot(relC, f), sc = Mathf.Sign(aC);
+                Vector3 passe = dp + f * sc * .8f;
+                if (Mathf.Abs(along) > .45f)
+                {
+                    if (Mathf.Sign(along) == sc) continue; // le chemin ne franchit pas cette porte
+                    Vector3 x = Vector3.Lerp(rel, relC, along / (along - aC));
+                    if (Mathf.Abs(Vector3.Dot(x, Flat(dd.transform.right).normalized)) > .8f) continue; // franchit le mur ailleurs
+                    // pas encore aligné sur l'axe de la porte : on se place d'abord en face ; aligné : on traverse
+                    // porte fermée qui s'ouvre vers nous : on attend hors du balayage du battant (sinon il nous pousse dans le recoin derrière lui)
+                    float recul = .7f;
+                    var bat = !dd.IsOpen && dd.Hinge != null ? dd.Hinge.GetComponentInChildren<Collider>() : null;
+                    if (bat != null && Mathf.Sign(Vector3.Dot(Flat(Quaternion.AngleAxis(dd.OpenAngle, Vector3.up) * (bat.bounds.center - dd.Hinge.position)), f)) == -sc) recul = 1.3f;
+                    Vector3 sidePt = dp - f * sc * recul;
+                    bool aligne = Mathf.Abs(lateral) < .2f && Mathf.Abs(along) < recul + .35f;   // centré, entre le point d'attente et la porte
+                    c = aligne ? passe : sidePt;
+                }
+                else if (Mathf.Abs(lateral) < .8f) c = passe; // dans l'embrasure : on sort au centre, côté du chemin
+                else continue;
                 break;
             }
             c.y = pos.y + 1.6f;
+            if (trace && Time.time >= nextTrace)
+            {
+                nextTrace = Time.time + .5f;
+                Log($"   pos {pos:F2} coin[{idx}/{path.corners.Length}] {path.corners[Mathf.Min(idx, path.corners.Length - 1)]:F2} vise {c:F2} W={wantW} {Blockers()}");
+            }
             TurnToward(c, 420f, false);
             Vector3 toC = Flat(c - pos);
             float ang = Vector3.Angle(Flat(cam.forward), toC);
@@ -217,7 +272,23 @@ public class PlaythroughBot : MonoBehaviour
             doorCool -= Time.deltaTime;
             if (wantW && doorCool <= 0)
             {
-                Door d = DoorAhead(1.5f);
+                Door d = DoorAhead(1.8f);
+                // porte vue en tournant mais que le chemin ne traverse pas (ex. sas devant la cuisine) : on l'ignore
+                if (d != null && !d.IsOpen)
+                {
+                    // sur le trajet = le segment vers le prochain coin du chemin traverse l'ouverture de la porte (± 0,8 m de son centre)
+                    Vector3 df = Flat(d.transform.forward).normalized, dr = Flat(d.transform.right).normalized;
+                    bool traverse = false;
+                    float a0 = Vector3.Dot(Flat(pos - d.transform.position), df);
+                    foreach (var cn in new[] { path.corners[Mathf.Min(idx, path.corners.Length - 1)], c })   // coin brut et point de passage de porte
+                    {
+                        float a1 = Vector3.Dot(Flat(cn - d.transform.position), df);
+                        if (Mathf.Sign(a0) == Mathf.Sign(a1)) continue;
+                        Vector3 x = Vector3.Lerp(Flat(pos), Flat(cn), a0 / (a0 - a1));
+                        traverse |= Mathf.Abs(Vector3.Dot(x - Flat(d.transform.position), dr)) < .8f;
+                    }
+                    if (!traverse) d = null;
+                }
                 if (d != null && !d.IsOpen)
                 {
                     if (d.IsLocked)
@@ -337,19 +408,22 @@ public class PlaythroughBot : MonoBehaviour
             // On cherche un point au sol, au même niveau que l'objet (pas sur un meuble ni derrière un mur), atteignable à pied
             float[] angles = { 0, 40, -40, 80, -80, 120, -120, 160, 180 };
             float bestLen = float.MaxValue;
+            var pourquoi = new StringBuilder();
             foreach (float a in angles)
             {
                 Vector3 d2 = Quaternion.Euler(0, a, 0) * dir;
                 Vector3 st = b.center + d2 * (doorObj != null ? 1.1f : .9f + attempt * .3f);
                 float refY = doorObj != null ? doorObj.transform.position.y : baseY;
                 st.y = refY;
-                if (!NavMesh.SamplePosition(st, out var hs, .6f, NavMesh.AllAreas)) continue;
-                if (Mathf.Abs(hs.position.y - refY) > .5f) continue;
+                if (!NavMesh.SamplePosition(st, out var hs, .6f, qf)) { pourquoi.Append($" {a}:horsNav"); continue; }
+                float dy = refY - hs.position.y;   // objet posé sur un meuble : jusqu'à 1,3 m au-dessus du sol, mais pas un autre étage
+                if (dy < -.5f || dy > 1.3f) { pourquoi.Append($" {a}:dy{dy:F2}"); continue; }
+                if (Occupe(hs.position, go)) { pourquoi.Append($" {a}:occupé"); continue; }   // battant ouvert, meuble... (le NavMesh ignore les portes)
                 float len = PathLength(hs.position);
-                if (len < 0) continue;
+                if (len < 0) { pourquoi.Append($" {a}:chemin{hs.position:F1}"); continue; }
                 if (doorObj == null || a == 0 || a == 180) { if (len < bestLen) { bestLen = len; foot = hs.position; found = true; } }
             }
-            if (!found) { Anomaly($"Aucun point d'approche atteignable pour {go.name} en {b.center:F1}"); done(false); yield break; }
+            if (!found) { Anomaly($"Aucun point d'approche atteignable pour {go.name} en {b.center:F1} depuis {player.transform.position:F1} (dir {dir:F1} :{pourquoi})"); done(false); yield break; }
             bool ok = false;
             yield return Walk(foot, .3f, r => ok = r);
             if (!ok) { if (go == null) { done(false); yield break; } continue; }
@@ -757,8 +831,31 @@ public class PlaythroughBot : MonoBehaviour
     private float waitUntil;
     private bool finished;
 
+    // Trace du monstre pendant ses 90 premières secondes (vérifie le début « beaucoup plus faible » des consignes)
+    private Monster traceMonstre; private float traceDepuis, traceSuivante, derniereCapture = -99f; private int capturesVues;
+    private void TracerMonstre()
+    {
+        var md = MonsterDirector.Instance;
+        if (traceMonstre == null && md != null && md.Current != null) { traceMonstre = md.Current; traceDepuis = Time.time; traceSuivante = 0; }
+        if (traceMonstre == null) return;
+        // capture (mode invincible : la partie continue) : une ligne par capture distincte (3 s d'écart)
+        if (GameManager.TestCaptures > capturesVues)
+        {
+            capturesVues = GameManager.TestCaptures;
+            if (Time.time - derniereCapture > 3f)
+                Log($"   [monstre +{Time.time - traceDepuis:F0}s] CAPTURE ({traceMonstre.State}, réveil {traceMonstre.CalmTimer:F0} s, rituels {RitualManager.Instance.BooksBurned})");
+            derniereCapture = Time.time;
+        }
+        if (Time.time - traceDepuis > 180f || Time.time < traceSuivante) return;
+        traceSuivante = Time.time + 2f;
+        var ag = traceMonstre.GetComponent<NavMeshAgent>();
+        float d = Vector3.Distance(traceMonstre.transform.position, player.transform.position);
+        Log($"   [monstre +{Time.time - traceDepuis:F0}s] {traceMonstre.State} réveil {traceMonstre.CalmTimer:F0} s, distance {d:F1} m, me voit {traceMonstre.CanSeePlayer}, piloté {traceMonstre.Suspended}, vitesse {(ag != null && ag.enabled ? ag.velocity.magnitude : 0f):F1}, en {traceMonstre.transform.position:F1} vers {(ag != null && ag.enabled && ag.hasPath ? ag.destination.ToString("F1") : "-")}");
+    }
+
     private void Update()
     {
+        if (!finished) TracerMonstre();
         if (finished || Time.time < waitUntil) return;
         for (int guard = 0; guard < 1000; guard++)
         {
@@ -782,6 +879,7 @@ public class PlaythroughBot : MonoBehaviour
 
     private void OnDestroy()
     {
+        GameManager.TestInvincible = false;   // jamais actif hors partie du robot
         Application.logMessageReceived -= OnLog;
         GameInput.TestMode = false;
         GameManager.TestNoSceneLoad = false;
@@ -801,8 +899,29 @@ public class PlaythroughBot : MonoBehaviour
         cam = Camera.main.transform;
         t0 = Time.time;
         doorsCache = FindObjectsByType<Door>();
+        ConstruireNavJoueur();
+        GameManager.TestInvincible = Invincible; GameManager.TestCaptures = 0;
+        if (Invincible) Log("Mode invincible : les captures du monstre sont comptées, sans mort");
+        yield return 1f;   // le temps que les NavMeshObstacle (portes) redécoupent le nouveau NavMesh
         Time.timeScale = TimeScale;
         Log($"Départ en {player.transform.position:F1}. Inventaire : {Describe()}");
+
+        // Mode trajet isolé (diagnostic) : téléporte, marche de A à B en notant chaque demi-seconde, puis s'arrête
+        if (TestWalk != null && TestWalk.Length == 2)
+        {
+            foreach (var z in FindObjectsByType<Zone>()) if (!z.IsOpen) { if (ZoneManager.Instance != null) ZoneManager.Instance.Open(z); else z.SetOpen(true); }
+            cc.enabled = false; player.transform.position = TestWalk[0]; cc.enabled = true;
+            yield return .3f;
+            trace = true;
+            bool ok = false;
+            yield return Walk(TestWalk[1], .4f, r => ok = r);
+            trace = false;
+            Log($"TRAJET {(ok ? "OK" : "ÉCHEC")} : arrivé en {player.transform.position:F2}");
+            outcome = "trajet isolé";
+            TestWalk = null;
+            Finish();
+            yield break;
+        }
 
         var gm = GameManager.Instance;
         var md = MonsterDirector.Instance;
@@ -823,7 +942,7 @@ public class PlaythroughBot : MonoBehaviour
             if (GameTime - lastStatus > 60f)
             {
                 lastStatus = GameTime;
-                Log($"(état : rituels {RitualManager.Instance.BooksBurned}/6, miroir {RitualManager.Instance.ShardsPlaced}/6, inventaire {Describe()}, lampe {(lamp != null ? (int)(lamp.Battery01 * 100) : 0)} %, position {player.transform.position:F0})");
+                Log($"(état : rituels {RitualManager.Instance.BooksBurned}/6, miroir {RitualManager.Instance.ShardsPlaced}/6, inventaire {Describe()}, position {player.transform.position:F0})");
             }
             yield return Step();
             yield return null;
@@ -833,6 +952,8 @@ public class PlaythroughBot : MonoBehaviour
         if (gm.IsVictory) outcome = "VICTOIRE";
         else if (gm.IsGameOver) outcome = $"MORT ({gm.DeathPhase})";
         else if (outcome == "inachevée") outcome = "temps écoulé";
+        if (Invincible) Log($"Captures par le monstre (ignorées) : {GameManager.TestCaptures}");
+        GameManager.TestInvincible = false;
         Log($"FIN : {outcome}");
         Finish();
     }

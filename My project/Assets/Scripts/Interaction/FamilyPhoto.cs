@@ -63,21 +63,26 @@ public static class FamilyPhoto
         var root = new GameObject("Photo_" + m);
         root.transform.SetPositionAndRotation(position, rotation);
 
-        // Cadre en bois sombre
-        Box(root.transform, "Cadre", new Vector3(0f, .01f, 0f), new Vector3(.22f, .02f, .28f), new Color(.18f, .11f, .06f));
-        // Image sépia, légèrement lumineuse pour qu'on la repère à la lampe
-        var img = Box(root.transform, "Image", new Vector3(0f, .022f, 0f), new Vector3(.17f, .006f, .22f), new Color(.62f, .5f, .33f));
-        var mat = img.GetComponent<Renderer>().material;
-        if (mat.HasProperty("_EmissionColor"))
+        var model = SpawnManager.Instance != null ? SpawnManager.Instance.PhotoModel(m) : null;
+        if (model != null) SpawnManager.PlaceModel(model, root.transform, Vector3.zero); // cadre posé debout sur son chevalet
+        else
         {
-            mat.EnableKeyword("_EMISSION");
-            mat.SetColor("_EmissionColor", new Color(.08f, .06f, .03f));
+            // Cadre en bois sombre
+            Box(root.transform, "Cadre", new Vector3(0f, .01f, 0f), new Vector3(.22f, .02f, .28f), new Color(.18f, .11f, .06f));
+            // Image sépia, légèrement lumineuse pour qu'on la repère à la lampe
+            var img = Box(root.transform, "Image", new Vector3(0f, .022f, 0f), new Vector3(.17f, .006f, .22f), new Color(.62f, .5f, .33f));
+            var mat = img.GetComponent<Renderer>().material;
+            if (mat.HasProperty("_EmissionColor"))
+            {
+                mat.EnableKeyword("_EMISSION");
+                mat.SetColor("_EmissionColor", new Color(.08f, .06f, .03f));
+            }
         }
 
         // Collider assez grand pour viser facilement
         var col = root.AddComponent<BoxCollider>();
-        col.center = new Vector3(0f, .03f, 0f);
-        col.size = new Vector3(.3f, .08f, .36f);
+        col.center = new Vector3(0f, .08f, 0f);
+        col.size = new Vector3(.3f, .18f, .36f);
 
         var pickup = root.AddComponent<PickupItem>();
         pickup.Data = Item(m);

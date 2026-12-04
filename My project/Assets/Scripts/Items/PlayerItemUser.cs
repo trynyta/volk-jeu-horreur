@@ -42,14 +42,6 @@ public class PlayerItemUser : MonoBehaviour
 
         switch (item.type)
         {
-            case ItemType.Battery:
-                if (flashlight == null) return;
-                flashlight.AddBattery(item.value);
-                HUD.Message("Batterie rechargée");
-                SoundManager.Play2D(Sfx.ItemUse, 0.6f);
-                Consume();
-                break;
-
             case ItemType.SpeedBoost:
                 if (player == null) return;
                 player.ApplySpeedBoost(item.value, item.duration);
@@ -82,11 +74,11 @@ public class PlayerItemUser : MonoBehaviour
                 break;
 
             case ItemType.WolfTrap:
-                if (PlaceTrap(PlacedTrap.Kind.PiegeALoup)) { HUD.Message("Piège à loup posé."); Consume(); }
+                if (PlaceTrap(PlacedTrap.Kind.PiegeALoup, item.worldPrefab)) { HUD.Message("Piège à loup posé."); Consume(); }
                 break;
 
             case ItemType.Mine:
-                if (PlaceTrap(PlacedTrap.Kind.Mine)) { HUD.Message("Mine posée. Ne marche pas dessus."); Consume(); }
+                if (PlaceTrap(PlacedTrap.Kind.Mine, item.worldPrefab)) { HUD.Message("Mine posée. Ne marche pas dessus."); Consume(); }
                 break;
 
             case ItemType.Cross:
@@ -113,7 +105,7 @@ public class PlayerItemUser : MonoBehaviour
     [SerializeField] private float crossAngle = 50f;
 
     /// <summary>Pose un piège / une mine au sol devant le joueur.</summary>
-    private bool PlaceTrap(PlacedTrap.Kind kind)
+    private bool PlaceTrap(PlacedTrap.Kind kind, GameObject itemPrefab)
     {
         Vector3 fwd = transform.forward; fwd.y = 0f; fwd.Normalize();
         Vector3 probe = transform.position + fwd * placeDistance + Vector3.up * 1f;
@@ -123,7 +115,7 @@ public class PlayerItemUser : MonoBehaviour
             HUD.Message("Pas de place pour le poser ici.");
             return false;
         }
-        PlacedTrap.Create(kind, hit.point + Vector3.up * .01f, transform.eulerAngles.y);
+        PlacedTrap.Create(kind, hit.point + Vector3.up * .01f, transform.eulerAngles.y, itemPrefab);
         SoundManager.Play(Sfx.Drop, hit.point, .6f, 8f);
         return true;
     }

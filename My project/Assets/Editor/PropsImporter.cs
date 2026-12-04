@@ -159,12 +159,14 @@ public static class PropsImporter
             Bounds pb;
             if (rootRenderer != null) { rootRenderer.enabled = true; pb = rootRenderer.bounds; rootRenderer.enabled = false; }
             else pb = new Bounds(root.transform.position, Vector3.zero);
-            var inst = (GameObject)PrefabUtility.InstantiatePrefab(fbx);
-            inst.name = "Modele";
-            inst.transform.SetParent(root.transform, false);
-            // échelle réelle malgré l'échelle non uniforme du placeholder
+            // échelle réelle malgré l'échelle non uniforme du placeholder : un pivot vide l'annule, et le modèle
+            // garde sa propre rotation dessous (posée directement sur la racine tournée du FBX, l'échelle
+            // inverse s'appliquait sur les mauvais axes : mine et piège aplatis et étirés sur 2 à 4 m).
+            var pivot = new GameObject("Modele").transform;
+            pivot.SetParent(root.transform, false);
             var s = root.transform.lossyScale;
-            inst.transform.localScale = new Vector3(1f / s.x, 1f / s.y, 1f / s.z);
+            pivot.localScale = new Vector3(1f / s.x, 1f / s.y, 1f / s.z);
+            var inst = (GameObject)PrefabUtility.InstantiatePrefab(fbx, pivot);
             foreach (var c in inst.GetComponentsInChildren<Collider>()) Object.DestroyImmediate(c);
             // poser le bas du modèle sur le bas du placeholder
             var rb = GetBounds(inst);

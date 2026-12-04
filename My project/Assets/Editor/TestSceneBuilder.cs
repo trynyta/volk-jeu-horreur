@@ -833,10 +833,8 @@ public static class TestSceneBuilder
             "Clic gauche : utiliser\nG : lâcher\nÉchap : libérer la souris");
 
         Img(c, "FondBatterie", new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(30f, 30f), new Vector2(220f, 14f), new Color(0f, 0f, 0f, 0.6f));
-        Image battery = Img(c, "BatteryBar", new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(30f, 30f), new Vector2(220f, 14f), new Color(1f, 0.85f, 0.2f, 0.9f));
         Txt(c, "LabelLampe", new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(30f, 46f), new Vector2(220f, 26f), 18f,
             TextAlignmentOptions.Left, new Color(1f, 1f, 1f, 0.6f), "Lampe");
-        Image stamina = Img(c, "StaminaBar", new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(30f, 76f), new Vector2(220f, 8f), new Color(1f, 1f, 1f, 0.8f));
 
         // Inventaire
         var invGo = new GameObject("Inventaire", typeof(RectTransform));
@@ -885,8 +883,6 @@ public static class TestSceneBuilder
         so.FindProperty("promptText").objectReferenceValue = prompt;
         so.FindProperty("messageText").objectReferenceValue = message;
         so.FindProperty("objectiveText").objectReferenceValue = objective;
-        so.FindProperty("batteryBar").objectReferenceValue = battery.rectTransform;
-        so.FindProperty("staminaBar").objectReferenceValue = stamina.rectTransform;
         so.FindProperty("flashlight").objectReferenceValue = flashlight;
         so.FindProperty("player").objectReferenceValue = player.GetComponent<PlayerController>();
         so.ApplyModifiedPropertiesWithoutUndo();

@@ -13,6 +13,8 @@ public class PickupItem : MonoBehaviour, IInteractable
         set => data = value;
     }
 
+    private void Start() => RandomUtil.Enlarge(transform);
+
     public string Prompt => data != null ? $"[E] Ramasser : {data.displayName}" : string.Empty;
 
     public void Interact(GameObject interactor)

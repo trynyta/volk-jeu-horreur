@@ -73,21 +73,27 @@ def boite_lettres():
 
 def tas_charbon():
     with Asset('Tas_Charbon', 'Sous_Sol'):
-        ch = mat_color('charbon', (0.045, 0.045, 0.048), 0.7, dust=0.3, dirt=0.3)
-        sphere('tas', 0.6, (0, 0, -0.1), ch, segs=24, rings=12, scale=(1.4, 1.1, 0.75))
+        ch = mat_color('charbon', (0.006, 0.006, 0.007), 0.85, dust=0.05, dirt=0.1, edge=0)
+        # demi-dôme posé au sol (une sphère entière montrait son dessous arrondi : tas « en ballon »), surface bosselée
         random.seed(51)
-        for k in range(70):  # morceaux sur le tas
-            a = random.uniform(0, 2 * math.pi); d = random.uniform(0.0, 0.75)
-            z = max(0.02, 0.35 * (1 - (d / 0.8) ** 2))
-            o = sphere(f'morceau{k}', random.uniform(0.04, 0.08), (d * math.cos(a) * 1.3, d * math.sin(a), z), ch, segs=6, rings=4)
+        RX, RY, H = 0.33, 0.33, 0.25   # l'import Unity recale la hauteur sur le layout (0,99 m) : tas ~2,4 m de large
+        t = sphere('tas', 1.0, (0, 0, 0), ch, segs=64, rings=32, scale=(RX, RY, H))
+        for v in t.data.vertices:  # surface en gravats : chaque sommet poussé ou creusé
+            v.co *= 1 + random.uniform(-0.09, 0.09)
+            v.co.z = max(0.0, v.co.z)
+        def haut(x, y): return H * math.sqrt(max(0.0, 1 - (x / RX) ** 2 - (y / RY) ** 2))
+        for k in range(420):  # morceaux posés sur la pente
+            a = random.uniform(0, 2 * math.pi); d = math.sqrt(random.uniform(0.0, 1.0)) * 0.95
+            x, y = d * math.cos(a) * RX, d * math.sin(a) * RY
+            r = random.uniform(0.008, 0.02)
+            o = sphere(f'morceau{k}', r, (x, y, max(r * 0.6, haut(x, y))), ch, segs=5, rings=3)
             for v in o.data.vertices: v.co *= 1 + random.uniform(-0.35, 0.35)
-        for k in range(30):
-            a = random.uniform(0, 2 * math.pi); d = random.uniform(0.6, 1.1)
-            o = sphere(f'boulet{k}', random.uniform(0.03, 0.07), (d * math.cos(a) * 1.2, d * math.sin(a), 0.03), ch, segs=6, rings=4)
+        for k in range(25):  # boulets roulés au pied du tas
+            a = random.uniform(0, 2 * math.pi); d = random.uniform(0.95, 1.12)
+            r = random.uniform(0.008, 0.018)
+            o = sphere(f'boulet{k}', r, (d * math.cos(a) * RX, d * math.sin(a) * RY, r * 0.7), ch, segs=6, rings=4)
             for v in o.data.vertices: v.co *= 1 + random.uniform(-0.3, 0.3)
-        g = empty('pelle', (0.5, -0.4, 0.0)); g.rotation_euler = (math.radians(-60), 0, math.radians(30))
-        box('pelle_lame', (0.25, 0.02, 0.3), (0, 0, 0.15), mat('rust_iron', tile=0.2), bevel=0.004, parent=g)
-        cyl('pelle_manche', 0.016, 0.9, (0, 0, 0.3), mat('wood_raw', tile=0.3), verts=8, parent=g)
+        # pas de pelle : agrandie ~x3,7 par l'import elle devenait géante (une pelle est déjà posée dans la cave)
 
 def arrosoir():
     with Asset('Arrosoir', 'Jardin'):

@@ -35,14 +35,12 @@ def balancoire():
             for t in (-1, 1):
                 tube(f'pied{s}{t}', [(s * 1.0, t * 0.6, 0), (s * 0.95, 0, 2.1)], 0.03, r, smooth=False)
         tube('poutre', [(-1.0, 0, 2.1), (1.0, 0, 2.1)], 0.04, r, smooth=False)
+        # deux sièges droits, chaînes de la poutre à la planche (rien ne flotte)
+        fer = mat('rust_iron', tile=0.1); bois = mat('wood_peel_green', tile=0.4)
         for k, x in enumerate((-0.4, 0.4)):
-            g = empty(f'siege{k}', (x, 0, 2.08))
-            g.rotation_euler.x = math.radians(8 if k else -4)
             for s in (-1, 1):
-                tube(f'chaine{k}{s}', [(s * 0.2, 0, 0), (s * 0.2, 0, -1.65)], 0.005, mat('rust_iron', tile=0.1), smooth=False, parent=g)
-            box(f'planche{k}', (0.5, 0.2, 0.03), (0, 0, -1.66), mat('wood_peel_green', tile=0.4), bevel=0.004, parent=g)
-        # une chaîne cassée : siège qui pend
-        obj('siege1').rotation_euler = (math.radians(8), math.radians(55), 0)
+                tube(f'chaine{k}{s}', [(x + s * 0.2, 0, 2.08), (x + s * 0.2, 0, 0.43)], 0.008, fer, smooth=False)
+            box(f'planche{k}', (0.5, 0.2, 0.03), (x, 0, 0.42), bois, bevel=0.004)
 
 def tombe(name='Tombe_Croix', kind='cross', seed=0):
     random.seed(seed)
@@ -64,7 +62,7 @@ def tombe(name='Tombe_Croix', kind='cross', seed=0):
             cut(obj('stele'), broken_cutter('c', (0.25, 0.3, 0.3), (0.3, 0, 0.8), 0.35, seed))
             # photo émaillée ovale
             cyl('medaillon', 0.06, 0.01, (0, -0.065, 0.55), mat_image('photo_grand_pere', os.path.join(IMG, 'photo_grand_pere.png'), 0.3), verts=24, rot=(90, 0, 0), origin='center', parent=g)
-        tertre = sphere('tertre', 0.5, (0, 0.55, -0.08), mat('concrete', tile=1.0, tint=(0.22, 0.18, 0.12), tint_mix=0.9), segs=20, rings=10, scale=(1.0, 1.8, 0.35))
+        tertre = sphere('tertre', 0.5, (0, 0.55, -0.08), mat_color('terre_tombe', (0.035, 0.022, 0.012), 0.97), segs=20, rings=10, scale=(0.85, 1.6, 0.4))
         # petite clôture en fer autour (certaines tombes)
         if seed % 2 == 0:
             fe = mat('rust_iron', tile=0.3)

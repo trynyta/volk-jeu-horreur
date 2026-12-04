@@ -95,5 +95,6 @@ public class AmbienceController : MonoBehaviour
         if (heartTimer > 0f) return;
         heartTimer = Mathf.Lerp(heartbeatInterval.x, heartbeatInterval.y, fear);
         SoundManager.Play2D(Sfx.Heartbeat, heartbeatVolume * Mathf.Lerp(0.25f, 1f, fear));
+        if (chased) SoundManager.Play2D(Sfx.Heartbeat, heartbeatVolume);   // doublé : c'est le signal « il t'a vu »
     }
 }

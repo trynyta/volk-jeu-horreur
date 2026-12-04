@@ -19,6 +19,10 @@ public static class PlaythroughLauncher
         EditorApplication.playModeStateChanged += OnPlayModeChanged;
     }
 
+    // Robot invincible : vérifie toute la chaîne (6 rituels, miroir, victoire) sans IA de survie
+    [MenuItem("Horreur/Tests/Partie complète (robot invincible)")]
+    public static void RunInvincible() { SessionState.SetBool("PlaythroughLauncher.Invincible", true); Run(); }
+
     [MenuItem("Horreur/Tests/Partie complète (robot)")]
     public static void Run()
     {
@@ -46,6 +50,8 @@ public static class PlaythroughLauncher
         {
             SessionState.SetBool(RunFlag, false);
             PlaythroughBot.ReportPath = Path.Combine(Root, "Tests", "partie_bot.txt");
+            PlaythroughBot.Invincible = SessionState.GetBool("PlaythroughLauncher.Invincible", false);
+            SessionState.SetBool("PlaythroughLauncher.Invincible", false);
             PlaythroughBot.Finished += OnFinished;
             PlaythroughBot.Launch();
         }

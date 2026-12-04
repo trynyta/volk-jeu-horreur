@@ -32,6 +32,19 @@ public class MonsterImportSetup : AssetPostprocessor
         imp.clipAnimations = clips;
     }
 
+    // Le FBX embarque le décor de rendu Blender (sol, murs, tache) : il suivait le monstre partout. Retiré à l'import.
+    void OnPostprocessModel(GameObject root)
+    {
+        if (assetPath != FbxPath) return;
+        foreach (var r in root.GetComponentsInChildren<Renderer>(true))
+        {
+            var names = r.sharedMaterials.Select(x => x != null ? x.name : "").ToArray();
+            bool decor = r.name.StartsWith("Room_");
+            Debug.Log($"[Monstre] {(decor ? "RETIRE" : "garde")} {r.name} : {string.Join(",", names)}");
+            if (decor) Object.DestroyImmediate(r.gameObject);
+        }
+    }
+
     void OnPreprocessTexture()
     {
         if (!assetPath.StartsWith("Assets/Monster/Textures/")) return;
@@ -81,6 +94,54 @@ public class MonsterImportSetup : AssetPostprocessor
         imp.SaveAndReimport();
         AssetDatabase.SaveAssets();
         Debug.Log("Materiau URP du monstre cree et assigne : " + MaterialPath);
+    }
+
+    // Le FBX réexporté a un matériau par partie du corps : sans remap ils sont gris.
+    // Au chargement, tant qu'il reste des matériaux intégrés au FBX, on crée leur version URP.
+    [InitializeOnLoadMethod]
+    static void AutoRemap() => EditorApplication.delayCall += () =>
+    {
+        if (!EditorApplication.isPlayingOrWillChangePlaymode) RemapMaterials();
+    };
+
+    [MenuItem("Tools/Monster/Reassigner les materiaux du FBX")]
+    public static void RemapMaterials()
+    {
+        var imp = AssetImporter.GetAtPath(FbxPath) as ModelImporter;
+        var embedded = AssetDatabase.LoadAllAssetRepresentationsAtPath(FbxPath).OfType<Material>().ToArray();
+        if (imp == null || embedded.Length == 0) return;
+        if (!AssetDatabase.IsValidFolder("Assets/Monster/Materials")) AssetDatabase.CreateFolder("Assets/Monster", "Materials");
+        var textures = AssetDatabase.FindAssets("t:Texture2D", new[] { "Assets/Monster/Textures" })
+            .Select(AssetDatabase.GUIDToAssetPath).ToArray();
+        foreach (var source in embedded)
+        {
+            string safe = System.Text.RegularExpressions.Regex.Replace(source.name, "[^A-Za-z0-9_\\-]+", "_").Trim('_');
+            var own = textures.Where(p => System.IO.Path.GetFileName(p).StartsWith("Monster_" + safe + "_")).ToArray();
+            Texture2D Find(params string[] keys) => own.Where(p => keys.Any(k => p.ToLowerInvariant().Contains(k)))
+                .Select(AssetDatabase.LoadAssetAtPath<Texture2D>).FirstOrDefault();
+            var mat = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+            var albedo = Find("albedo", "basecolor", "diffuse", "_color");
+            var normal = Find("normal", "_nor");
+            mat.SetTexture("_BaseMap", albedo);
+            if (normal != null) { mat.SetTexture("_BumpMap", normal); mat.EnableKeyword("_NORMALMAP"); }
+            Color color = Color.white;
+            if (albedo == null)
+            {
+                string n = source.name.ToLowerInvariant();
+                color = n.Contains("blood") || n.Contains("throat") ? new Color(.22f, .01f, .01f)
+                      : n.Contains("teeth") ? new Color(.7f, .63f, .45f)
+                      : n.Contains("gum") ? new Color(.3f, .08f, .08f)
+                      : n.Contains("pupil") || n.Contains("socket") || n.Contains("fabric") ? new Color(.02f, .02f, .02f)
+                      : new Color(.25f, .23f, .21f);
+            }
+            mat.SetColor("_BaseColor", color);
+            mat.SetFloat("_Smoothness", .25f);
+            string path = "Assets/Monster/Materials/" + safe + ".mat";
+            AssetDatabase.CreateAsset(mat, path);
+            imp.AddRemap(new AssetImporter.SourceAssetIdentifier(source), mat);
+        }
+        imp.SaveAndReimport();
+        Debug.Log($"[Monstre] {embedded.Length} materiaux URP crees et assignes.");
     }
 
     [MenuItem("Tools/Monster/Reimporter le FBX")]

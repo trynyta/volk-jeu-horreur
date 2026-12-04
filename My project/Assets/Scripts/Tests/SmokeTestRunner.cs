@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -367,7 +367,7 @@ public class SmokeTestRunner : MonoBehaviour
         noiseMax = 0f; door.Toggle(); yield return .2f;
         Check("Ouvrir / fermer une porte : bruit moyen", noiseMax >= 6f && noiseMax <= 10f, $"(rayon {noiseMax:F0} m)");
         var chest = Instantiate(refs.chestPrefab, G(new Vector3(-30f, 0f, -36f)), Quaternion.identity).GetComponent<Chest>();
-        chest.Configure(refs.Item("Pile"), ChestTrap.None, false);
+        chest.Configure(refs.Item("Allumette"), ChestTrap.None, false);
         yield return null;
         noiseMax = 0f; chest.Interact(player); yield return .2f;
         Check("Ouvrir un coffre : bruit moyen", noiseMax >= 6f && noiseMax <= 12f, $"(rayon {noiseMax:F0} m)");
@@ -667,7 +667,6 @@ public class SmokeTestRunner : MonoBehaviour
         Check("Monstre proche : les lumières faiblissent", minLight < .6f, $"(x{minLight:F2})");
         Check("Monstre proche : la lampe vacille", lampFlicker);
         Check("Monstre proche : respiration proche", signals.CloseBreathVolume > .05f, $"(volume {signals.CloseBreathVolume:F2})");
-        Check("Monstre proche : bords d'écran sombres", signals.VignetteAlpha > .05f, $"({signals.VignetteAlpha:F2})");
         var tv = FindAnyObjectByType<TvStatic>();
         Check("Monstre proche : la télé grésille plus fort", tv != null && tv.Danger > 0f && tv.Hiss.volume > .36f, tv != null ? $"(danger {tv.Danger:F2}, volume {tv.Hiss.volume:F2})" : "");
 
@@ -677,7 +676,6 @@ public class SmokeTestRunner : MonoBehaviour
         yield return 1.5f;
         Check("Poursuite : signaux actifs", signals.ChaseActive);
         Check("Poursuite : musique de poursuite", signals.ChaseMusicVolume > .2f, $"(volume {signals.ChaseMusicVolume:F2})");
-        Check("Poursuite : bords d'écran qui pulsent", signals.VignetteAlpha > .3f, $"({signals.VignetteAlpha:F2})");
 
         // Clone tout près, vrai monstre loin : ni lumière ni lampe ne réagissent
         agent.Warp(G(new Vector3(20f, 0f, -36f)));
@@ -1127,10 +1125,6 @@ public class SmokeTestRunner : MonoBehaviour
         float walk = Field("walkSpeed"), run = Field("runSpeed"), crouch = Field("crouchSpeed");
         yield return MeasureSpeed("Marche (Z)", new[] { Key.W }, walk);
         yield return MeasureSpeed("Course (Maj + Z)", new[] { Key.W, Key.LeftShift }, run);
-        Check("Course consomme l'endurance", pc.Stamina01 < .95f, $"endurance {pc.Stamina01:P0}");
-        yield return 3f;
-        Check("Endurance remonte au repos", pc.Stamina01 > .5f, $"endurance {pc.Stamina01:P0}");
-
         Teleport(G(new Vector3(-30, .05f, -38f)), 90f); // le long de la pelouse de devant (dégagée)
         Keys(Key.W, Key.LeftShift);
         yield return 6.5f;
@@ -1138,8 +1132,8 @@ public class SmokeTestRunner : MonoBehaviour
         yield return 1f;
         float sp = Flat(player.transform.position - p0).magnitude / (Time.time - t0);
         Keys();
-        Check("Endurance vide → retour à la marche", pc.Stamina01 < .5f && sp < run * .8f, $"endurance {pc.Stamina01:P0}, vitesse {sp:F2}");
-        yield return 6f;
+        Check("Course illimitée (toujours vite après 7 s)", sp > run * .8f, $"vitesse {sp:F2}");
+        yield return .5f;
         Check("Pas de sprint pour le joueur", Enum.GetNames(typeof(MoveState)).Length == 4);
 
         yield return MeasureSpeed("Accroupi (C + Z)", new[] { Key.W, Key.C }, crouch, .3f);
@@ -1165,16 +1159,10 @@ public class SmokeTestRunner : MonoBehaviour
         yield return Press(Key.F);
         Check("F rallume", lamp.IsOn);
 
-        float b0 = lamp.Battery01;
         Time.timeScale = 30f;
-        yield return 150f;
-        Check("Batterie à mi-course après 2 min 30", Mathf.Abs(lamp.Battery01 - (b0 - .5f)) < .06f, $"batterie {lamp.Battery01:P0}");
-        Check("Lampe encore allumée", lamp.IsOn);
-        yield return 155f;
+        yield return 600f;
         Time.timeScale = 1f;
-        Check("S'éteint après 5 min", !lamp.IsOn && lamp.IsEmpty, $"batterie {lamp.Battery01:P0}, allumée {lamp.IsOn}");
-        yield return Press(Key.F);
-        Check("Ne se rallume pas batterie vide", !lamp.IsOn);
+        Check("Toujours allumée après 10 min (batterie illimitée)", lamp.IsOn);
     }
 
     private IEnumerator PickUp(string objName, bool expectAccepted, bool keyMode = false)
@@ -1201,31 +1189,19 @@ public class SmokeTestRunner : MonoBehaviour
     {
         Section("Étape 2 — Inventaire et items");
         Check("2 cases (demande de l'auteur)", inv.SlotCount == 2);
-        string[] ids = { "Pile", "BoissonEndurance", "Allumette", "Bougie" };
+        string[] ids = { "BoissonEndurance", "Bougie", "Allumette" };
         for (int i = 0; i < ids.Length; i++) Spawn(ids[i], new Vector3(12f + i * 3f, .3f, -30f));
         yield return 1f;
-        yield return PickUp("TEST_Pile", true);
         yield return PickUp("TEST_BoissonEndurance", true);
+        yield return PickUp("TEST_Bougie", true);
         yield return PickUp("TEST_Allumette", false);
         Check("Lampe hors inventaire", lamp != null && Count() == 2);
 
         yield return Press(Key.Digit1);
         Check("Touche 1 sélectionne la case 1", inv.SelectedIndex == 0, $"case {inv.SelectedIndex + 1}");
-        float b0 = lamp.Battery01;
         yield return Click();
-        Check("Pile recharge la lampe", lamp.Battery01 > b0 + .1f, $"batterie {b0:P0} → {lamp.Battery01:P0}");
-        Check("Pile consommée", inv.GetItem(0) == null);
-        yield return Press(Key.F);
-        Check("Lampe se rallume après la pile", lamp.IsOn);
-
-        Teleport(G(new Vector3(0, .05f, -33f)), 0f);
-        Keys(Key.W, Key.LeftShift); yield return 2.5f; Keys();
-        float st = pc.Stamina01;
-        yield return Press(Key.Digit2);
-        yield return Click();
-        Check("Boisson recharge l'endurance", pc.Stamina01 > .99f && st < .8f, $"{st:P0} → {pc.Stamina01:P0}");
         Check("Boisson donne le boost", pc.IsBoosted);
-        Check("Boisson consommée", inv.GetItem(1) == null);
+        Check("Boisson consommée", inv.GetItem(0) == null);
         yield return MeasureSpeed("Marche boostée (+20 %)", new[] { Key.W }, Field("walkSpeed") * 1.2f, .2f);
 
         yield return PickUp("TEST_Allumette", true); // de la place maintenant
@@ -1338,13 +1314,13 @@ public class SmokeTestRunner : MonoBehaviour
 
         var kinds = new (ChestTrap trap, string label)[] { (ChestTrap.None, "normal"), (ChestTrap.LampeCoupee, "lampe coupée"),
                                                            (ChestTrap.JambesLourdes, "jambes lourdes"), (ChestTrap.ChauvesSouris, "chauves-souris") };
-        var pile = refs.Item("Pile");
+        var pile = refs.Item("Allumette");
         for (int i = 0; i < kinds.Length; i++)
         {
             var c = Instantiate(prefab, new Vector3(-12f - i * 4f, 0f, -30f), Quaternion.identity).GetComponent<Chest>();
             c.Configure(kinds[i].trap == ChestTrap.None ? pile : null, kinds[i].trap, false);
             yield return null;
-            if (!lamp.IsOn && !lamp.IsEmpty) lamp.SetOn(true);
+            if (!lamp.IsOn) lamp.SetOn(true);
             int pickups = FindObjectsByType<PickupItem>().Length;
             if (!AimAtObject(c.gameObject)) { Fail($"Viser coffre {kinds[i].label}"); continue; }
             yield return null;
