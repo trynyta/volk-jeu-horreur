@@ -118,6 +118,8 @@ public class MonsterSurfaceCrawler : MonoBehaviour
     private void Update()
     {
         if (!ready) return;
+        if (Net.IsClient) return;   // coop : l'IA du monstre ne tourne que chez l'hôte
+        using var relay = Net.RelaySounds();
 
         if (monster.IsDead || (GameManager.Instance != null && GameManager.Instance.IsGameOver))
         {

@@ -22,7 +22,7 @@ Lore dans le décor (proposition, simple déco) : lettres de grand-mère, carnet
 
 ## 1. Consigne pour l'IA
 
-Tu dois créer un jeu d'horreur à la première personne, solo, sous **Unity (C#)**. Ce dossier est la référence unique : en cas de doute, tu suis ce dossier et tu ne rajoutes pas de mécanique non demandée.
+Tu dois créer un jeu d'horreur à la première personne, jouable seul ou en coop en ligne à 2 joueurs, sous **Unity (C#)**. Ce dossier est la référence unique : en cas de doute, tu suis ce dossier et tu ne rajoutes pas de mécanique non demandée.
 
 Règles de travail :
 
@@ -45,7 +45,7 @@ Boucle de jeu :
 4. Après chaque rituel, une nouvelle photo (et son réceptacle) apparaît ailleurs et le monstre devient plus dangereux. Les 6 morceaux se placent sur le socle du miroir ; une fois complet, le joueur le prend et le montre au monstre pour le faire tomber.
 5. Survivre : se cacher, poser des pièges, utiliser les croix.
 
-Victoire : miroir complet montré au monstre (puis tête arrachée, section 9). Défaite : le monstre attrape le joueur (mort instantanée).
+Victoire : miroir complet montré au monstre (puis tête arrachée, section 9). Défaite : le monstre attrape le joueur (mort instantanée en solo ; en coop, voir « Coop en ligne » plus bas).
 
 ## 3. Map, zones et apparitions aléatoires
 
@@ -300,7 +300,7 @@ Questions encore ouvertes à trancher avec l'auteur :
 Décisions à venir :
 
 - Rituel miroir : lampe UV (où la trouve-t-on ? proposition : objet à trouver, hors inventaire, touche U, autonomie illimitée) ; morceaux de miroir hors inventaire ou 1 emplacement chacun ? ; reflet (distance, durée, animation de chute, clic droit pour lever le miroir ?) ; quelle pièce pour chaque membre (à décider avec la map définitive, la map actuelle étant un essai, puis à faire correspondre à l'ordre de déverrouillage, sinon une photo serait derrière une porte fermée trop tôt), où sont les réceptacles, lieu du socle. Étapes à ajouter en section 11 : 5 bis lampe UV et secrets, 5 ter fin par le reflet ; la victoire de l'étape 9 est à rebrancher sur le reflet.
-- Coop en réseau : plus tard, après une version solo finie.
+- Coop en ligne à 2 joueurs (décidé le 04/12/2026), développée dès maintenant ; le solo reste jouable. Joueur attrapé : à terre, relevable par son coéquipier avant un délai (à régler) ; les 2 à terre = partie perdue. Les 2 joueurs peuvent porter et brûler les photos. Connexion par code de partie (Unity Relay). Fait (05/12/2026) : tout est synchronisé (portes, codes, clés, coffres, objets, photos, réceptacles, miroir, pièges, croix, interrupteurs, cachettes, monstre, clones, sons). Réglages : délai pour relever 30 s, maintenir E 3 s, clés partagées, une cachette = un joueur.
 - Valeurs des humeurs et des signaux de danger, à régler en test.
 
 ## Changements demandés le 04/12/2026 (copie locale, doc en ligne pas encore mis à jour)

@@ -16,8 +16,8 @@ public class KeyPickup : MonoBehaviour, IInteractable
 
     public void Interact(GameObject interactor)
     {
-        if (!interactor.TryGetComponent(out KeyRing ring)) return;
-        ring.Add(keyId);
+        if (!interactor.TryGetComponent(out KeyRing _)) return;
+        foreach (var ring in FindObjectsByType<KeyRing>()) ring.Add(keyId);   // coop : les clés sont partagées
         HUD.Message($"{displayName} ramassée");
         SoundManager.Play(Sfx.Pickup, transform.position, 0.7f, 8f);
         Destroy(gameObject);

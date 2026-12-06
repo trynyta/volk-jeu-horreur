@@ -169,10 +169,11 @@ public class Monster : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
         homePosition = transform.position;
 
-        if (playerController == null) playerController = FindAnyObjectByType<PlayerController>();
+        if (playerController == null) playerController = PlayerController.Local != null ? PlayerController.Local : FindAnyObjectByType<PlayerController>();
         if (player == null && playerController != null) player = playerController.transform;
         if (playerFlashlight == null && player != null) playerFlashlight = player.GetComponentInChildren<Flashlight>();
         if (playerEyes == null && Camera.main != null) playerEyes = Camera.main.transform;
+        if (playerController != null) targetHiding = playerController.GetComponent<PlayerHiding>();
 
         if (animator != null)
         {
@@ -199,12 +200,58 @@ public class Monster : MonoBehaviour
 
     private void Start()
     {
-        SetState(MonsterState.Patrol);
+        if (!Net.IsClient) SetState(MonsterState.Patrol);
+    }
+
+    /// <summary>Coop (invité) : état reçu de l'hôte, pour les sons et les signaux de danger.</summary>
+    public void NetSetState(MonsterState s) => state = s;
+    public Animator Anim => animator;
+
+    // ---------- Coop : deux joueurs possibles (IA seulement chez l'hôte) ----------
+
+    private PlayerHiding targetHiding;
+    private float retargetTimer;
+    /// <summary>Le joueur visé est caché (armoire, lit).</summary>
+    private bool TargetHidden => targetHiding != null && targetHiding.Current != null;
+    /// <summary>Le joueur visé ne peut être ni vu ni attrapé (à terre, invisible).</summary>
+    private bool TargetGone => playerController != null && playerController.Untargetable;
+
+    /// <summary>Change le joueur visé (coop).</summary>
+    public void SetTarget(PlayerController pc)
+    {
+        if (pc == null || pc == playerController) return;
+        playerController = pc;
+        player = pc.transform;
+        playerFlashlight = pc.GetComponentInChildren<Flashlight>(true);
+        playerEyes = pc.CameraTransform != null ? pc.CameraTransform : pc.transform;
+        targetHiding = pc.GetComponent<PlayerHiding>();
+    }
+
+    /// <summary>Coop : garde sa proie s'il la poursuit, sinon vise le joueur le plus proche qu'il peut atteindre.</summary>
+    private void PickTarget()
+    {
+        if (PlayerHiding.All.Count < 2 || huntingHidden) return;
+        retargetTimer -= Time.deltaTime;
+        if (retargetTimer > 0f && !TargetGone) return;
+        retargetTimer = .5f;
+        if (state == MonsterState.Chase && !TargetGone && !TargetHidden) return;
+        PlayerController best = null;
+        float bestD = float.MaxValue;
+        foreach (var h in PlayerHiding.All)
+        {
+            var pc = h.GetComponent<PlayerController>();
+            if (pc == null || pc.Untargetable) continue;
+            float d = Vector3.Distance(pc.transform.position, transform.position) + (h.Current != null ? 1000f : 0f);
+            if (d < bestD) { bestD = d; best = pc; }
+        }
+        SetTarget(best);
     }
 
     private void Update()
     {
-        if (dead) return;
+        if (dead || Net.IsClient) return;   // invité : pantin piloté par l'hôte (NetGame)
+        using var relay = Net.RelaySounds();
+        PickTarget();
 
         bool agentReady = agent.enabled && agent.isOnNavMesh;
 
@@ -242,13 +289,13 @@ public class Monster : MonoBehaviour
         }
 
         // Il sait où tu te caches (caché trop longtemps, ou il t'a vu entrer) : il va droit à la cachette et t'attrape
-        if (Cheats.Invisible) huntingHidden = false;
+        if (TargetGone) huntingHidden = false;
         if (huntingHidden)
         {
             if (agentReady)
             {
                 // Tu es ressorti avant son arrivée : il te voit, il reprend la poursuite
-                if (!PlayerHiding.IsHidden && player != null)
+                if (!TargetHidden && player != null)
                 {
                     huntingHidden = false;
                     hideCatchTimer = -1f;
@@ -385,7 +432,7 @@ public class Monster : MonoBehaviour
     {
         // Il ne lâche plus : même hors de vue, il suit ta piste. Seuls l'étourdissement
         // ou une cachette où il ne t'a pas vu entrer (voir NotifyPlayerHid) te font perdre la trace.
-        if (PlayerHiding.IsHidden || Cheats.Invisible)
+        if (TargetHidden || TargetGone)
         {
             searchCenter = lastKnownPlayerPosition;
             SetState(MonsterState.Search);
@@ -398,7 +445,7 @@ public class Monster : MonoBehaviour
 
         Vector3 flat = player.position - transform.position;
         flat.y = 0f;
-        if (!PlayerHiding.IsHidden && !Cheats.Invisible && flat.magnitude <= catchDistance && HasLineOfSight(HeadPosition, PlayerTargetPoint()))
+        if (!TargetHidden && !TargetGone && flat.magnitude <= catchDistance && HasLineOfSight(HeadPosition, PlayerTargetPoint()))
         {
             if (GameManager.Instance != null) GameManager.Instance.PlayerCaught(this);
             else Debug.Log("Le monstre t'a attrapé (ajoute un GameManager dans la scène).");
@@ -486,14 +533,14 @@ public class Monster : MonoBehaviour
         }
 
         // Instinct : plus il est avancé, plus souvent il rôde dans le coin du joueur (jamais pendant son réveil)
-        if (!alwaysHunt && huntBias > 0f && calmTimer <= 0f && player != null && !PlayerHiding.IsHidden && !Cheats.Invisible && Random.value < huntBias
+        if (!alwaysHunt && huntBias > 0f && calmTimer <= 0f && player != null && !TargetHidden && !TargetGone && Random.value < huntBias
             && RandomNavPoint(player.position, huntRoamRadius, out Vector3 roam) && Vector3.Distance(roam, player.position) > 4f)
         {
             agent.SetDestination(roam);
         }
 
         // Niveau 5 : chasse en permanence (se rapproche du joueur sans l'avoir entendu)
-        if (alwaysHunt && player != null && !PlayerHiding.IsHidden && !Cheats.Invisible && RandomNavPoint(player.position, 5f, out Vector3 near))
+        if (alwaysHunt && player != null && !TargetHidden && !TargetGone && RandomNavPoint(player.position, 5f, out Vector3 near))
         {
             patrolRunning = true;
             agent.SetDestination(near);
@@ -566,12 +613,12 @@ public class Monster : MonoBehaviour
     private void OnHeardNoise(NoiseEvent noise)
     {
         if (dead || Suspended || huntingHidden || stunTimer > 0f || noise.Source == gameObject || state == MonsterState.Chase) return;
-        if (Cheats.Invisible && playerController != null && noise.Source == playerController.gameObject) return;
+        var source = noise.Source != null ? noise.Source.GetComponent<PlayerController>() : null;
+        if (source != null && source.Untargetable) return;
         if (calmTimer > 0f) return; // encore en train de se réveiller
 
         float hearing = hearingMultiplier * moodHearing * (1f + rage * rageHearingBonus);
-        bool playerRunning = playerController != null && noise.Source == playerController.gameObject
-                             && playerController.State == MoveState.Run;
+        bool playerRunning = source != null && source.State == MoveState.Run;
 
         // Ouïe large pour la course, mais plafonnée : il n'entend pas toute la maison
         float reach = noise.Radius * hearing;
@@ -580,8 +627,9 @@ public class Monster : MonoBehaviour
         if (Vector3.Distance(transform.position, noise.Position) > reach) return;
 
         // Il t'entend COURIR : il se lance à ta poursuite et ne lâche plus
-        if (playerRunning && player != null && !PlayerHiding.IsHidden)
+        if (playerRunning && (source.GetComponent<PlayerHiding>()?.Current == null))
         {
+            SetTarget(source);
             lastKnownPlayerPosition = player.position;
             timeSinceSeen = 0f;
             SetState(MonsterState.Chase);
@@ -597,7 +645,7 @@ public class Monster : MonoBehaviour
 
     private bool CheckSight()
     {
-        if (player == null || PlayerHiding.IsHidden || Cheats.Invisible) return false;
+        if (player == null || TargetHidden || TargetGone) return false;
 
         Vector3 from = HeadPosition;
         Vector3 to = PlayerTargetPoint();
@@ -653,6 +701,7 @@ public class Monster : MonoBehaviour
     /// <summary>Ralentit le monstre (multiplier 0.4 = 40 % de sa vitesse) pendant "duration" secondes.</summary>
     public void ApplySlow(float multiplier, float duration)
     {
+        if (Net.IsClient) return;
         slowMultiplier = Mathf.Clamp(multiplier, 0.05f, 1f);
         slowTimer = duration;
     }
@@ -704,22 +753,23 @@ public class Monster : MonoBehaviour
         head.transform.SetParent(playerCamera, false);
         head.transform.localPosition = new Vector3(.15f, -.25f, .55f);
         head.transform.localScale = new Vector3(.28f, .32f, .3f);
-        head.GetComponent<Renderer>().material.color = new Color(.08f, .07f, .07f);
+        head.GetComponent<Renderer>().material = RandomUtil.Lit(new Color(.08f, .07f, .07f));
     }
 
     /// <summary>Étourdit le monstre (mine, croix) pendant 'seconds' secondes.</summary>
     public void Stun(float seconds)
     {
-        if (dead) return;
+        if (dead || Net.IsClient) return;
         stunTimer = Mathf.Max(stunTimer, seconds);
         huntingHidden = false;
         if (agent.enabled && agent.isOnNavMesh) { agent.isStopped = true; agent.velocity = Vector3.zero; }
     }
 
     /// <summary>Le joueur est caché depuis trop longtemps : le monstre va le chercher à sa cachette.</summary>
-    public void HuntHidden(Vector3 spot)
+    public void HuntHidden(Vector3 spot, PlayerController who = null)
     {
-        if (dead) return;
+        if (dead || Net.IsClient) return;
+        SetTarget(who);
         hiddenSpot = spot;
         huntingHidden = true;
         hideCatchTimer = -1f;
@@ -732,9 +782,10 @@ public class Monster : MonoBehaviour
     /// vers la cachette : il sait laquelle et va l'ouvrir. Sinon (trop loin, ou pas en poursuite),
     /// le joueur lui a échappé.
     /// </summary>
-    public void NotifyPlayerHid(Vector3 spot)
+    public void NotifyPlayerHid(Vector3 spot, PlayerController who = null)
     {
-        if (dead || Suspended || huntingHidden || stunTimer > 0f || state != MonsterState.Chase) return;
+        if (dead || Net.IsClient || Suspended || huntingHidden || stunTimer > 0f || state != MonsterState.Chase) return;
+        if (who != null && who != playerController) return;   // il poursuivait l'autre joueur
         Vector3 flat = spot - transform.position;
         flat.y = 0f;
         if (flat.magnitude <= hideWitnessRange) HuntHidden(spot);

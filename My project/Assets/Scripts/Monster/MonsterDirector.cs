@@ -48,7 +48,7 @@ public class MonsterDirector : MonoBehaviour
         if (RitualManager.Instance != null) RitualManager.Instance.OnBookBurned += OnBookBurned;
         else Debug.LogWarning("MonsterDirector : pas de RitualManager, le monstre n'apparaîtra pas.", this);
         var moods = (MonsterMood[])Enum.GetValues(typeof(MonsterMood));
-        SetMood(randomMood ? moods[UnityEngine.Random.Range(0, moods.Length)] : forcedMood);
+        SetMood(randomMood ? moods[GameRandom.Keyed(Vector3.one * 7f).Next(moods.Length)] : forcedMood);   // même humeur sur les deux PC
     }
 
     /// <summary>Applique une humeur (vitesse, ouïe, clones, cachettes, patrouille, sons).</summary>
@@ -59,8 +59,8 @@ public class MonsterDirector : MonoBehaviour
         if (settings == null) foreach (var m in MonsterProgression.DefaultMoods()) if (m.mood == mood) settings = m;
         MonsterProgression.ActiveMood = settings;
 
-        var hiding = FindAnyObjectByType<PlayerHiding>();
-        if (hiding != null) hiding.SetMaxHideTime(settings != null ? settings.maxHideTime : 0f);
+        foreach (var hiding in FindObjectsByType<PlayerHiding>())   // coop : les deux joueurs
+            hiding.SetMaxHideTime(settings != null ? settings.maxHideTime : 0f);
         howlTimer = NextHowl();
 
         if (Current != null)
@@ -80,6 +80,8 @@ public class MonsterDirector : MonoBehaviour
     /// <summary>Humeur « Chasseur » : hurlements fréquents (indice pour la deviner).</summary>
     private void Update()
     {
+        if (Net.IsClient) return;   // coop : l'IA du monstre ne tourne que chez l'hôte
+        using var relay = Net.RelaySounds();
         if (howlTimer < 0f || Current == null || Current.IsDead || !Current.isActiveAndEnabled) return;
         if (GameManager.Instance != null && GameManager.Instance.IsGameOver) return;
         howlTimer -= Time.deltaTime;
@@ -142,7 +144,7 @@ public class MonsterDirector : MonoBehaviour
         if (Current == null) return;
         if (!Current.gameObject.activeSelf) Current.gameObject.SetActive(true);
 
-        var player = FindAnyObjectByType<PlayerController>();
+        var player = PlayerController.Local;
         Vector3 p = player != null ? player.transform.position : Vector3.zero;
         Vector3 best = Current.transform.position;
         float bestD = -1f;
@@ -186,7 +188,7 @@ public class MonsterDirector : MonoBehaviour
 
     private Vector3 PickSpawnPoint()
     {
-        var player = FindAnyObjectByType<PlayerController>();
+        var player = PlayerController.Local;
         Vector3 p = player != null ? player.transform.position : Vector3.zero;
         Vector3 best = transform.position;
         float bestScore = -1f;

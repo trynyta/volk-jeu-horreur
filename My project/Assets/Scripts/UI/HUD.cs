@@ -41,6 +41,7 @@ public class HUD : MonoBehaviour
 
     public static void Prompt(string text)
     {
+        if (Net.ApplyingRemote) return;   // coop : action de l'autre joueur
         if (Instance == null || Instance.promptText == null) return;
         if (Instance.promptText.text != text) Instance.promptText.text = text;
     }
@@ -53,6 +54,7 @@ public class HUD : MonoBehaviour
 
     public static void Message(string text, float duration = 2f)
     {
+        if (Net.ApplyingRemote) return;   // coop : message destiné à l'autre joueur
         if (Instance == null || Instance.messageText == null)
         {
             Debug.Log(text);

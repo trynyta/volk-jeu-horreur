@@ -9,7 +9,12 @@ using UnityEngine.InputSystem;
 /// </summary>
 public class PlayerHiding : MonoBehaviour
 {
-    public static bool IsHidden { get; private set; }
+    /// <summary>Le joueur de ce PC est caché.</summary>
+    public static bool IsHidden => Local != null && Local.current != null;
+    /// <summary>Cachette du joueur de ce PC.</summary>
+    public static PlayerHiding Local { get; private set; }
+    /// <summary>Tous les joueurs (en coop : le mien et le double de l'autre).</summary>
+    public static readonly System.Collections.Generic.List<PlayerHiding> All = new System.Collections.Generic.List<PlayerHiding>();
 
     [SerializeField] private float maxHideTime = 60f;
     [SerializeField] private float rehideCooldown = 10f;
@@ -48,28 +53,40 @@ public class PlayerHiding : MonoBehaviour
         DefaultMaxHideTime = maxHideTime;
         controller = GetComponent<PlayerController>();
         cc = GetComponent<CharacterController>();
-        cam = Camera.main != null ? Camera.main.transform : null;
-        IsHidden = false;
+        var c = GetComponentInChildren<Camera>(true);   // sa propre caméra (le double de l'autre joueur a la sienne)
+        cam = c != null ? c.transform : null;
+        if (!PlayerController.SpawningProxy) Local = this;   // Awake du PlayerController pas forcément passé
+        All.Add(this);
         SetOverlays(null);
     }
 
     private void OnDestroy()
     {
-        if (current != null) IsHidden = false;
+        All.Remove(this);
+        if (Local == this) Local = null;
     }
 
     public bool CanHide => current == null && cooldown <= 0f;
 
+    /// <summary>Vérifié par le joueur qui agit, avant l'envoi en coop : cooldown et cachette déjà prise.</summary>
+    public bool CheckCanEnter(HidingSpot spot)
+    {
+        if (current != null) return true;   // sortir
+        if (cooldown > 0f) { HUD.Message($"Trop tôt pour te recacher ({Mathf.CeilToInt(cooldown)} s)."); return false; }
+        if (OccupiedByOther(spot)) { HUD.Message("Quelqu'un est déjà caché ici."); return false; }
+        return true;
+    }
+
+    public bool OccupiedByOther(HidingSpot spot)
+    {
+        foreach (var h in All) if (h != this && h.current == spot) return true;
+        return false;
+    }
+
     public void Hide(HidingSpot spot)
     {
-        if (current != null) return;
-        if (cooldown > 0f)
-        {
-            HUD.Message($"Trop tôt pour te recacher ({Mathf.CeilToInt(cooldown)} s).");
-            return;
-        }
+        if (current != null || OccupiedByOther(spot)) return;
         current = spot;
-        IsHidden = true;
         hiddenTime = 0f;
         hideFrame = Time.frameCount;
         warned = hunterSent = false;
@@ -89,7 +106,7 @@ public class PlayerHiding : MonoBehaviour
 
         // S'il te poursuivait de près, il t'a entendu courir vers cette cachette : il saura où te trouver
         var chaser = MonsterDirector.Instance != null ? MonsterDirector.Instance.Current : null;
-        if (chaser != null && chaser.isActiveAndEnabled) chaser.NotifyPlayerHid(spot.transform.position);
+        if (chaser != null && chaser.isActiveAndEnabled) chaser.NotifyPlayerHid(spot.transform.position, controller);
     }
 
     public void Exit()
@@ -97,7 +114,6 @@ public class PlayerHiding : MonoBehaviour
         if (current == null) return;
         var spot = current;
         current = null;
-        IsHidden = false;
         cooldown = rehideCooldown;
         hiddenTime = 0f;
 
@@ -119,18 +135,21 @@ public class PlayerHiding : MonoBehaviour
         Keyboard kb = Keyboard.current;
         bool canAct = (GameManager.Instance == null || !GameManager.Instance.IsGameOver)
                       && (Cursor.lockState == CursorLockMode.Locked || GameInput.TestMode);
-        if (canAct && kb != null && kb.eKey.wasPressedThisFrame && Time.frameCount > hideFrame)
+        if (!controller.IsProxy)
         {
-            Exit();
-            return;
+            if (canAct && kb != null && kb.eKey.wasPressedThisFrame && Time.frameCount > hideFrame)
+            {
+                NetGame.Act(new NetAction { type = NetAction.Exit });
+                return;
+            }
+            HUD.Prompt("[E] Sortir de la cachette");
         }
-        HUD.Prompt("[E] Sortir de la cachette");
 
         hiddenTime += Time.deltaTime;
         var monster = MonsterDirector.Instance != null ? MonsterDirector.Instance.Current : null;
         bool monsterHere = monster != null && monster.isActiveAndEnabled && !monster.IsDead;
 
-        if (monsterHere && !warned && hiddenTime >= maxHideTime - warningBefore)
+        if (monsterHere && !warned && !controller.IsProxy && hiddenTime >= maxHideTime - warningBefore)
         {
             warned = true;
             HUD.Message("Tu entends quelque chose approcher...", 3f);
@@ -139,7 +158,7 @@ public class PlayerHiding : MonoBehaviour
         if (monsterHere && !hunterSent && hiddenTime >= maxHideTime)
         {
             hunterSent = true;
-            monster.HuntHidden(current.transform.position);
+            monster.HuntHidden(current.transform.position, controller);
         }
     }
 

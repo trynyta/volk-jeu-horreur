@@ -20,10 +20,14 @@ public class CloneSpawner : MonoBehaviour
 
     private float timer = 20f;
 
+    public GameObject ClonePrefab => clonePrefab;
+
     public int SpawnedTotal { get; private set; }
 
     private void Update()
     {
+        if (Net.IsClient) return;   // coop : l'IA du monstre ne tourne que chez l'hôte
+        using var relay = Net.RelaySounds();
         var md = MonsterDirector.Instance;
         Monster m = md != null ? md.Current : null;
         if (m == null || !m.isActiveAndEnabled || m.IsDead) return;
@@ -69,13 +73,14 @@ public class CloneSpawner : MonoBehaviour
         // Max et durée de vie = niveau (livres brûlés) + humeur du monstre
         if (MonsterClone.All.Count >= MonsterProgression.MaxClones) return null;
 
-        var player = FindAnyObjectByType<PlayerController>();
         for (int i = 0; i < 10; i++)
         {
             Vector2 o = Random.insideUnitCircle.normalized * Random.Range(1.5f, 5f);
             Vector3 p = m.transform.position + new Vector3(o.x, 0, o.y);
             if (!NavMesh.SamplePosition(p, out NavMeshHit hit, 2f, NavMesh.AllAreas)) continue;
-            if (player != null && Vector3.Distance(hit.position, player.transform.position) < minPlayerDistance) continue;
+            bool tooClose = false;   // coop : loin des deux joueurs
+            foreach (var h in PlayerHiding.All) if (Vector3.Distance(hit.position, h.transform.position) < minPlayerDistance) tooClose = true;
+            if (tooClose) continue;
 
             var go = Instantiate(clonePrefab, hit.position, Quaternion.Euler(0, Random.Range(0, 360f), 0));
             go.name = "Clone";

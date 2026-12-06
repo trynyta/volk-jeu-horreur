@@ -43,7 +43,11 @@ public class Inventory : MonoBehaviour
             {
                 if (kb[Key.Digit1 + i].wasPressedThisFrame) Select(i);
             }
-            if (kb.gKey.wasPressedThisFrame) Drop(SelectedIndex);
+            if (kb.gKey.wasPressedThisFrame && SelectedItem != null)
+            {
+                Transform point = dropPoint != null ? dropPoint : transform;
+                NetGame.Act(new NetAction { type = NetAction.Drop, a = point.position, q = point.rotation });
+            }
         }
 
         Mouse mouse = Mouse.current;
@@ -112,6 +116,9 @@ public class Inventory : MonoBehaviour
         OnChanged?.Invoke();
     }
 
+    /// <summary>Coop : case choisie par l'autre joueur au moment de son action (sans son ni UI).</summary>
+    public void SetSelectedSilent(int index) => SelectedIndex = Mathf.Clamp(index, 0, slotCount - 1);
+
     public void Select(int index)
     {
         int newIndex = ((index % slotCount) + slotCount) % slotCount;
@@ -122,27 +129,32 @@ public class Inventory : MonoBehaviour
 
     public void Drop(int index)
     {
+        Transform point = dropPoint != null ? dropPoint : transform;
+        Drop(index, point.position, point.rotation);
+    }
+
+    /// <summary>Lâche l'objet depuis ce point (en coop : le point vu par celui qui lâche, identique sur les deux PC).</summary>
+    public void Drop(int index, Vector3 position, Quaternion rotation)
+    {
         ItemData item = GetItem(index);
         if (item == null) return;
 
         if (item.type == ItemType.Photo && item.worldPrefab == null)
         {
             // Photo de famille : on la repose au sol, elle ne doit jamais disparaître (sinon rituel impossible)
-            Transform point = dropPoint != null ? dropPoint : transform;
-            Vector3 pos = point.position;
-            if (Physics.Raycast(point.position, Vector3.down, out RaycastHit hit, 3f, ~0, QueryTriggerInteraction.Ignore))
+            Vector3 pos = position;
+            if (Physics.Raycast(position, Vector3.down, out RaycastHit hit, 3f, ~0, QueryTriggerInteraction.Ignore))
                 pos = hit.point + Vector3.up * .01f;
-            FamilyPhoto.CreatePickup(item.member, pos, Quaternion.Euler(0f, transform.eulerAngles.y, 0f));
+            FamilyPhoto.CreatePickup(item.member, pos, Quaternion.Euler(0f, rotation.eulerAngles.y, 0f));
             SoundManager.Play(Sfx.Drop, pos, 0.4f, 6f);
         }
         else if (item.worldPrefab != null)
         {
-            Transform point = dropPoint != null ? dropPoint : transform;
-            GameObject dropped = Instantiate(item.worldPrefab, point.position, point.rotation);
+            GameObject dropped = Instantiate(item.worldPrefab, position, rotation);
 
             if (dropped.TryGetComponent(out PickupItem pickup)) pickup.Data = item;
-            if (dropped.TryGetComponent(out Rigidbody rb)) rb.AddForce(point.forward * dropForce, ForceMode.VelocityChange);
-            SoundManager.Play(Sfx.Drop, point.position, 0.6f, 10f);
+            if (dropped.TryGetComponent(out Rigidbody rb)) rb.AddForce(rotation * Vector3.forward * dropForce, ForceMode.VelocityChange);
+            SoundManager.Play(Sfx.Drop, position, 0.6f, 10f);
         }
         else
         {

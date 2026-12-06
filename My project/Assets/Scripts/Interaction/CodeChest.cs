@@ -28,7 +28,7 @@ public class CodeChest : MonoBehaviour, IInteractable
     public void Interact(GameObject interactor)
     {
         if (opened || CodePanel.Instance == null) return;
-        CodePanel.Instance.Show("Coffre à code", code, ok => { if (ok) Open(); }, interactor.GetComponent<PlayerController>());
+        CodePanel.Instance.Show("Coffre à code", code, ok => { if (ok) NetGame.Act(new NetAction { type = NetAction.Unlock, id = NetGame.IdOf(this) }); }, interactor.GetComponent<PlayerController>());
     }
 
     public void Open()

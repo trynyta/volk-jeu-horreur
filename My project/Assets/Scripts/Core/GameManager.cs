@@ -52,7 +52,7 @@ public class GameManager : MonoBehaviour
     private void Awake()
     {
         Instance = this;
-        if (player == null) player = FindAnyObjectByType<PlayerController>();
+        if (player == null) player = PlayerController.Local != null ? PlayerController.Local : FindAnyObjectByType<PlayerController>();
         if (playerCamera == null && Camera.main != null) playerCamera = Camera.main.transform;
     }
 
@@ -72,9 +72,22 @@ public class GameManager : MonoBehaviour
     {
         if (IsGameOver || IsVictory) return;
         if (TestInvincible) { TestCaptures++; return; }
+        if (Net.Active) { NetGame.OnCaught(monster); return; }   // coop : à terre, relevable par l'autre joueur
         IsGameOver = true;
         if (player != null) player.CanMove = false;
         HUD.Prompt(string.Empty);
+        OnPlayerCaught?.Invoke(monster);
+        StartCoroutine(DeathSequence(monster));
+    }
+
+    /// <summary>Coop : les deux joueurs sont à terre (ou morts) → même fin de partie sur les deux PC.</summary>
+    public void CoopGameOver()
+    {
+        if (IsGameOver || IsVictory) return;
+        IsGameOver = true;
+        if (player != null) player.CanMove = false;
+        HUD.Prompt(string.Empty);
+        var monster = MonsterDirector.Instance != null ? MonsterDirector.Instance.Current : null;
         OnPlayerCaught?.Invoke(monster);
         StartCoroutine(DeathSequence(monster));
     }
@@ -120,12 +133,12 @@ public class GameManager : MonoBehaviour
         corpse.transform.position = feet + Vector3.up * .25f;
         corpse.transform.rotation = Quaternion.LookRotation(camFwd) * Quaternion.Euler(90f, 0, 0);
         corpse.transform.localScale = new Vector3(.45f, .85f, .3f);
-        corpse.GetComponent<Renderer>().material.color = new Color(.35f, .12f, .1f);
+        corpse.GetComponent<Renderer>().material = RandomUtil.Lit(new Color(.35f, .12f, .1f));
         blood = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
         Destroy(blood.GetComponent<Collider>());
         blood.name = "Sang";
         blood.transform.position = feet + Vector3.up * .01f;
-        blood.GetComponent<Renderer>().material.color = new Color(.3f, 0f, 0f);
+        blood.GetComponent<Renderer>().material = RandomUtil.Lit(new Color(.3f, 0f, 0f));
 
         cutsceneCam = new GameObject("CameraMort").AddComponent<Camera>();
         cutsceneCam.nearClipPlane = .05f;
@@ -207,15 +220,15 @@ public class GameManager : MonoBehaviour
         IsGameOver = true;
         if (player != null) player.CanMove = false;
         HUD.Prompt(string.Empty);
-        StartCoroutine(EndSequence(monster));
+        StartCoroutine(EndSequence(monster, !Net.ApplyingRemote));
     }
 
-    private IEnumerator EndSequence(Monster monster)
+    private IEnumerator EndSequence(Monster monster, bool ripper)
     {
         BuildOverlay();
         SoundManager.Play2D(Sfx.Impact, 1f, .6f);
         Transform cam = playerCamera;
-        if (monster != null) monster.DetachHead(cam);
+        if (monster != null && ripper) monster.DetachHead(cam);   // coop : seul celui qui l'arrache tient la tête
         Quaternion start = cam.rotation;
         for (float t = 0; t < .8f; t += Time.deltaTime)
         {

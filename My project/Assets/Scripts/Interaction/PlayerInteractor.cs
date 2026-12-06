@@ -59,7 +59,7 @@ public class PlayerInteractor : MonoBehaviour
             {
                 holding = hold;
                 holdTimer = 0f;
-                hold.OnHoldStart(gameObject);
+                NetGame.Hold(hold, gameObject, true);
             }
 
             holdTimer += Time.deltaTime;
@@ -70,13 +70,13 @@ public class PlayerInteractor : MonoBehaviour
             {
                 holding = null;
                 holdTimer = 0f;
-                hold.Interact(gameObject);
+                NetGame.Interact(hold, gameObject);
             }
             return;
         }
 
         HUD.Prompt(current != null ? current.Prompt : string.Empty);
-        if (pressed && current != null) current.Interact(gameObject);
+        if (pressed && current != null) NetGame.Interact(current, gameObject);
     }
 
     private IInteractable FindTarget()
@@ -93,7 +93,7 @@ public class PlayerInteractor : MonoBehaviour
 
     private void CancelHold()
     {
-        if (holding is UnityEngine.Object obj && obj != null) holding.OnHoldCancel(gameObject);
+        if (holding is UnityEngine.Object obj && obj != null) NetGame.Hold(holding, gameObject, false);
         holding = null;
         holdTimer = 0f;
     }

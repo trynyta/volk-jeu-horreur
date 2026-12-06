@@ -22,7 +22,7 @@ public class Crosshair : MonoBehaviour
     {
         image = GetComponent<Image>();
         rect = (RectTransform)transform;
-        if (interactor == null) interactor = FindAnyObjectByType<PlayerInteractor>();
+        if (interactor == null && PlayerController.Local != null) interactor = PlayerController.Local.GetComponent<PlayerInteractor>();
     }
 
     private void Update()
