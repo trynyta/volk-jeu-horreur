@@ -29,7 +29,7 @@ public class Zone : MonoBehaviour
     public Zone prerequisite;
     [Tooltip("Clé rangée dans un coffre à code (consignes : certaines clés sont derrière un code)")]
     public bool keyInCodeChest;
-    [Tooltip("Une bougie est placée dans cette zone (pièce fermée = endroit stratégique)")]
+    [Tooltip("PLUS UTILISÉ depuis le 07/12/2026 : 2 bougies au départ dans la maison, puis une nouvelle à chaque bougie utilisée")]
     public bool candleInside;
 
     [Header("Points d'apparition de cette zone")]

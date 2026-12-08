@@ -4,7 +4,7 @@ using UnityEngine;
 /// <summary>
 /// Rituel du miroir (consignes section 7). 1 rituel = brûler 1 photo de famille, 6 en tout.
 /// 1) poser la photo sur SON réceptacle (PhotoReceptacle) ;
-/// 2) allumette + bougie → bougie allumée (bruit très fort) ;
+/// 2) bougie allumée au feu de camp du jardin (bruit très fort), elle tient 2 min (CandleBurn) ;
 /// 3) bougie allumée sur la photo posée → elle brûle (bruit très fort), le réceptacle donne un morceau de miroir ;
 /// 4) les morceaux se posent sur le socle (MirrorPedestal) ; à 6, le miroir est complet et le joueur le prend ;
 /// 5) fin : montrer son reflet au vrai monstre (PlayerMirror) → victoire.
@@ -65,20 +65,18 @@ public class RitualManager : MonoBehaviour
         HUD.Objective($"Photos brûlées : {BooksBurned} / {booksToWin}   Miroir : {ShardsPlaced} / {booksToWin}{carried}");
     }
 
-    /// <summary>Allume une bougie de l'inventaire avec une allumette (les deux doivent y être).</summary>
-    public bool TryLightCandle(Inventory inv, GameObject who)
+    /// <summary>Allume au feu de camp une bougie de l'inventaire (plus d'allumettes depuis le 25/11/2026).</summary>
+    public bool LightCandleAtFire(Inventory inv, GameObject who)
     {
         int candle = inv.IndexOf(ItemType.Candle);
-        int match = inv.IndexOf(ItemType.Match);
-        if (candle < 0) { HUD.Message("Il te faut une bougie."); return false; }
-        if (match < 0) { HUD.Message("Il te faut une allumette."); return false; }
+        if (candle < 0) { HUD.Message("Il te faut une bougie à allumer."); return false; }
         if (litCandleItem == null) { Debug.LogError("RitualManager : 'Bougie allumée' non assignée.", this); return false; }
 
-        inv.SetAt(candle, litCandleItem);
-        inv.RemoveAt(match);
+        inv.SetAt(candle, litCandleItem);   // CandleBurn démarre ses 2 minutes
+        inv.Select(candle);
         SoundManager.Play(Sfx.FlashlightClick, who.transform.position, .8f, 10f, .3f);
         NoiseSystem.MakeNoise(who.transform.position, lightCandleNoise, who);
-        HUD.Message("La bougie s'allume... trouve une photo posée sur son réceptacle.", 3f);
+        HUD.Message("La bougie s'allume. Elle tiendra 2 minutes : vite, une photo posée sur son réceptacle.", 4f);
         return true;
     }
 
@@ -92,6 +90,7 @@ public class RitualManager : MonoBehaviour
         if (lit < 0) { HUD.Message("Il faut une bougie allumée pour brûler la photo."); return false; }
 
         inv.RemoveAt(lit);
+        if (SpawnManager.Instance != null) SpawnManager.Instance.OnCandleUsed();   // une nouvelle bougie apparaît ailleurs
         NoiseSystem.MakeNoise(receptacle.transform.position, burnBookNoise, who);
         SoundManager.Play(Sfx.AltarDeposit, receptacle.transform.position, 1f, 40f, 0f);
         receptacle.Burn(burnDuration, OnRitualDone);

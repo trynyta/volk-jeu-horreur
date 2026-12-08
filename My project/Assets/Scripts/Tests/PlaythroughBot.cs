@@ -537,16 +537,8 @@ public class PlaythroughBot : MonoBehaviour
                 if (rm.BooksBurned > before) { Milestone($"Rituel {rm.BooksBurned} accompli"); }
                 yield break;
             }
-            if (Has(ItemType.Candle) && Has(ItemType.Match))
-            {
-                int c = inv.IndexOf(ItemType.Candle);
-                yield return TapKey(Key.Digit1 + c);
-                yield return LeftClick();
-                Log(Has(ItemType.LitCandle) ? "Bougie allumée" : "!! La bougie ne s'allume pas");
-                yield break;
-            }
             if (!Has(ItemType.Candle)) { yield return FetchCandle(); yield break; }
-            yield return FetchMatch();
+            yield return LightAtCampfire();
             yield break;
         }
 
@@ -584,20 +576,14 @@ public class PlaythroughBot : MonoBehaviour
         yield return OpenNextZone(null);
     }
 
-    private IEnumerator FetchMatch()
+    // Bougie allumée au feu de camp du jardin (plus d'allumettes)
+    private IEnumerator LightAtCampfire()
     {
-        float t = GameTime;
-        PickupItem best = null; float bd = 9999f;
-        foreach (var p in FindObjectsByType<PickupItem>())
-            if (p.Data != null && p.Data.type == ItemType.Match) { float d = Near(p.gameObject); if (d < bd) { bd = d; best = p; } }
-        if (best == null || bd > 9000f)
-        {
-            Anomaly("Plus aucune allumette accessible sur la map !");
-            yield return OpenNextZone(null);
-            yield break;
-        }
-        Milestone("Première allumette");
-        yield return PickUp(best.gameObject, "Allumette");
+        var fire = Campfire.Instance;
+        if (fire == null) { Anomaly("Pas de feu de camp dans le jardin !"); yield break; }
+        yield return UseObject(fire.gameObject, ok => { });
+        if (Has(ItemType.LitCandle)) Milestone("Bougie allumée au feu de camp");
+        else Log("!! La bougie ne s'allume pas au feu de camp");
     }
 
     private IEnumerator FetchCandle()

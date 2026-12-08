@@ -432,8 +432,6 @@ MonoBehaviour:
   creakSound: {fileID: 0}
   openClip: {fileID: 0}
   lootTable:
-  - item: {fileID: 11400000, guid: 0321113980844ae4cb4a200d3b8f57cb, type: 2}
-    weight: 2
   - item: {fileID: 11400000, guid: 265e3c31f6a0caf45aa1b367ea3d53fd, type: 2}
     weight: 2
   - item: {fileID: 11400000, guid: 754da1d5e76d6c2489dad4b6f401ac1d, type: 2}

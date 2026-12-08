@@ -1,4 +1,4 @@
-> **Copie locale.** La référence est le doc en ligne (épinglé sur claude.ai) : https://claude.ai/artifact/HzMFhMidDt27FPfyhjyZc4. Synchronisé le 03/12/2026.
+> **Copie locale.** La référence est le doc en ligne (épinglé sur claude.ai) : https://claude.ai/artifact/HzMFhMidDt27FPfyhjyZc4. Synchronisé le 07/12/2026 (décisions du 03/12 et du 04/12 reprises).
 
 # Volk — dossier de consigne du jeu d'horreur (Unity)
 
@@ -22,7 +22,7 @@ Lore dans le décor (proposition, simple déco) : lettres de grand-mère, carnet
 
 ## 1. Consigne pour l'IA
 
-Tu dois créer un jeu d'horreur à la première personne, solo, sous **Unity (C#)**. Ce dossier est la référence unique : en cas de doute, tu suis ce dossier et tu ne rajoutes pas de mécanique non demandée.
+Tu dois créer un jeu d'horreur à la première personne, jouable seul ou en coop en ligne à 2 joueurs, sous **Unity (C#)**. Ce dossier est la référence unique : en cas de doute, tu suis ce dossier et tu ne rajoutes pas de mécanique non demandée.
 
 Règles de travail :
 
@@ -40,8 +40,8 @@ La nuit, le joueur apparaît dans le jardin d'une maison abandonnée et délabr�
 Boucle de jeu :
 
 1. Explorer, trouver des clés et des codes à 4 chiffres pour ouvrir de nouvelles zones.
-2. Ramasser des allumettes et des bougies.
-3. Poser une photo sur son réceptacle, allumer une bougie avec une allumette, puis brûler la photo = 1 rituel. Le réceptacle s'ouvre et donne un morceau de miroir.
+2. Ramasser des bougies et les allumer au feu de camp du jardin (plus d'allumettes, 25/11/2026).
+3. Poser une photo sur son réceptacle, allumer une bougie au feu de camp, puis brûler la photo = 1 rituel. Le réceptacle s'ouvre et donne un morceau de miroir.
 4. Après chaque rituel, une nouvelle photo (et son réceptacle) apparaît ailleurs et le monstre devient plus dangereux. Les 6 morceaux se placent sur le socle du miroir ; une fois complet, le joueur le prend et le montre au monstre pour le faire tomber.
 5. Survivre : se cacher, poser des pièges, utiliser les croix.
 
@@ -50,6 +50,8 @@ Victoire : miroir complet montré au monstre (puis tête arrachée, section 9). 
 ## 3. Map, zones et apparitions aléatoires
 
 **La map actuelle n'est qu'un essai provisoire (blockout Unity), elle sera perfectionnée plus tard.** L'ordre de déverrouillage ci-dessous et la pièce de chaque membre de la famille (section 7) seront à revoir avec la map définitive.
+
+Jardin (25/11/2026) : réduit d'au moins 75 %. Des barrières infranchissables empêchent de faire le tour de la maison. Le jardin n'est accessible que par **2 portes** de la maison, chacune menant à une partie différente ; les deux parties ne communiquent pas. Un **feu de camp toujours allumé** se trouve dans la partie la plus proche du départ.
 
 La map est grande : un jardin, une maison sur 2 étages et un sous-sol. Elle est découpée en **zones** (jardin, salon, cuisine, salle à manger, étage 1, étage 2, sous-sol...), chacune avec plusieurs points d'apparition.
 
@@ -62,7 +64,7 @@ Règles d'apparition (à respecter strictement) :
 - Pas plus de 1 photo dehors (jardin, abri) en même temps.
 - Le code d'une porte n'apparaît **jamais derrière cette même porte**.
 - Le joueur ne doit jamais être bloqué. Plus il ouvre la maison, plus les photos et réceptacles peuvent être loin.
-- Les bougies sont placées à des endroits stratégiques : pièces fermées à clé ou protégées par une énigme ou un code.
+- Bougies (décidé le 07/12/2026) : **2 au départ dans la maison**, puis une nouvelle apparaît ailleurs à chaque bougie utilisée ou éteinte (section 5). Plus de bougie placée dans les pièces fermées (les bougies citées dans l'ordre de déverrouillage ci-dessous ne sont plus posées).
 - Il doit vraiment y avoir des croix : 2 dès le départ, une chance à chaque zone ouverte, puis au fil de la partie (10 max). Elles brillent un peu pour qu'on les repère.
 
 Ouverture des zones : par clé ou par code à 4 chiffres. Certaines clés sont elles-mêmes derrière un code.
@@ -86,7 +88,7 @@ Parties variées : à chaque partie, la position des clés et des objets de ritu
 Vue à la première personne. Actions : marcher, courir, s'accroupir, sauter,interagir, se cacher dans une armoire ou sous un lit.
 
 - Inventaire : **2**** emplacements**. La lampe torche et les clés ne comptent pas dans ces 2 emplacements.
-- Lampe torche : item de base, impossible à lâcher. Autonomie illimitée : pas de batterie, pas de piles (décidé le 03/12/2026).
+- Lampe torche : item de base, impossible à lâcher. **Autonomie illimitée** : pas de batterie, pas de piles (décidé le 03/12/2026). Éclaire plus fort et plus loin.
 - Course illimitée, sans jauge d'endurance (décidé le 03/12/2026). La boisson énergisante donne seulement un boost de vitesse.
 - Chaque déplacement fait du bruit : accroupi<marche < course. Pas de sprint pour le joueur (réservé au monstre). Ouvrir certains objets et utiliser certains items fait aussi du bruit (voir section 10).
 
@@ -95,10 +97,9 @@ Vue à la première personne. Actions : marcher, courir, s'accroupir, sauter,int
 | Item | Effet | Notes |
 | --- | --- | --- |
 | Lampe torche | Éclaire | Item de base, autonomie illimitée, impossible à lâcher, hors inventaire |
-| Clé | Ouvre une porte précise | Hors inventaire |
-| Allumette | Allume une bougie | Nécessaire aux rituels |
-| Bougie | Brûle une photo une fois allumée | Placée dans des pièces verrouillées |
-| Boisson énergisante | Fait courir plus vite | ajoute un boost de vitesse 20% pendant 10s |
+| Clé | Ouvre une porte précise | Hors inventaire. Modèle Blender (plus de cube). Posée **sur un meuble** ; plus tard rangée dans un meuble (tiroir, armoire, commode), animations faites par l'auteur |
+| Bougie | S'allume au feu de camp, brûle une photo | Allumée : s'éteint après 2 min (flamme qui faiblit et vacille les 15 dernières s), une bougie éteinte est perdue. 2 au départ dans la maison ; à chaque bougie utilisée (photo brûlée ou éteinte), une nouvelle apparaît ailleurs, comme les photos |
+| Boisson énergisante | Ajoute un boost de vitesse 20 % pendant 10 s | |
 | Piège à loup | Posé au sol, ralentit le monstre  | Si le joueur marche dessus : bloqué, 5 s pour le réouvrir |
 | Mine explosive | Posée au sol, étourdit le monstre étourdit le monstre avec une explosion | Si le joueur marche dessus : plus de course pendant 20 s |
 | Croix | Le joueur l'utilise pour étourdir le monstre | Brûle après 1 utilisation. Apparaît au hasard, en nombre suffisant |
@@ -106,7 +107,8 @@ Vue à la première personne. Actions : marcher, courir, s'accroupir, sauter,int
 Ajouts du rituel miroir (24/11/2026) :
 
 - **Photo de famille** : se pose sur son réceptacle puis se brûle. 6 en tout (grand-mère, grand-père, mère, père, 2 petites filles), chacune dans la pièce de la personne. Prend 1 emplacement.
-- **Morceau de miroir** : donné par un réceptacle ouvert, se pose sur le socle. 6 en tout. Proposition : hors inventaire (comme les clés), compteur à l'écran. À confirmer.
+- **Morceau de miroir** : donné par un réceptacle ouvert, se pose sur le socle. 6 en tout, hors inventaire. **Aucun compteur permanent** (25/11/2026) : la progression (1/6, 2/6…) s'affiche quelques secondes quand le joueur brûle une photo et récupère un morceau, puis disparaît en fondu.
+- Allumettes : **supprimées** (25/11/2026), objet, ramassage et affichage.
 - **Lampe UV** : révèle des secrets invisibles : tags sur les murs, dessins effrayants (loup, enfant), taches de sang, traces. Décor et ambiance uniquement pour l'instant (pas d'indice de jeu). Proposition : objet à trouver dans la maison, hors inventaire, touche U, autonomie illimitée ; secrets placés au hasard dans toutes les zones, même fermées. À confirmer.
 
 Pièges, mines et croix perdent en efficacité à chaque rituel accompli (tableau en section 8). Ils restent toujours un peu efficaces, jamais à zéro.
@@ -131,7 +133,7 @@ Déroulé d'un rituel :
 
 1. Trouver la photo d'un membre de la famille. Les 6 membres : grand-mère, grand-père, mère, père et 2 petites filles. Chaque photo se trouve dans la pièce de la personne (la photo de la grand-mère est dans la chambre de la grand-mère, etc.).
 2. La poser sur **son** réceptacle (6 réceptacles, un par photo). Une mauvaise photo est refusée.
-3. Trouver une bougie, l'allumer avec une allumette.
+3. Trouver une bougie, l'allumer au feu de camp du jardin (elle tient 2 min).
 4. Utiliser la bougie allumée sur la photo posée : elle brûle (bruit très fort). Le réceptacle s'ouvre et donne **un morceau de miroir**.
 
 Le miroir :
@@ -148,7 +150,7 @@ Apparition :
 - Les réceptacles sont dans la maison (pas dehors), placement à définir (proposition : au hasard dans une zone ouverte, ou fixe dans la pièce de la personne).
 - Le joueur ne doit jamais connaître tous les emplacements à l'avance.
 
-Le premier rituel accompli (première photo brûlée) fait apparaître le monstre (section 8).
+Le monstre est présent dès le début de la partie (section 8, 25/11/2026).
 
 Essai en cours (25/11/2026, sûrement à changer avec la map définitive) : chaque photo est dans la **chambre** de la personne. Grands-parents → chambre 1, parents → chambre 2, les 2 petites filles → chambre d'enfant (étage 2). Chambre 3 libre. Le réceptacle est dans la même chambre. Conséquence : aucune photo n'est disponible au départ (les chambres sont à l'étage), il faut d'abord ouvrir l'étage 1.
 
@@ -158,14 +160,17 @@ Côté code (24/11/2026) : l'ancien système livres est encore en place dans Uni
 
 ## 8. Monstre et clones
 
-Le monstre apparaît **uniquement quand le premier ****rituel est accompli (première photo brûlée)**. Avant, il n'est pas dans la maison. Il est calme au début mais peut déjà attraper le joueur.
+Changé le 25/11/2026 : le monstre apparaît **dès le début de la partie** et est présent en permanence. Il est **inoffensif** mais doit inquiéter (changé le 25/11/2026, soir) : au début il **passe en courant devant le joueur** puis s'éloigne et « fait sa vie » ; il ne reste jamais près de lui (il s'enfuit si le joueur s'approche). Il court plus souvent qu'il ne marche, repasse parfois en travers du champ de vision et s'arrête de temps en temps au loin pour fixer le joueur, sans jamais l'attaquer. Si le joueur reste à moins de **2 m** de lui pendant plus de **3 s**, il déclenche un **screamer violent**. Ses bruits de grincement forts sont supprimés. (Interprétation appliquée, à confirmer : inoffensif tant qu'aucune photo n'est brûlée ; ensuite, règles de chasse ci-dessous.)
+
+Ancienne règle (remplacée) : il apparaissait au premier rituel.
 
 Début beaucoup plus faible (décidé le 24/11/2026, valeurs réglables) :
 
 - Il apparaît **dans la maison** (jamais au jardin ni dans l'abri), à plus de 20 m du joueur.
 - Réveil de 25 s après son apparition : il erre, n'entend pas le rituel et ne poursuit pas, sauf si le joueur est tout près.
 - Quand il voit le joueur, il ne le poursuit pas forcément : 25 % de chance au rituel 1, 45 % au 2, 70 % au 3, 90 % au 4, 100 % au 5. S'il ne le poursuit pas, il ne retente pas avant 6 s. Tout près, il attrape toujours.
-- Ses pas sont lourds et s'entendent jusqu'à 35 m : on sait où il est.
+- Ses pas sont lourds et s'entendent jusqu'à 35 m : on sait où il est. (07/12/2026 : pas plus discrets, audibles jusqu'à 15 m environ.)
+- Détection (07/12/2026) : ouïe et vue à **35 %** au premier niveau, puis **x1,3 par rituel** (35 %, 46 %, 59 %, 77 %), et bien plus forte au dernier rituel (180 %).
 
 Déplacements : marche, court, sprinte, au sol, sur les murs et au plafond. Il est attiré par le bruit : course, ouverture de coffre, ouverture de porte et rituels l'attirent vers le joueur (section 10). Un joueur caché (armoire ou lit) est en sécurité, mais pas longtemps : s'il reste caché plus de **1 minute** d'affilée, le monstre le trouve et l'attrape (mort, section 9). Le chrono repart à zéro quand il sort de la cachette avec un cooldown de 10s
 
@@ -204,7 +209,7 @@ La croix, les pièges et les mines étourdissent toujours un peu, même au livre
 Les clones, cœur du jeu : repérer le vrai loup.
 
 - Lumière : dans une pièce éclairée (interrupteur allumé) et dans le faisceau de la lampe torche, le vrai loup projette une ombre nette. Les clones aucune.
-- Miroirs : des miroirs dans la maison (salon, salle à manger, chambres 1 et 2, salle de bain, chambre d'enfant). Le vrai loup s'y reflète, les clones non.
+- Miroirs : assez de miroirs dans la maison pour tromper le joueur régulièrement (salon, salle à manger, chambres 1 et 2, salle de bain, chambre d'enfant, entrée, couloirs, cuisine…). Le vrai loup s'y reflète, les clones non.
 - Dilemme : allumer une pièce aide à repérer le vrai loup, mais le clic de l'interrupteur s'entend de près.
 
 Humeur du monstre, tirée au hasard en début de partie (valeurs = propositions, réglables) :
@@ -246,13 +251,19 @@ Le son est une mécanique de jeu : le monstre est attiré par le bruit. Quand le
 | Ouvrir un coffre, une porte, une armoire | Moyen | À distance moyenne |
 | Rituel (allumer la bougie, brûler la photo) | Très fort | De très loin |
 
-Ambiance : nuit, lampe torche comme source de lumière principale, télé allumée qui grésille, maison silencieuse et oppressante. Le monstre a ses propres sons (pas au mur et au plafond, respiration). Les clones ont les mêmes sons que le monstre.
+Sons (25/11/2026) : plus de bruit de fond en boucle façon vague. Dehors, cris de corbeaux à faible volume, à intervalles irréguliers (20 à 60 s) et de directions différentes.
+
+Ambiance : nuit, lampe torche comme source de lumière principale, télé allumée qui grésille, maison silencieuse et oppressante. Le monstre a ses propres sons. Les clones ont les mêmes sons que le monstre.
+
+Sons du monstre (07/12/2026) : plus de souffle ni de murmure en boucle. Seulement ses **pas**, à faible volume, et des **rugissements** quand il est énervé (il repère quelque chose, il poursuit).
+
+Télé (07/12/2026) : grésillement beaucoup plus faible, audible seulement tout près, jamais depuis le sous-sol ou l'étage.
 
 Signaux de danger (valeurs = propositions, réglables) :
 
-- Approche (vrai loup à moins de 15 m) : respiration de plus en plus proche, lumières de la pièce qui faiblissent et clignotent, télé qui grésille plus fort, lampe torche qui vacille. Plus il est près, plus c'est fort.
+- Approche (vrai loup à moins de 15 m) : lumières de la pièce qui faiblissent et clignotent, télé qui grésille plus fort, lampe torche qui vacille. Plus il est près, plus c'est fort.
 - Poursuite (le loup a repéré le joueur et le chasse) : musique de poursuite, battements de cœur, bords de l'écran sombres qui pulsent, léger tremblement de caméra. S'arrête quand il perd la trace.
-- Les clones ont les mêmes sons (respiration, pas), mais ne font ni faiblir les lumières ni vaciller la lampe : indice discret pour les reconnaître.
+- Les clones ont les mêmes sons (pas), mais ne font ni faiblir les lumières ni vaciller la lampe : indice discret pour les reconnaître.
 
 ## 10 bis. Direction artistique
 
@@ -271,7 +282,14 @@ Inspire-toi du style graphique de l'image de référence ci-dessous, mais en ver
 - Couleurs plus ternes et délavées, poussière et toiles d'araignée partout.
 - Planchers et carrelages cassés, meubles renversés ou abîmés, vitres fendues ou condamnées par des planches.
 - Ajoute des lumières dans la maison (vieilles lampes, ampoules nues, appliques), assez faibles mais qui laissent la pièce légèrement visible, même sans lampe torche. Le joueur devine les formes et les meubles, mais a besoin de la lampe torche pour voir les détails, les objets et les codes. S'y ajoutent la lampe torche, les bougies et la télé qui grésille.
+- Lumière des pièces renforcée (25/11/2026) : on doit y voir un minimum. Encore +15 % le 07/12/2026 (toutes les lumières sauf la lampe torche).
+- Meubles (07/12/2026) : tous dans le bon sens (face à la pièce), collés au mur sans espace, aucun mur invisible. Les petits objets au sol (livres, bibelots, moins de 35 cm) se franchissent. Salon épuré : canapé, table basse, télé, objets accrochés aux murs et objets de jeu seulement.
+- Grain de caméra (07/12/2026) : style « caméscope », grain moyen bien visible et coins sombres (choisi parmi 4 propositions).
+- Objets Blender : mis à l'échelle réelle de l'environnement dans Unity.
+- Police des écrits du monde (tags muraux, lettres trouvées) : style « sang qui coule », rouge irrégulier qui dégouline (Nosifer, libre de droits, sauf si l'auteur fournit le .ttf d'Homicide Effect). La police du tutoriel ne change pas.
 - Système d'interrupteurs : chaque pièce a un interrupteur mural qui allume ou éteint ses lumières faibles. Le joueur interagit avec pour basculer. La maison est sombre de base : lumières éteintes au départ, il faut trouver les interrupteurs (petit voyant lumineux) pour mieux y voir. Un interrupteur fait un petit clic audible par le monstre de près.
+- Fusible (25/11/2026) : la boîte à fusible est au **sous-sol** (cube provisoire, modèle Blender à faire par l'auteur). Quand **5 lumières** sont allumées en même temps, le fusible saute : tout s'éteint et les interrupteurs ne marchent plus tant que le joueur n'est pas allé réarmer le fusible. Le fusible ne s'active que lorsqu'il a sauté.
+- Aménagement (25/11/2026) : pièces cohérentes (cuisine bien remplie, chambres avec des vides possibles et des jouets), passages toujours libres, tous les modèles Blender du décor utilisés, cubes pour ce qui manque. Tableaux effrayants et tapisseries terrifiantes aux murs, beaucoup de tags écrits comme par un enfant (grandes lettres espacées, mal formées). Lumières réalistes (luminaire, lumière renvoyée, halo, ombres douces).
 
 Image de référence :
 
@@ -300,12 +318,5 @@ Questions encore ouvertes à trancher avec l'auteur :
 Décisions à venir :
 
 - Rituel miroir : lampe UV (où la trouve-t-on ? proposition : objet à trouver, hors inventaire, touche U, autonomie illimitée) ; morceaux de miroir hors inventaire ou 1 emplacement chacun ? ; reflet (distance, durée, animation de chute, clic droit pour lever le miroir ?) ; quelle pièce pour chaque membre (à décider avec la map définitive, la map actuelle étant un essai, puis à faire correspondre à l'ordre de déverrouillage, sinon une photo serait derrière une porte fermée trop tôt), où sont les réceptacles, lieu du socle. Étapes à ajouter en section 11 : 5 bis lampe UV et secrets, 5 ter fin par le reflet ; la victoire de l'étape 9 est à rebrancher sur le reflet.
-- Coop en réseau : plus tard, après une version solo finie.
+- Coop en ligne à 2 joueurs (décidé le 04/12/2026), développée dès maintenant ; le solo reste jouable. Joueur attrapé : à terre, relevable par son coéquipier avant un délai (à régler) ; les 2 à terre = partie perdue. Les 2 joueurs peuvent porter et brûler les photos. Connexion par code de partie (Unity Relay). Fait : voir l'autre joueur et sa lampe ; joueur à terre relevé par le coéquipier (E maintenu 3 s, à moins de 1,8 m ; délai 30 s, à régler ; ajouté le 07/12/2026, pas encore testé à 2). À faire : portes, objets, rituel, monstre.
 - Valeurs des humeurs et des signaux de danger, à régler en test.
-
-## Changements demandés le 04/12/2026 (copie locale, doc en ligne pas encore mis à jour)
-
-- Joueur 30 % plus petit ; objets à ramasser jusqu'à 3,5 fois plus gros.
-- Une seule clé dehors (clé de l'abri), sur le capot de la voiture ; les autres clés dans la maison.
-- Poursuite : plus de bords d'écran rouges, battements de cœur à la place.
-- Jardin : réduction de 30 % essayée puis annulée (taille d'origine). Lumières de la maison 3 fois plus puissantes.

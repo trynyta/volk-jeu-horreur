@@ -235,7 +235,7 @@ public class MonsterSurfaceCrawler : MonoBehaviour
 
     private void UpdateWaiting()
     {
-        if (monster.Suspended || monster.State != MonsterState.Patrol) return;
+        if (monster.Suspended || monster.IsHuntingHidden || monster.State != MonsterState.Patrol) return;
         timer -= Time.deltaTime;
         if (timer > 0f) return;
 
@@ -386,13 +386,13 @@ public class MonsterSurfaceCrawler : MonoBehaviour
 
         // Il s'est fait distraire (bruit, joueur vu) : on abandonne.
         bool badPath = !agent.pathPending && agent.pathStatus != NavMeshPathStatus.PathComplete;
-        if (monster.State != MonsterState.Patrol || monster.Suspended || approachTime > 15f || badPath)
+        if (monster.State != MonsterState.Patrol || monster.Suspended || monster.IsHuntingHidden || approachTime > 15f || badPath)
         {
             Log($"approche annulée (état {monster.State}, {approachTime:F1} s, chemin {agent.pathStatus})");
             monster.HoldPatrol = false;
             phase = Phase.Waiting;
             timer = Random.Range(delayRange.x, delayRange.y) * 0.5f;
-            if (monster.State == MonsterState.Patrol && !monster.Suspended) monster.ResumePatrol();
+            if (monster.State == MonsterState.Patrol && !monster.Suspended && !monster.IsHuntingHidden) monster.ResumePatrol();
             return;
         }
 

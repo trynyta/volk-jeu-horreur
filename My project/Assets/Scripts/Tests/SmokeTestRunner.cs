@@ -189,9 +189,9 @@ public class SmokeTestRunner : MonoBehaviour
     private static float Remap(float v, float h) => Mathf.Abs(v) <= h ? v : Mathf.Sign(v) * (h + (Mathf.Abs(v) - h) * (NouveauJardin - h) / (AncienJardin - h));
     private static Vector3 G(Vector3 v) => new Vector3(Remap(v.x, 11f), v.y, Remap(v.z, 8f));
 
+    // Position dans la map actuelle. Les anciennes coordonnées du jardin passent par G() AVANT l'appel (une seule conversion).
     private void Teleport(Vector3 pos, float yaw, float pitchDeg = 0f)
     {
-        pos = G(pos);
         cc.enabled = false;
         player.transform.SetPositionAndRotation(pos, Quaternion.Euler(0, yaw, 0));
         cc.enabled = true;
@@ -230,7 +230,9 @@ public class SmokeTestRunner : MonoBehaviour
     }
 
     // Trouve une place libre à ~1,3 m d'un objet d'où on le voit, s'y place et le vise
-    private bool AimAtObject(GameObject go)
+    private int lastAimIndex;
+
+    private bool AimAtObject(GameObject go, int start = 0)
     {
         var col = go.GetComponentInChildren<Collider>();
         Vector3 target = col != null ? col.bounds.center : go.transform.position;
@@ -240,8 +242,9 @@ public class SmokeTestRunner : MonoBehaviour
         foreach (var h in Physics.RaycastAll(target + Vector3.up * .3f, Vector3.down, 4f, ~0, QueryTriggerInteraction.Ignore))
             if (!h.collider.transform.IsChildOf(go.transform) && h.point.y < target.y && h.point.y > bestY) { bestY = h.point.y; }
         if (bestY > float.MinValue) floorY = bestY;
-        for (int i = 0; i < 16; i++)
+        for (int i = start; i < 16; i++)
         {
+            lastAimIndex = i;
             float a = i * 22.5f * Mathf.Deg2Rad;
             Vector3 from = new Vector3(target.x + Mathf.Sin(a) * 1.3f, floorY + .05f, target.z + Mathf.Cos(a) * 1.3f);
             if (Physics.CheckCapsule(from + Vector3.up * .45f, from + Vector3.up * 1.5f, .3f, ~0, QueryTriggerInteraction.Ignore)) continue;
@@ -367,7 +370,7 @@ public class SmokeTestRunner : MonoBehaviour
         noiseMax = 0f; door.Toggle(); yield return .2f;
         Check("Ouvrir / fermer une porte : bruit moyen", noiseMax >= 6f && noiseMax <= 10f, $"(rayon {noiseMax:F0} m)");
         var chest = Instantiate(refs.chestPrefab, G(new Vector3(-30f, 0f, -36f)), Quaternion.identity).GetComponent<Chest>();
-        chest.Configure(refs.Item("Allumette"), ChestTrap.None, false);
+        chest.Configure(refs.Item("BoissonEndurance"), ChestTrap.None, false);
         yield return null;
         noiseMax = 0f; chest.Interact(player); yield return .2f;
         Check("Ouvrir un coffre : bruit moyen", noiseMax >= 6f && noiseMax <= 12f, $"(rayon {noiseMax:F0} m)");
@@ -476,8 +479,13 @@ public class SmokeTestRunner : MonoBehaviour
         NoiseSystem.MakeNoise(noiseAt, 3f, player);
         yield return .2f;
         Check("Petit bruit lointain : pas entendu", monster.State != MonsterState.Investigate, $"(état {monster.State})");
+        // Gros bruit à 18 m : au niveau 3, un bruit de rituel (40 m × ouïe .59) porte à 23,6 m, quelle que soit l'humeur
+        Vector3 near = noiseAt + Flat(monster.transform.position - noiseAt).normalized * 18f;
+        if (UnityEngine.AI.NavMesh.SamplePosition(near, out var nh, 4f, UnityEngine.AI.NavMesh.AllAreas)) agent.Warp(nh.position);
+        yield return .2f;
         float d0 = Vector3.Distance(monster.transform.position, noiseAt);
         NoiseSystem.MakeNoise(noiseAt, 40f, player);
+        Teleport(G(new Vector3(25f, .05f, -33f)), 90f); // le joueur s'éloigne : il va au bruit sans le voir ni l'attraper
         yield return .2f;
         Check("Gros bruit (rituel) : il va voir", monster.State == MonsterState.Investigate, $"(état {monster.State})");
         yield return 4f;
@@ -573,7 +581,7 @@ public class SmokeTestRunner : MonoBehaviour
 
     private IEnumerator ProgressionTests()
     {
-        Section("Étape 8 — Progression par livre (ScriptableObject)");
+        Section("Étape 8 — Progression par rituel (ScriptableObject)");
         var prog = MonsterProgression.Active;
         Check("Table chargée depuis un ScriptableObject", prog != null);
         if (prog == null) yield break;
@@ -593,7 +601,7 @@ public class SmokeTestRunner : MonoBehaviour
         Check("Piège à loup : -50 %", Mathf.Approximately(prog.trapSlowFactor, .5f));
         Check("Niveau 1 : poursuit rarement quand il voit, niveau 5 toujours",
               prog.Get(1).chaseOnSightChance <= .3f && Mathf.Approximately(prog.Get(5).chaseOnSightChance, 1f));
-        Check("Niveau appliqué au monstre après 5 livres = niveau 5", RitualManager.Instance != null && RitualManager.Instance.BooksBurned == 5
+        Check("Niveau appliqué au monstre après 5 rituels = niveau 5", RitualManager.Instance != null && RitualManager.Instance.BooksBurned == 5
               && Mathf.Approximately(appliedChaseSpeed, 4.4f * 1.6f * MonsterProgression.MoodSpeed), $"(vitesse poursuite {appliedChaseSpeed:F2})");
         Check("Croix : toujours un peu efficace au niveau 5", prog.Get(5).crossStun > 0f && prog.Get(5).mineStunAndTrapSlow > 0f);
     }
@@ -666,14 +674,17 @@ public class SmokeTestRunner : MonoBehaviour
         Check("Monstre proche : proximité forte", DangerSense.Proximity01(cam.position) > .7f, $"({DangerSense.Proximity01(cam.position):F2})");
         Check("Monstre proche : les lumières faiblissent", minLight < .6f, $"(x{minLight:F2})");
         Check("Monstre proche : la lampe vacille", lampFlicker);
-        Check("Monstre proche : respiration proche", signals.CloseBreathVolume > .05f, $"(volume {signals.CloseBreathVolume:F2})");
+        Check("Monstre proche : plus de respiration (07/12/2026)", signals.CloseBreathVolume < .01f);
         var tv = FindAnyObjectByType<TvStatic>();
-        Check("Monstre proche : la télé grésille plus fort", tv != null && tv.Danger > 0f && tv.Hiss.volume > .36f, tv != null ? $"(danger {tv.Danger:F2}, volume {tv.Hiss.volume:F2})" : "");
+        Check("Monstre proche : la télé grésille plus fort", tv != null && tv.Danger > 0f && tv.Hiss.volume > .1f, tv != null ? $"(danger {tv.Danger:F2}, volume {tv.Hiss.volume:F2})" : "");
 
-        // Poursuite : musique, bords qui pulsent
+        // Poursuite : musique, bords qui pulsent, rugissement
+        var mAudio = monster.GetComponent<MonsterAudio>();
+        int roars0 = mAudio != null ? mAudio.Rugissements : 0;
         monster.ForceChase();
         monster.Suspended = true;
         yield return 1.5f;
+        Check("Poursuite : le monstre rugit (07/12/2026)", mAudio != null && mAudio.Rugissements > roars0, mAudio != null ? $"({mAudio.Rugissements - roars0})" : "(pas de MonsterAudio)");
         Check("Poursuite : signaux actifs", signals.ChaseActive);
         Check("Poursuite : musique de poursuite", signals.ChaseMusicVolume > .2f, $"(volume {signals.ChaseMusicVolume:F2})");
 
@@ -942,14 +953,28 @@ public class SmokeTestRunner : MonoBehaviour
         Check("Pas trouvé avant 1 minute", !monster.IsHuntingHidden && (GameManager.Instance == null || !GameManager.Instance.IsGameOver), $"({hiding.HiddenTime:F0} s)");
         yield return 17f;
         Check("Après 1 minute, le monstre vient le chercher", monster.IsHuntingHidden || (GameManager.Instance != null && GameManager.Instance.IsGameOver));
+        // Pire cas : il part du 2e étage et doit descendre les deux escaliers en épingle (avant : il ratait le virage et tournait en rond)
+        if (monster.IsHuntingHidden && UnityEngine.AI.NavMesh.SamplePosition(new Vector3(1.7f, 6.1f, -2.2f), out var haut, 2f, UnityEngine.AI.NavMesh.AllAreas))
+            agent.Warp(haut.position);
         bool caught = false;
+        var trace = new StringBuilder();
         for (float t = 0; t < 40f; t += .5f)
         {
             if (GameManager.Instance != null && GameManager.Instance.IsGameOver) { caught = true; break; }
+            if (Mathf.Approximately(t % 4f, 0f))
+            {
+                Vector3 p = monster.transform.position, d = agent.hasPath ? agent.steeringTarget : p;
+                trace.Append($" t{t:F0}:({p.x:F1},{p.y:F1},{p.z:F1})→({d.x:F1},{d.z:F1})");
+            }
             yield return .5f;
         }
         Time.timeScale = 1f;
-        Check("Caché > 1 min = attrapé", caught);
+        Check("Caché > 1 min = attrapé", caught, caught ? "" :
+              $"(monstre à {Vector3.Distance(monster.transform.position, armoire.transform.position):F1} m de l'armoire, état {monster.State}, " +
+              $"chemin {agent.pathStatus}, vitesse {agent.velocity.magnitude:F1}, position {monster.transform.position}, " +
+              $"chasse cachette {monster.IsHuntingHidden}, étourdi {monster.IsStunned}, suspendu {monster.Suspended}, " +
+              $"escalade {(monster.GetComponent<MonsterSurfaceCrawler>()?.IsBusy ?? false)}, caché {PlayerHiding.IsHidden}, " +
+              $"armoire {armoire.transform.position}, trajet{trace})");
         if (caught)
         {
             int before = menuReturns;
@@ -972,28 +997,52 @@ public class SmokeTestRunner : MonoBehaviour
 
     private IEnumerator VictoryTests()
     {
-        Section("Étape 9 — Victoire");
+        Section("Étape 9 — Victoire (rituel du miroir)");
         var rm = RitualManager.Instance;
         var gm = GameManager.Instance;
-        Book last = null;
-        foreach (var b in FindObjectsByType<Book>()) if (!b.IsBurning) { last = b; break; }
-        Check("Le 6e livre est là", last != null);
-        if (last == null || rm == null || gm == null) yield break;
+        var sm = SpawnManager.Instance;
+        if (rm == null || gm == null || sm == null || monster == null) { Fail("Victoire : rituel, partie ou monstre absent"); yield break; }
         lamp.SetOn(true);
         for (int i = 0; i < inv.SlotCount; i++) inv.RemoveAt(i);
         inv.SetAt(0, refs.Item("BougieAllumee"));
-        if (AimAtObject(last.gameObject)) { yield return null; yield return null; yield return Press(Key.E); }
-        else { Fail("Viser le 6e livre"); last.Interact(player); }
-        yield return rm.BurnDuration + .5f;
-        Check("6e livre brûlé → victoire", rm.AllBurned && gm.IsVictory && !gm.IsGameOver);
+
+        // 6e rituel : la dernière photo brûle, mais la victoire ne vient que du reflet
+        yield return OneRitual(6, rm, sm, false);
+        Check("6 photos brûlées : pas encore la victoire (il faut le reflet)", rm.AllBurned && !gm.IsVictory && !gm.IsGameOver);
+        Check("Miroir complet sur le socle (6 / 6)", rm.MirrorComplete, $"({rm.ShardsPlaced} / {rm.ShardsToComplete})");
+        yield return UseObj(sm.Pedestal != null ? sm.Pedestal.gameObject : null, "le socle du miroir");
+        Check("E sur le socle : le joueur prend le miroir", rm.HasMirror && player.GetComponent<PlayerMirror>() != null);
+
+        // Le vrai monstre devant le joueur, dans le salon, immobile
+        Vector3 stand = G(new Vector3(-6f, .05f, -3f)), monsterSpot = G(new Vector3(-2.5f, 0f, -3f));
+        var agent = monster.GetComponent<UnityEngine.AI.NavMeshAgent>();
+        monster.gameObject.SetActive(true);
+        agent.Warp(monsterSpot);
+        monster.ResumePatrol();
+        monster.Suspended = true;
+        yield return .3f;
+        // Clic droit maintenu : miroir levé face à lui. Le joueur garde le monstre en vue (il peut encore glisser un peu).
+        InputSystem.QueueStateEvent(Mouse.current, new MouseState().WithButton(MouseButton.Right, true));
+        for (float t = 0; t < 4f && !gm.IsVictory; t += .1f)
+        {
+            if (Vector3.Distance(Flat(monster.transform.position), Flat(monsterSpot)) > .5f && agent.enabled) agent.Warp(monsterSpot);
+            AimAt(monster.HeadPosition, stand);
+            yield return .1f;
+        }
+        InputSystem.QueueStateEvent(Mouse.current, new MouseState());
+        yield return .5f;
+        Check("Clic droit : il voit son reflet → victoire", gm.IsVictory && !gm.IsGameOver,
+              $"(distance {Vector3.Distance(cam.position, monster.HeadPosition):F1} m)");
+        monster.Suspended = false;
+        if (!gm.IsVictory) yield break;
+        yield return 1f;
 
         int playing = 0;
         foreach (var s in FindObjectsByType<AudioSource>()) if (s.enabled && s.isPlaying) playing++;
         Check("Silence total (plus aucun son d'ambiance ni du monstre)", playing == 0, $"({playing} sons)");
-        var agent = monster.GetComponent<UnityEngine.AI.NavMeshAgent>();
         Check("Le monstre est au sol, immobile", monster.gameObject.activeSelf && monster.IsDead && !agent.enabled);
         Vector3 mp = monster.transform.position;
-        Check("Quelque part dans la maison", Mathf.Abs(mp.x) < 10.2f && Mathf.Abs(mp.z) < 7.2f, $"({mp})");
+        Check("Il tombe là où il a vu son reflet (dans la maison)", Mathf.Abs(mp.x) < 10.2f && Mathf.Abs(mp.z) < 7.2f, $"({mp})");
         Check("Plus aucun clone", MonsterClone.All.Count == 0);
         Check("Le joueur peut encore bouger", pc.CanMove);
 
@@ -1008,14 +1057,136 @@ public class SmokeTestRunner : MonoBehaviour
         Check("Fin de partie puis retour au menu", menuReturns > before);
     }
 
-    // ------------------------------------------------------------------ Étape 5
+    // ------------------------------------------------------------------ Étape 5 : rituel du miroir
 
     private float noiseMax;
     private void OnNoise(NoiseEvent e) => noiseMax = Mathf.Max(noiseMax, e.Radius);
 
+    /// <summary>Une photo pas encore ramassée, dans le monde.</summary>
+    private static PickupItem NextPhoto()
+    {
+        foreach (var p in FindObjectsByType<PickupItem>())
+            if (p.Data != null && p.Data.type == ItemType.Photo) return p;
+        return null;
+    }
+
+    private static PhotoReceptacle ReceptacleOf(FamilyMember m)
+    {
+        foreach (var r in FindObjectsByType<PhotoReceptacle>()) if (r.Member == m) return r;
+        return null;
+    }
+
+    private int FreeSlot()
+    {
+        for (int i = 0; i < inv.SlotCount; i++) if (inv.GetItem(i) == null) return i;
+        return 0;
+    }
+
+    /// <summary>Se place devant l'objet, le vise et appuie sur E (sinon interaction directe, signalée en échec).</summary>
+    private IEnumerator UseObj(GameObject go, string what)
+    {
+        if (go == null) { Fail($"{what} : introuvable"); yield break; }
+        // Le point de visée doit tomber sur CET objet (pas sur un réceptacle voisin) : sinon on essaie un autre angle
+        var wanted = go.GetComponentInParent<IInteractable>() ?? go.GetComponentInChildren<IInteractable>();
+        bool aimed = false;
+        for (int start = 0; start < 16 && AimAtObject(go, start); start = lastAimIndex + 1)
+        {
+            yield return null; yield return null;
+            if (ReferenceEquals(interactor.Target, wanted)) { aimed = true; break; }
+        }
+        if (aimed) yield return Press(Key.E);
+        else
+        {
+            Fail($"Viser {what} (bloqué ou caché)", go.transform.position.ToString());
+            var it = go.GetComponentInParent<IInteractable>();
+            if (it != null) it.Interact(player);
+        }
+        yield return .2f;
+    }
+
+    /// <summary>
+    /// Un rituel complet : ramasser une photo, la poser sur SON réceptacle, la brûler avec la bougie allumée,
+    /// prendre le morceau de miroir, le poser sur le socle. 'details' ajoute les vérifications du 1er et du 2e rituel.
+    /// </summary>
+    private IEnumerator OneRitual(int n, RitualManager rm, SpawnManager sm, bool details)
+    {
+        var photo = NextPhoto();
+        if (photo == null) { Fail($"Rituel {n} : aucune photo disponible"); yield break; }
+        FamilyMember member = photo.Data.member;
+        var rec = ReceptacleOf(member);
+        if (rec == null) { Fail($"Rituel {n} : pas de réceptacle pour la photo {FamilyPhoto.Of(member)}"); yield break; }
+
+        int slotsBefore = Count();
+        yield return PickUpObj(photo.gameObject, $"photo {FamilyPhoto.Of(member)}", true);
+        Check($"Rituel {n} : la photo prend 1 emplacement", PhotoReceptacle.FindPhoto(inv, member) >= 0 && Count() == slotsBefore + 1);
+
+        if (details && n == 1)
+        {
+            PhotoReceptacle other = null;
+            foreach (var r in FindObjectsByType<PhotoReceptacle>()) if (r.Member != member && r.NeedsPhoto) { other = r; break; }
+            if (other != null)
+            {
+                yield return UseObj(other.gameObject, "un autre réceptacle");
+                Check("Mauvais réceptacle : la photo est refusée", other.NeedsPhoto && PhotoReceptacle.FindPhoto(inv, member) >= 0);
+            }
+            else Fail("Mauvais réceptacle : aucun autre réceptacle pour tester");
+        }
+
+        yield return UseObj(rec.gameObject, $"le réceptacle {FamilyPhoto.Of(member)}");
+        Check($"Rituel {n} : photo posée sur son réceptacle", rec.HasPhoto && PhotoReceptacle.FindPhoto(inv, member) < 0);
+
+        if (details && n == 2)
+        {
+            int lc = inv.IndexOf(ItemType.LitCandle);
+            if (lc >= 0) inv.RemoveAt(lc);
+            yield return UseObj(rec.gameObject, "la photo posée");
+            Check("Sans bougie allumée : la photo ne brûle pas", rec.HasPhoto && rm.BooksBurned == 1);
+        }
+        if (inv.IndexOf(ItemType.LitCandle) < 0) inv.SetAt(FreeSlot(), refs.Item("BougieAllumee")); // rituels suivants : bougie fournie
+
+        int before = rm.BooksBurned, spawned = sm.PhotosSpawned, candlesBefore = 0;
+        foreach (var r in sm.Records) if (r.what == "bougie") candlesBefore++;
+        noiseMax = 0;
+        if (details && n == 1) Check("Monstre absent avant le 1er rituel", Monster.All.Count == 0);
+        yield return UseObj(rec.gameObject, "la photo à brûler");
+        yield return rm.BurnDuration + 1.2f;   // flammes puis couvercle qui s'ouvre
+        Check($"Rituel {n} : la photo brûle", rm.BooksBurned == before + 1, $"({rm.BooksBurned} / {rm.BooksToWin})");
+        Check($"Rituel {n} : le réceptacle s'ouvre sur un morceau de miroir", rec.ShardReady);
+
+        if (details && n == 1)
+        {
+            Check("Brûler une photo fait un bruit très fort", noiseMax >= 35f, $"(rayon {noiseMax:F0} m)");
+            Check("La bougie allumée est consommée", inv.IndexOf(ItemType.LitCandle) < 0);
+            int candlesAfter = 0;
+            foreach (var r in sm.Records) if (r.what == "bougie") candlesAfter++;
+            Check("Bougie utilisée : une nouvelle apparaît ailleurs", candlesAfter == candlesBefore + 1, $"({candlesBefore} → {candlesAfter})");
+            Check("Une nouvelle photo apparaît", sm.PhotosSpawned == spawned + 1, $"({spawned} → {sm.PhotosSpawned})");
+            var md = MonsterDirector.Instance;
+            Check("Le monstre apparaît au 1er rituel", md != null && md.Current != null && Monster.All.Count == 1);
+            if (md != null && md.Current != null)
+            {
+                float d = Vector3.Distance(md.Current.transform.position, player.transform.position);
+                Check("Il apparaît loin du joueur", d >= 10f, $"({d:F1} m)");
+                Vector3 mp = md.Current.transform.position;
+                Check("Il apparaît dans la maison (pas au jardin)", Mathf.Abs(mp.x) <= 10.5f && Mathf.Abs(mp.z) <= 7.5f, $"({mp})");
+                Check("Réveil : il ne poursuit pas tout de suite", md.Current.CalmTimer > 0f && md.Current.State != MonsterState.Chase,
+                      $"({md.Current.CalmTimer:F0} s, état {md.Current.State})");
+                monster = md.Current;
+                monster.gameObject.SetActive(false); // mis de côté jusqu'aux tests du monstre
+            }
+        }
+
+        int carried = rm.ShardsCarried, slots = Count();
+        yield return UseObj(rec.gameObject, "le morceau de miroir");
+        Check($"Rituel {n} : morceau de miroir pris (hors inventaire)", rec.IsDone && rm.ShardsCarried == carried + 1 && Count() == slots);
+
+        yield return UseObj(sm.Pedestal != null ? sm.Pedestal.gameObject : null, "le socle du miroir");
+        Check($"Rituel {n} : morceau posé sur le socle", rm.ShardsPlaced == n && rm.ShardsCarried == 0, $"({rm.ShardsPlaced} / {rm.ShardsToComplete})");
+    }
+
     private IEnumerator Rituals()
     {
-        Section("Étape 5 — Rituels");
+        Section("Étape 5 — Rituels (photos, réceptacles, miroir)");
         var rm = RitualManager.Instance;
         var sm = SpawnManager.Instance;
         Check("RitualManager présent", rm != null);
@@ -1023,84 +1194,66 @@ public class SmokeTestRunner : MonoBehaviour
         NoiseSystem.OnNoise += OnNoise;
 
         for (int i = 0; i < inv.SlotCount; i++) inv.RemoveAt(i);
-        Check("Aucun livre brûlé au départ", rm.BooksBurned == 0);
-        int spawned0 = sm.BooksSpawned;
-        Spawn("Allumette", new Vector3(12f, .3f, -26f));
-        Spawn("Bougie", new Vector3(15f, .3f, -26f));
-        yield return 1f;
-        yield return PickUp("TEST_Allumette", true);
-        yield return PickUp("TEST_Bougie", true);
+        Check("Aucun rituel accompli au départ", rm.BooksBurned == 0 && rm.ShardsPlaced == 0 && !rm.HasMirror);
 
-        // Clic avec la bougie en main : l'allumette l'allume
-        int candleSlot = inv.IndexOf(ItemType.Candle);
-        yield return Press(Key.Digit1 + Mathf.Max(0, candleSlot));
+        // Toutes les zones ouvertes : les photos des chambres (étages 1 et 2) peuvent toutes apparaître
+        var zm = ZoneManager.Instance;
+        foreach (var z in zm.AllZones) zm.Open(z);
+        yield return .5f;
+
+        // Plus d'allumettes (25/11/2026) : aucune n'apparaît, ni au sol ni en réserve
+        int allumettes = 0;
+        foreach (var r in sm.Records) if (r.what == "allumette") allumettes++;
+        foreach (var p in FindObjectsByType<PickupItem>()) if (p.Data != null && p.Data.type == ItemType.Match) allumettes++;
+        Check("Plus aucune allumette dans la partie", allumettes == 0, $"({allumettes})");
+
+        // Feu de camp du jardin, toujours allumé, près du départ
+        var fire = Campfire.Instance;
+        var fireLight = fire != null ? fire.GetComponentInChildren<Light>() : null;
+        Check("Feu de camp au jardin, allumé", fireLight != null && fireLight.enabled && fireLight.intensity > 0f);
+        if (fire == null) { NoiseSystem.OnNoise -= OnNoise; yield break; }
+        float dStart = Vector3.Distance(Flat(fire.transform.position), new Vector3(0f, 0f, -19.8f));
+        Check("Feu dans la partie du jardin la plus proche du départ", dStart < 10f, $"({dStart:F1} m du départ)");
+
+        // E au feu avec une bougie : elle s'allume (bruit très fort)
+        Spawn("Bougie", new Vector3(15f, .3f, -30f));
+        yield return 1f;
+        yield return PickUp("TEST_Bougie", true);
         noiseMax = 0;
-        yield return Click();
-        Check("Allumette + bougie → bougie allumée", inv.IndexOf(ItemType.LitCandle) >= 0 && inv.IndexOf(ItemType.Match) < 0 && inv.IndexOf(ItemType.Candle) < 0);
+        yield return UseObj(fire.gameObject, "le feu de camp");
+        Check("E au feu de camp : la bougie s'allume", inv.IndexOf(ItemType.LitCandle) >= 0 && inv.IndexOf(ItemType.Candle) < 0);
         Check("Allumer la bougie fait un bruit très fort", noiseMax >= 25f, $"(rayon {noiseMax:F0} m)");
         var held = player.GetComponentInChildren<HeldCandleLight>(true);
-        yield return Press(Key.Digit1 + Mathf.Max(0, inv.IndexOf(ItemType.LitCandle)));
         yield return null;
         Check("Bougie allumée en main = lumière", held != null && held.GetComponent<Light>().enabled);
 
-        // 5 livres ici ; le 6e (victoire) est brûlé à la toute fin des tests
-        for (int n = 1; n <= rm.BooksToWin - 1; n++)
+        // 2 minutes, flamme qui faiblit les 15 dernières secondes, puis perdue ; une autre apparaît ailleurs
+        var burn = player.GetComponent<CandleBurn>();
+        int ls = inv.IndexOf(ItemType.LitCandle);
+        Check("La bougie allumée tient 2 minutes", burn != null && Mathf.Abs(burn.Remaining(ls) - 120f) < 3f, burn != null ? $"({burn.Remaining(ls):F0} s)" : "(pas de CandleBurn)");
+        if (burn != null && ls >= 0)
         {
-            Book target = null;
-            foreach (var b in FindObjectsByType<Book>()) if (!b.IsBurning) { target = b; break; }
-            if (target == null) { Fail($"Livre {n} : aucun livre disponible"); break; }
-
-            if (n == 2)
-            {
-                // Sans bougie allumée : rien ne brûle
-                if (AimAtObject(target.gameObject)) { yield return null; yield return Press(Key.E); yield return .3f; }
-                Check("Sans bougie allumée : le livre ne brûle pas", !target.IsBurning && rm.BooksBurned == 1);
-            }
-            if (inv.IndexOf(ItemType.LitCandle) < 0) inv.SetAt(0, refs.Item("BougieAllumee")); // rituels suivants : bougie fournie
-
-            int before = rm.BooksBurned;
-            noiseMax = 0;
-            if (AimAtObject(target.gameObject))
-            {
-                yield return null; yield return null;
-                yield return Press(Key.E);
-            }
-            else
-            {
-                Fail($"Viser le livre {n} (bloqué ou caché)", target.transform.position.ToString());
-                target.Interact(player);
-            }
-            if (n == 1) Check("Monstre absent avant le 1er livre", Monster.All.Count == 0);
-            yield return rm.BurnDuration + .5f;
-            Check($"Livre {n} brûlé", rm.BooksBurned == before + 1, $"({rm.BooksBurned}/{rm.BooksToWin})");
-            if (n == 1)
-            {
-                var md = MonsterDirector.Instance;
-                Check("Le monstre apparaît au 1er livre brûlé", md != null && md.Current != null && Monster.All.Count == 1);
-                if (md != null && md.Current != null)
-                {
-                    float d = Vector3.Distance(md.Current.transform.position, player.transform.position);
-                    Check("Il apparaît loin du joueur", d >= 10f, $"({d:F1} m)");
-                    Vector3 mp = md.Current.transform.position;
-                    Check("Il apparaît dans la maison (pas au jardin)", Mathf.Abs(mp.x) <= 10.5f && Mathf.Abs(mp.z) <= 7.5f, $"({mp})");
-                    Check("Réveil : il ne poursuit pas tout de suite", md.Current.CalmTimer > 0f && md.Current.State != MonsterState.Chase,
-                          $"({md.Current.CalmTimer:F0} s, état {md.Current.State})");
-                    monster = md.Current;
-                    monster.gameObject.SetActive(false); // mis de côté jusqu'aux tests du monstre
-                }
-            }
-            if (n == 1)
-            {
-                Check("Brûler un livre fait un bruit très fort", noiseMax >= 35f, $"(rayon {noiseMax:F0} m)");
-                Check("La bougie allumée est consommée", inv.IndexOf(ItemType.LitCandle) < 0);
-                Check("Un nouveau livre apparaît ailleurs", sm.BooksSpawned == spawned0 + 1, $"({spawned0} → {sm.BooksSpawned})");
-            }
+            float lightFull = held.GetComponent<Light>().intensity;
+            burn.SkipTime(ls, 112f);
+            yield return .3f;
+            Check("Dernières 15 s : la flamme faiblit", burn.Strength(ls) < .7f && held.GetComponent<Light>().intensity < lightFull, $"(force {burn.Strength(ls):F2})");
+            int candles0 = 0;
+            foreach (var r in sm.Records) if (r.what == "bougie") candles0++;
+            burn.SkipTime(ls, 10f);
+            yield return .3f;
+            int candles1 = 0;
+            foreach (var r in sm.Records) if (r.what == "bougie") candles1++;
+            Check("Au bout de 2 min : la bougie s'éteint et elle est perdue", inv.IndexOf(ItemType.LitCandle) < 0 && inv.IndexOf(ItemType.Candle) < 0);
+            Check("Bougie perdue : une nouvelle apparaît dans la maison", candles1 == candles0 + 1, $"({candles0} → {candles1})");
         }
-        int left = 0;
-        foreach (var b in FindObjectsByType<Book>()) if (!b.IsBurning) left++;
-        Check("6 livres apparus au total, pas plus", sm.BooksSpawned == 6, $"({sm.BooksSpawned})");
-        Check("Après 5 rituels : il reste 1 livre", left == 1 && !rm.AllBurned, $"({left} restants)");
-        Check("Toujours pas plus de 1 livre dehors", sm.BooksOutside() <= 1, $"({sm.BooksOutside()})");
+
+        // 5 rituels ici ; le 6e (puis le reflet) à la toute fin des tests
+        for (int n = 1; n <= rm.BooksToWin - 1; n++)
+            yield return OneRitual(n, rm, sm, true);
+
+        Check("6 photos apparues au total, pas plus", sm.PhotosSpawned == 6, $"({sm.PhotosSpawned})");
+        Check("Après 5 rituels : il reste 1 photo", NextPhoto() != null && !rm.AllBurned && !rm.MirrorComplete);
+        Check("Toujours aucune photo dehors", sm.BooksOutside() == 0, $"({sm.BooksOutside()})");
         NoiseSystem.OnNoise -= OnNoise;
     }
 
@@ -1189,12 +1342,12 @@ public class SmokeTestRunner : MonoBehaviour
     {
         Section("Étape 2 — Inventaire et items");
         Check("2 cases (demande de l'auteur)", inv.SlotCount == 2);
-        string[] ids = { "BoissonEndurance", "Bougie", "Allumette" };
+        string[] ids = { "BoissonEndurance", "Bougie", "Croix" };
         for (int i = 0; i < ids.Length; i++) Spawn(ids[i], new Vector3(12f + i * 3f, .3f, -30f));
         yield return 1f;
         yield return PickUp("TEST_BoissonEndurance", true);
         yield return PickUp("TEST_Bougie", true);
-        yield return PickUp("TEST_Allumette", false);
+        yield return PickUp("TEST_Croix", false);
         Check("Lampe hors inventaire", lamp != null && Count() == 2);
 
         yield return Press(Key.Digit1);
@@ -1204,14 +1357,13 @@ public class SmokeTestRunner : MonoBehaviour
         Check("Boisson consommée", inv.GetItem(0) == null);
         yield return MeasureSpeed("Marche boostée (+20 %)", new[] { Key.W }, Field("walkSpeed") * 1.2f, .2f);
 
-        yield return PickUp("TEST_Allumette", true); // de la place maintenant
-        int slot = inv.IndexOf(ItemType.Match);
+        yield return PickUp("TEST_Croix", true); // de la place maintenant
+        int slot = inv.IndexOf(ItemType.Cross);
         yield return Press(Key.Digit1 + Mathf.Max(0, slot));
         int pickups = FindObjectsByType<PickupItem>().Length;
         yield return Press(Key.G);
         yield return .5f;
-        Check("G lâche l'objet", inv.IndexOf(ItemType.Match) < 0 && FindObjectsByType<PickupItem>().Length == pickups + 1);
-        yield return PickUp("TEST_Bougie", true);
+        Check("G lâche l'objet", inv.IndexOf(ItemType.Cross) < 0 && FindObjectsByType<PickupItem>().Length == pickups + 1);
     }
 
     private IEnumerator DoorsAndZones()
@@ -1314,10 +1466,11 @@ public class SmokeTestRunner : MonoBehaviour
 
         var kinds = new (ChestTrap trap, string label)[] { (ChestTrap.None, "normal"), (ChestTrap.LampeCoupee, "lampe coupée"),
                                                            (ChestTrap.JambesLourdes, "jambes lourdes"), (ChestTrap.ChauvesSouris, "chauves-souris") };
-        var pile = refs.Item("Allumette");
+        var pile = refs.Item("BoissonEndurance");
         for (int i = 0; i < kinds.Length; i++)
         {
-            var c = Instantiate(prefab, new Vector3(-12f - i * 4f, 0f, -30f), Quaternion.identity).GetComponent<Chest>();
+            // anciennes coordonnées du jardin, converties dans le jardin réduit
+            var c = Instantiate(prefab, G(new Vector3(-12f - i * 8f, 0f, -30f)), Quaternion.identity).GetComponent<Chest>();
             c.Configure(kinds[i].trap == ChestTrap.None ? pile : null, kinds[i].trap, false);
             yield return null;
             if (!lamp.IsOn) lamp.SetOn(true);
@@ -1361,15 +1514,25 @@ public class SmokeTestRunner : MonoBehaviour
         Check("SpawnManager présent", sm != null);
         if (sm == null) yield break;
 
-        int books = 0, candles = 0, chests = 0;
+        int photos = 0, receptacles = 0, candles = 0, chests = 0;
+        bool pedestalInside = false;
         foreach (var r in sm.Records)
         {
-            if (r.what == "livre") { books++; Check($"Livre dans une zone ouverte ({(r.inZone ? r.inZone.displayName : "?")})", r.inZoneWasOpen); }
-            if (r.what == "bougie") candles++;
+            if (r.what == "socle") pedestalInside = r.inZone != null && !sm.IsOutside(r.inZone);
+            if (r.what == "photo") { photos++; Check($"Photo dans une zone ouverte ({(r.inZone ? r.inZone.displayName : "?")})", r.inZoneWasOpen); }
+            if (r.what == "receptacle") { receptacles++; Check($"Réceptacle dans la maison ({(r.inZone ? r.inZone.displayName : "?")})", !sm.IsOutside(r.inZone)); }
+            if (r.what == "bougie") { candles++; Check($"Bougie dans la maison, zone ouverte ({(r.inZone ? r.inZone.displayName : "?")})", r.inZoneWasOpen && !sm.IsOutside(r.inZone)); }
             if (r.what == "coffre") chests++;
         }
-        Check("2 livres au départ", books == 2 && sm.BooksSpawned >= 2, $"({books})");
-        Check("6 bougies dans les pièces fermées", candles == 6, $"({candles})");
+        // Les photos sont dans les chambres (étages) : aucune tant que l'étage 1 est fermé, puis 2 dès qu'il s'ouvre
+        Zone etage1 = null;
+        foreach (var z in zm.AllZones) if (z.zoneId == "Etage1") etage1 = z;
+        int attendues = etage1 != null && etage1.IsOpen ? 2 : 0;
+        Check(attendues == 0 ? "Aucune photo tant que les chambres sont fermées" : "2 photos dès que les chambres sont ouvertes",
+              photos == attendues && sm.PhotosSpawned == attendues, $"({photos})");
+        Check("Un réceptacle par photo", receptacles == photos, $"({receptacles})");
+        Check("Socle du miroir posé dès le début, dans la maison", sm.Pedestal != null && pedestalInside);
+        Check("2 bougies au départ dans la maison", candles == 2, $"({candles})");
         Check("Coffres dans les zones ouvertes", chests >= 3, $"({chests})");
 
         int guard = 0;
@@ -1403,7 +1566,7 @@ public class SmokeTestRunner : MonoBehaviour
         int crossesInWorld = 0;
         foreach (var r in sm.Records) if (r.what == "croix") crossesInWorld++;
         Check("Assez de croix : 2 dès le départ, d'autres au fil du temps (max 10)", sm.CrossesSpawned >= 4 && sm.CrossesSpawned <= 10, $"({sm.CrossesSpawned})");
-        Check("Pas plus de 1 livre dehors", sm.BooksOutside() <= 1, $"({sm.BooksOutside()})");
+        Check("Aucune photo dehors", sm.BooksOutside() == 0, $"({sm.BooksOutside()})");
 
         // Pièces meublées : les points d'apparition restent libres
         int blocked = 0; string blockedNames = "";
@@ -1415,6 +1578,7 @@ public class SmokeTestRunner : MonoBehaviour
                 {
                     if (c.GetComponentInParent<PickupItem>() || c.GetComponentInParent<Chest>() || c.GetComponentInParent<KeyPickup>()
                         || c.GetComponentInParent<CodeNote>() || c.GetComponentInParent<Book>() || c.GetComponentInParent<CodeChest>()
+                        || c.GetComponentInParent<PhotoReceptacle>() || c.GetComponentInParent<MirrorPedestal>()   // objets de jeu posés sur un point
                         || c.GetComponentInParent<Door>() || c.transform.IsChildOf(player.transform)) continue;
                     blocked++; blockedNames += t.name + "(" + c.name + ") "; break;
                 }

@@ -134,7 +134,7 @@ public class PhotoReceptacle : MonoBehaviour, IInteractable
             float k = t / duration;
             float flick = .7f + Mathf.PerlinNoise(Time.time * 12f, 0f) * .6f;
             fire.localScale = new Vector3(.2f, .25f + .2f * flick, .25f) * (1f - .6f * k);
-            light.intensity = 3f * flick * (1f - k * .5f);
+            light.intensity = 3.45f * flick * (1f - k * .5f);
             yield return null;
         }
         Destroy(fire.gameObject);

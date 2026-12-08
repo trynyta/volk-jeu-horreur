@@ -77,6 +77,8 @@ public static class AmenagementPieces
         Physics.SyncTransforms();
         Reposer();
         Physics.SyncTransforms();
+        Corrections0712.Appliquer(journal);   // retours joueur du 07/12/2026
+        Physics.SyncTransforms();
         EditorSceneManager.MarkSceneDirty(UnityEngine.SceneManagement.SceneManager.GetActiveScene());
         Lumieres();
         Debug.Log("[Aménagement] " + journal.Count + " corrections :\n" + string.Join("\n", journal));

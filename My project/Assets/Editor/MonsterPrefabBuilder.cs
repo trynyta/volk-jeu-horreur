@@ -45,8 +45,8 @@ public static class MonsterPrefabBuilder
         agent.baseOffset = 0f;
         agent.radius = .3f;
         agent.height = 1.8f;
-        agent.angularSpeed = 360f;
-        agent.acceleration = 12f;
+        agent.angularSpeed = 720f; // virages nets : il suit les escaliers en épingle sans les rater
+        agent.acceleration = 40f;
         agent.stoppingDistance = .3f;
         agent.autoTraverseOffMeshLink = true;
 

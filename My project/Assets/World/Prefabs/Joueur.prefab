@@ -1689,7 +1689,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HeldCandleLight
   inventory: {fileID: 0}
   candleLight: {fileID: 0}
-  baseIntensity: 1.2
+  baseIntensity: 1.38
 --- !u!1 &5186401087138997577
 GameObject:
   m_ObjectHideFlags: 0

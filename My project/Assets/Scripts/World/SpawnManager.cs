@@ -46,7 +46,6 @@ public class SpawnManager : MonoBehaviour
         foreach (var c in go.GetComponentsInChildren<Collider>()) Destroy(c);
         return go.transform;
     }
-    [SerializeField] private ItemData matchItem;
     [SerializeField] private ItemData candleItem;
     [Header("TEMPORAIRE — test (à remettre à 0 / vide après les tests)")]
     [Tooltip("TEST : commence comme si ce nombre de livres était déjà brûlé (0 = partie normale)")]
@@ -93,9 +92,10 @@ public class SpawnManager : MonoBehaviour
     [Tooltip("Coffres ajoutés dans chaque zone quand elle s'ouvre (et au départ pour les zones ouvertes)")]
     [SerializeField] private int chestsPerZone = 1;
 
-    [Header("Allumettes")]
-    [SerializeField] private int matchesAtStart = 2;
-    [SerializeField] private int matchesPerOpenedZone = 1;
+
+    [Header("Bougies")]
+    [Tooltip("Bougies posées dans la maison au départ (zones ouvertes, jamais dehors)")]
+    [SerializeField] private int candlesAtStart = 2;
 
     [Header("Croix")]
     [Tooltip("Croix posées dès le début de la partie")]
@@ -162,12 +162,10 @@ public class SpawnManager : MonoBehaviour
         }
         zm.OnZoneOpened += OnZoneOpened;
 
-        // Bougies : dans les pièces fermées
-        foreach (Zone z in zm.AllZones)
-            if (z.candleInside) SpawnItemInZone(candleItem, z, "bougie");
+        // Bougies : 2 au départ dans la maison (décidé le 07/12/2026), puis une nouvelle à chaque bougie utilisée ou perdue
+        for (int i = 0; i < candlesAtStart; i++) OnCandleUsed();
 
         foreach (Zone z in zm.OpenZones) SpawnChests(z);
-        for (int i = 0; i < matchesAtStart; i++) SpawnItemOpen(matchItem, "allumette");
         for (int i = 0; i < crossesAtStart; i++) SpawnCross();
         // Rituel du miroir : socle dès le début, puis les premières photos.
         // TEST : les rituels déjà accomplis comptent comme des photos déjà utilisées (6 au total quand même)
@@ -227,7 +225,6 @@ public class SpawnManager : MonoBehaviour
     private void OnZoneOpened(Zone z)
     {
         SpawnChests(z);
-        for (int i = 0; i < matchesPerOpenedZone; i++) SpawnItemOpen(matchItem, "allumette");
         if (Random.value < crossChancePerZone) SpawnCross();
         ProvideUnlocks();
         TrySpawnPendingPhotos();   // une photo en attente peut apparaître dans la pièce qui vient de s'ouvrir
@@ -329,6 +326,16 @@ public class SpawnManager : MonoBehaviour
     // ------------------------------------------------------------------ Livres, coffres, items
 
     // ------------------------------------------------------------------ Rituel du miroir
+
+    /// <summary>
+    /// Une bougie vient d'être utilisée (photo brûlée) ou perdue (éteinte au bout de 2 min, lâchée allumée) :
+    /// une nouvelle apparaît ailleurs dans la maison, dans une zone ouverte (consignes section 5).
+    /// </summary>
+    public void OnCandleUsed()
+    {
+        var (point, inZone) = FreeOpenPoint(z => !IsOutside(z));
+        if (point != null) SpawnItem(candleItem, point, inZone, "bougie");
+    }
 
     /// <summary>Un rituel vient d'être accompli : une nouvelle photo devient disponible.</summary>
     public void OnRitualDone()

@@ -7,9 +7,13 @@ public class TvStatic : MonoBehaviour
 {
     [SerializeField] private Renderer screen;
     [SerializeField] private Light glow;
-    [SerializeField, Range(0f, 1f)] private float volume = .35f;
-    [SerializeField] private float hearDistance = 12f;
-    [SerializeField] private float baseIntensity = 1.4f;
+    [Tooltip("Volume du grésillement (07/12/2026 : fortement baissé)")]
+    [SerializeField, Range(0f, 1f)] private float volumeGresil = .1f;
+    [Tooltip("On ne l'entend que de près (m)")]
+    [SerializeField] private float porteeGresil = 5f;
+    [Tooltip("Écart de hauteur max avec l'auditeur : au-delà (sous-sol, étage), la télé est muette")]
+    [SerializeField] private float ecartEtageMax = 1.5f;
+    [SerializeField] private float baseIntensity = 1.61f;   // +15 % le 07/12/2026
     [Tooltip("Signal de danger : volume en plus quand le vrai monstre est tout près (1,5 = +150 %)")]
     [SerializeField] private float dangerVolumeBoost = 1.5f;
     [Tooltip("Signal de danger : chance de coupure d'image en plus, monstre tout près")]
@@ -23,7 +27,7 @@ public class TvStatic : MonoBehaviour
 
     private void Start()
     {
-        hiss = SoundManager.CreateLoop(Sfx.TvStatic, gameObject, volume, true, hearDistance);
+        hiss = SoundManager.CreateLoop(Sfx.TvStatic, gameObject, volumeGresil, true, porteeGresil);
         hiss.Play();
         if (screen != null) screenMat = screen.material;
     }
@@ -35,7 +39,13 @@ public class TvStatic : MonoBehaviour
     {
         // Signal de danger : la télé grésille plus fort quand le vrai monstre approche
         Danger = DangerSense.Proximity01(transform.position);
-        if (hiss != null && hiss.isPlaying) hiss.volume = volume * (1f + dangerVolumeBoost * Danger);
+        if (hiss != null && hiss.isPlaying)
+        {
+            // Muette dès que l'auditeur n'est pas au même niveau (les planchers ne bloquent pas le son dans Unity)
+            var ecoute = Camera.main != null ? Camera.main.transform.position : transform.position;
+            bool memeEtage = Mathf.Abs(ecoute.y - (transform.position.y + 1f)) < ecartEtageMax + .6f;
+            hiss.volume = memeEtage ? volumeGresil * (1f + dangerVolumeBoost * Danger) : 0f;
+        }
 
         if (Time.time < nextFlicker) return;
         nextFlicker = Time.time + Random.Range(.03f, .12f);

@@ -19,7 +19,8 @@ MonoBehaviour:
     cloneLifetime: 6
     crossStun: 30
     mineStunAndTrapSlow: 20
-    hearingMultiplier: 0.7
+    hearingMultiplier: 0.35
+    sightMultiplier: 0.35
     patrolRunChance: 0
     searchDuration: 6
     alwaysHunt: 0
@@ -30,7 +31,8 @@ MonoBehaviour:
     cloneLifetime: 8
     crossStun: 24
     mineStunAndTrapSlow: 15
-    hearingMultiplier: 0.9
+    hearingMultiplier: 0.455
+    sightMultiplier: 0.455
     patrolRunChance: 0.1
     searchDuration: 10
     alwaysHunt: 0
@@ -41,7 +43,8 @@ MonoBehaviour:
     cloneLifetime: 10
     crossStun: 18
     mineStunAndTrapSlow: 10
-    hearingMultiplier: 1.1
+    hearingMultiplier: 0.59
+    sightMultiplier: 0.59
     patrolRunChance: 0.3
     searchDuration: 14
     alwaysHunt: 0
@@ -52,7 +55,8 @@ MonoBehaviour:
     cloneLifetime: 12
     crossStun: 11
     mineStunAndTrapSlow: 6
-    hearingMultiplier: 1.4
+    hearingMultiplier: 0.77
+    sightMultiplier: 0.77
     patrolRunChance: 0.55
     searchDuration: 20
     alwaysHunt: 0
@@ -64,6 +68,7 @@ MonoBehaviour:
     crossStun: 5
     mineStunAndTrapSlow: 3
     hearingMultiplier: 1.8
+    sightMultiplier: 1.8
     patrolRunChance: 0.8
     searchDuration: 25
     alwaysHunt: 1

@@ -125,7 +125,13 @@ public class Inventory : MonoBehaviour
         ItemData item = GetItem(index);
         if (item == null) return;
 
-        if (item.type == ItemType.Photo && item.worldPrefab == null)
+        if (item.type == ItemType.LitCandle)
+        {
+            // Bougie allumée lâchée : elle s'éteint en tombant et elle est perdue (une autre apparaît ailleurs)
+            HUD.Message("La bougie tombe et s'éteint.", 3f);
+            if (SpawnManager.Instance != null) SpawnManager.Instance.OnCandleUsed();
+        }
+        else if (item.type == ItemType.Photo && item.worldPrefab == null)
         {
             // Photo de famille : on la repose au sol, elle ne doit jamais disparaître (sinon rituel impossible)
             Transform point = dropPoint != null ? dropPoint : transform;

@@ -66,7 +66,7 @@ public class DangerSignals : MonoBehaviour
     {
         cam = Camera.main != null ? Camera.main.transform : null;
         chaseMusic = SoundManager.CreateLoop(Sfx.ChaseMusic, gameObject, 0f, false);
-        closeBreath = SoundManager.CreateLoop(Sfx.MonsterBreath, gameObject, 0f, false);
+        // Plus de respiration du monstre (retour joueur du 07/12/2026) : seulement ses pas et ses rugissements
         if (chaseMusic != null) { chaseMusic.volume = 0f; chaseMusic.Play(); }
         if (closeBreath != null) { closeBreath.volume = 0f; closeBreath.pitch = .9f; closeBreath.Play(); }
     }

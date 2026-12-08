@@ -136,6 +136,8 @@ public class PlayerHiding : MonoBehaviour
             HUD.Message("Tu entends quelque chose approcher...", 3f);
             SoundManager.Play2D(Sfx.Heartbeat, .8f);
         }
+        // Étourdi en route (mine, piège) : il a perdu la cachette, il y retourne dès qu'il se relève
+        if (hunterSent && monsterHere && !monster.IsHuntingHidden && !monster.IsStunned) hunterSent = false;
         if (monsterHere && !hunterSent && hiddenTime >= maxHideTime)
         {
             hunterSent = true;

@@ -173,7 +173,7 @@ public static class ItemAssetsBuilder
         so.FindProperty("lid").objectReferenceValue = lid;
         so.FindProperty("spawnPoint").objectReferenceValue = top;
         var table = so.FindProperty("lootTable");
-        var loot = new (string id, float w)[] { ("Allumette", 2f), ("BoissonEndurance", 2f), ("PiegeALoup", 1.5f), ("Mine", 1f), ("Bougie", .5f), ("Croix", .3f) };
+        var loot = new (string id, float w)[] { ("BoissonEndurance", 2f), ("PiegeALoup", 1.5f), ("Mine", 1f), ("Bougie", .5f), ("Croix", .3f) };
         table.arraySize = loot.Length;
         for (int i = 0; i < loot.Length; i++)
         {

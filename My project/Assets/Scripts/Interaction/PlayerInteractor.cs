@@ -18,6 +18,8 @@ public class PlayerInteractor : MonoBehaviour
 
     /// <summary>Vrai quand le joueur vise un objet interactif (pour le point de visée).</summary>
     public bool HasTarget => current != null;
+    /// <summary>Objet visé (lu par le test automatique).</summary>
+    public IInteractable Target => current;
 
     private void Awake()
     {

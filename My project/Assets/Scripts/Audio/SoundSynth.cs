@@ -20,7 +20,9 @@ public enum Sfx
     // Signaux de danger — ajoutés à la fin
     ChaseMusic,
     // Voix du monstre et portes réalistes — ajoutés à la fin
-    MonsterVoice, DoorOpen, DoorClose
+    MonsterVoice, DoorOpen, DoorClose,
+    // Feu de camp (07/12/2026) — ajouté à la fin
+    FireCrackle
 }
 
 /// <summary>
@@ -75,7 +77,7 @@ public static class SoundSynth
     }
 
     public static bool IsLoop(Sfx id) =>
-        id == Sfx.AmbientDrone || id == Sfx.MenuDrone || id == Sfx.MonsterBreath || id == Sfx.ChestCreak || id == Sfx.TvStatic || id == Sfx.ChaseMusic;
+        id == Sfx.AmbientDrone || id == Sfx.MenuDrone || id == Sfx.MonsterBreath || id == Sfx.ChestCreak || id == Sfx.TvStatic || id == Sfx.ChaseMusic || id == Sfx.FireCrackle;
 
     public static AudioClip Get(Sfx id, int variant)
     {
@@ -133,6 +135,7 @@ public static class SoundSynth
             case Sfx.MonsterVoice: return MonsterVoice(r);
             case Sfx.DoorOpen: return DoorOpen(r);
             case Sfx.DoorClose: return DoorClose(r);
+            case Sfx.FireCrackle: return FireCrackle(r);
             default: return Buf(0.1f);
         }
     }
@@ -677,6 +680,28 @@ public static class SoundSynth
         return MakeLoop(d, (int)(fade * SampleRate));
     }
 
+
+    /// <summary>Feu de camp : souffle grave des flammes + crépitements du bois (boucle).</summary>
+    private static float[] FireCrackle(System.Random r)
+    {
+        const float len = 5f, fade = .5f;
+        float[] d = Buf(len + fade);
+        var rumble = new OnePole(300f);
+        var snapTone = Biquad.BandPass(2200f, 1.2f);
+        float snap = 0f;
+        for (int i = 0; i < d.Length; i++)
+        {
+            float t = T(i);
+            float s = rumble.Lp(N(r)) * (.5f + .25f * Mathf.PerlinNoise(t * 1.3f, 0f));   // souffle des flammes
+            if (Rand(r) < .00035f) snap = .6f + Rand(r) * .8f;                         // un morceau de bois qui claque
+            snap *= .9965f;
+            s += snapTone.Process(N(r)) * snap * 2.5f;
+            if (Rand(r) < .002f) s += N(r) * .35f;                                     // petites braises
+            d[i] = s;
+        }
+        Normalize(d, .8f);
+        return MakeLoop(d, (int)(fade * SampleRate));
+    }
     /// <summary>Planche qui craque sous le pied.</summary>
     private static float[] BoardCreak(System.Random r)
     {

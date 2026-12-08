@@ -793,7 +793,6 @@ public static partial class WorldBlockoutBuilder
         so.FindProperty("bookPrefab").objectReferenceValue = ItemAssetsBuilder.World("Livre");
         so.FindProperty("chestPrefab").objectReferenceValue = ItemAssetsBuilder.World("Coffre");
         so.FindProperty("codeChestPrefab").objectReferenceValue = ItemAssetsBuilder.World("CoffreACode");
-        so.FindProperty("matchItem").objectReferenceValue = AssetDatabase.LoadAssetAtPath<ItemData>("Assets/World/Items/Allumette.asset");
         so.FindProperty("candleItem").objectReferenceValue = AssetDatabase.LoadAssetAtPath<ItemData>("Assets/World/Items/Bougie.asset");
         so.FindProperty("crossItem").objectReferenceValue = AssetDatabase.LoadAssetAtPath<ItemData>("Assets/World/Items/Croix.asset");
         so.ApplyModifiedPropertiesWithoutUndo();
@@ -1037,9 +1036,10 @@ public static partial class WorldBlockoutBuilder
             profile = ScriptableObject.CreateInstance<UnityEngine.Rendering.VolumeProfile>();
             AssetDatabase.CreateAsset(profile, path);
             var vig = profile.Add<UnityEngine.Rendering.Universal.Vignette>(true);
-            vig.intensity.Override(.42f); vig.smoothness.Override(.45f); vig.color.Override(new Color(.02f, .03f, .06f));
+            vig.intensity.Override(.5f); vig.smoothness.Override(.5f); vig.color.Override(new Color(.02f, .03f, .06f));
+            // grain « caméscope » choisi le 07/12/2026
             var grain = profile.Add<UnityEngine.Rendering.Universal.FilmGrain>(true);
-            grain.type.Override(UnityEngine.Rendering.Universal.FilmGrainLookup.Medium1); grain.intensity.Override(.35f);
+            grain.type.Override(UnityEngine.Rendering.Universal.FilmGrainLookup.Medium4); grain.intensity.Override(.7f); grain.response.Override(.6f);
             var col = profile.Add<UnityEngine.Rendering.Universal.ColorAdjustments>(true);
             col.saturation.Override(-25f); col.colorFilter.Override(new Color(.85f, .9f, 1.05f)); col.postExposure.Override(-.2f);
             var tone = profile.Add<UnityEngine.Rendering.Universal.Tonemapping>(true);

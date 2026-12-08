@@ -72,6 +72,15 @@ public class GameManager : MonoBehaviour
     {
         if (IsGameOver || IsVictory) return;
         if (TestInvincible) { TestCaptures++; return; }
+        // Coop : le joueur attrapé tombe à terre, son coéquipier peut le relever (CoopLink).
+        if (CoopLink.TryKnockDown(monster)) return;
+        Die(monster);
+    }
+
+    /// <summary>Mort réelle : screamer, dévoration, retour au menu (aussi appelée par la coop quand personne ne relève).</summary>
+    public void Die(Monster monster)
+    {
+        if (IsGameOver || IsVictory) return;
         IsGameOver = true;
         if (player != null) player.CanMove = false;
         HUD.Prompt(string.Empty);

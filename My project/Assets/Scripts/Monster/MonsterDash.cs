@@ -66,7 +66,7 @@ public class MonsterDash : MonoBehaviour
             return;
         }
 
-        if (monster.Suspended || monster.State != MonsterState.Patrol) return;
+        if (monster.Suspended || monster.IsHuntingHidden || monster.State != MonsterState.Patrol) return;
         if (crawler != null && crawler.IsBusy) return;
 
         timer -= Time.deltaTime;

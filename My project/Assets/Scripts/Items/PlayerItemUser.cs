@@ -59,10 +59,13 @@ public class PlayerItemUser : MonoBehaviour
                 Consume(); // consommé même si raté : il faut bien choisir son moment
                 break;
 
-            case ItemType.Match:
             case ItemType.Candle:
-                // Allumette + bougie (dans l'inventaire) → bougie allumée (rituel, étape 5)
-                if (RitualManager.Instance != null) RitualManager.Instance.TryLightCandle(inventory, gameObject);
+                // Plus d'allumettes (25/11/2026) : la bougie s'allume au feu de camp du jardin
+                HUD.Message("Allume-la au feu de camp du jardin (E devant le feu).");
+                break;
+
+            case ItemType.Match:
+                HUD.Message("Les allumettes ne servent plus : allume la bougie au feu de camp.");
                 break;
 
             case ItemType.LitCandle:

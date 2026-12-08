@@ -710,8 +710,8 @@ public static class TestSceneBuilder
         agent.baseOffset = 1f;
         agent.radius = 0.4f;
         agent.height = 2f;
-        agent.angularSpeed = 360f;
-        agent.acceleration = 12f;
+        agent.angularSpeed = 720f; // virages nets : il suit les escaliers en épingle sans les rater
+        agent.acceleration = 40f;
         agent.stoppingDistance = 0.3f;
 
         Monster ai = monster.AddComponent<Monster>();
@@ -754,8 +754,8 @@ public static class TestSceneBuilder
         agent.baseOffset = 0f;
         agent.radius = 0.5f;
         agent.height = 1.8f;
-        agent.angularSpeed = 360f;
-        agent.acceleration = 12f;
+        agent.angularSpeed = 720f; // virages nets : il suit les escaliers en épingle sans les rater
+        agent.acceleration = 40f;
         agent.stoppingDistance = 0.3f;
 
         Monster ai = monster.AddComponent<Monster>();

@@ -17,7 +17,7 @@ public class KeyPickup : MonoBehaviour, IInteractable
     public void Interact(GameObject interactor)
     {
         if (!interactor.TryGetComponent(out KeyRing ring)) return;
-        ring.Add(keyId);
+        ring.Add(keyId, displayName);
         HUD.Message($"{displayName} ramassée");
         SoundManager.Play(Sfx.Pickup, transform.position, 0.7f, 8f);
         Destroy(gameObject);

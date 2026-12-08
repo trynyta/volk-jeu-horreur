@@ -8,7 +8,9 @@ public class HeldCandleLight : MonoBehaviour
 {
     [SerializeField] private Inventory inventory;
     [SerializeField] private Light candleLight;
-    [SerializeField] private float baseIntensity = 1.2f;
+    [SerializeField] private float baseIntensity = 1.38f;   // +15 % le 07/12/2026
+
+    private CandleBurn burn;
 
     private void Awake()
     {
@@ -22,6 +24,12 @@ public class HeldCandleLight : MonoBehaviour
         ItemData held = inventory.SelectedItem;
         bool on = held != null && held.type == ItemType.LitCandle;
         candleLight.enabled = on;
-        if (on) candleLight.intensity = baseIntensity * (.85f + Mathf.PerlinNoise(Time.time * 8f, 1f) * .3f);
+        if (!on) return;
+        if (burn == null) burn = inventory.GetComponent<CandleBurn>();
+        // Les 15 dernières secondes : la flamme faiblit et vacille de plus en plus
+        float strength = burn != null ? burn.Strength(inventory.SelectedIndex) : 1f;
+        float jitter = Mathf.Lerp(.9f, .3f, strength);
+        float flick = 1f - jitter * .5f + Mathf.PerlinNoise(Time.time * Mathf.Lerp(22f, 8f, strength), 1f) * jitter;
+        candleLight.intensity = baseIntensity * strength * flick;
     }
 }

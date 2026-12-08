@@ -30,6 +30,8 @@ public class MonsterProgression : ScriptableObject
         public float mineStunAndTrapSlow = 20f;
         [Tooltip("Ouïe : 1 = entend un bruit jusqu'à son rayon")]
         public float hearingMultiplier = 1f;
+        [Tooltip("Vue : 1 = portées de vue normales du monstre (07/12/2026 : x1,3 par rituel depuis 0,35, forte hausse au dernier)")]
+        public float sightMultiplier = 1f;
         [Tooltip("Chance de courir pendant la patrouille")]
         [Range(0f, 1f)] public float patrolRunChance = .2f;
         [Tooltip("Temps de recherche après avoir perdu le joueur (s)")]
@@ -125,10 +127,10 @@ public class MonsterProgression : ScriptableObject
     public static Level[] DefaultLevels() => new[]
     {
         // Début beaucoup plus faible (demande de l'auteur) : lent, oreille faible, poursuit rarement quand il te voit
-        new Level { behaviour = "Calme, erre, attrape si proche", speedMultiplier = .75f,  maxClones = 3, cloneLifetime = 6f,  crossStun = 30f, mineStunAndTrapSlow = 20f, hearingMultiplier = .7f,  patrolRunChance = 0f,   searchDuration = 6f,  chaseOnSightChance = .25f },
-        new Level { behaviour = "Cherche plus souvent",          speedMultiplier = .95f,  maxClones = 6, cloneLifetime = 8f,  crossStun = 24f, mineStunAndTrapSlow = 15f, hearingMultiplier = .9f,  patrolRunChance = .1f,  searchDuration = 10f, chaseOnSightChance = .45f },
-        new Level { behaviour = "Agressif, suit les bruits",     speedMultiplier = 1.15f, maxClones = 9, cloneLifetime = 10f, crossStun = 18f, mineStunAndTrapSlow = 10f, hearingMultiplier = 1.1f, patrolRunChance = .3f,  searchDuration = 14f, chaseOnSightChance = .7f },
-        new Level { behaviour = "Très agressif, chasse",         speedMultiplier = 1.35f, maxClones = 12, cloneLifetime = 12f, crossStun = 11f, mineStunAndTrapSlow = 6f,  hearingMultiplier = 1.4f, patrolRunChance = .55f, searchDuration = 20f, chaseOnSightChance = .9f },
-        new Level { behaviour = "En pétard, chasse en permanence", speedMultiplier = 1.6f, maxClones = 15, cloneLifetime = 15f, crossStun = 5f,  mineStunAndTrapSlow = 3f,  hearingMultiplier = 1.8f, patrolRunChance = .8f,  searchDuration = 25f, chaseOnSightChance = 1f, alwaysHunt = true },
+        new Level { behaviour = "Calme, erre, attrape si proche", speedMultiplier = .75f,  maxClones = 3, cloneLifetime = 6f,  crossStun = 30f, mineStunAndTrapSlow = 20f, hearingMultiplier = .35f, sightMultiplier = .35f, patrolRunChance = 0f,   searchDuration = 6f,  chaseOnSightChance = .25f },
+        new Level { behaviour = "Cherche plus souvent",          speedMultiplier = .95f,  maxClones = 6, cloneLifetime = 8f,  crossStun = 24f, mineStunAndTrapSlow = 15f, hearingMultiplier = .455f, sightMultiplier = .455f, patrolRunChance = .1f,  searchDuration = 10f, chaseOnSightChance = .45f },
+        new Level { behaviour = "Agressif, suit les bruits",     speedMultiplier = 1.15f, maxClones = 9, cloneLifetime = 10f, crossStun = 18f, mineStunAndTrapSlow = 10f, hearingMultiplier = .59f, sightMultiplier = .59f, patrolRunChance = .3f,  searchDuration = 14f, chaseOnSightChance = .7f },
+        new Level { behaviour = "Très agressif, chasse",         speedMultiplier = 1.35f, maxClones = 12, cloneLifetime = 12f, crossStun = 11f, mineStunAndTrapSlow = 6f,  hearingMultiplier = .77f, sightMultiplier = .77f, patrolRunChance = .55f, searchDuration = 20f, chaseOnSightChance = .9f },
+        new Level { behaviour = "En pétard, chasse en permanence", speedMultiplier = 1.6f, maxClones = 15, cloneLifetime = 15f, crossStun = 5f,  mineStunAndTrapSlow = 3f,  hearingMultiplier = 1.8f, sightMultiplier = 1.8f, patrolRunChance = .8f,  searchDuration = 25f, chaseOnSightChance = 1f, alwaysHunt = true },
     };
 }
