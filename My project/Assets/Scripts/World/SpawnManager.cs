@@ -141,7 +141,7 @@ public class SpawnManager : MonoBehaviour
     private void Awake()
     {
         Instance = this;
-        if (seed != 0) Random.InitState(seed);
+        if (seed != 0 && !Net.Active) GameRandom.InitState(seed);
     }
 
     private void OnDestroy()
@@ -207,12 +207,15 @@ public class SpawnManager : MonoBehaviour
 
     private void Update()
     {
-        if (Time.time >= nextCross)
+        if (!Net.IsClient && Time.time >= nextCross)   // coop : l'hôte décide, l'invité reçoit l'action
         {
-            SpawnCross();
             ScheduleCross();
+            NetGame.World(new NetAction { type = NetAction.Cross });
         }
     }
+
+    /// <summary>Croix qui apparaît avec le temps (action rejouée sur les deux PC en coop).</summary>
+    public void SpawnCrossNow() => SpawnCross();
 
     private void SpawnCross()
     {
@@ -225,7 +228,7 @@ public class SpawnManager : MonoBehaviour
     private void OnZoneOpened(Zone z)
     {
         SpawnChests(z);
-        if (Random.value < crossChancePerZone) SpawnCross();
+        if (GameRandom.value < crossChancePerZone) SpawnCross();
         ProvideUnlocks();
         TrySpawnPendingPhotos();   // une photo en attente peut apparaître dans la pièce qui vient de s'ouvrir
     }
@@ -264,7 +267,7 @@ public class SpawnManager : MonoBehaviour
             string c = NewCode();
             var (point, inZone) = FreeOpenPoint();
             if (point == null) return;
-            var chest = Instantiate(codeChestPrefab, point.position, Quaternion.Euler(0, Random.Range(0, 360f), 0)).GetComponent<CodeChest>();
+            var chest = Instantiate(codeChestPrefab, point.position, Quaternion.Euler(0, GameRandom.Range(0, 360f), 0)).GetComponent<CodeChest>();
             chest.code = c; chest.keyId = z.keyId; chest.keyName = Capitalize(z.keyName);
             Add("coffre_code", z, inZone, chest.gameObject);
             SpawnNote("Coffre à code", c, z);
@@ -299,7 +302,7 @@ public class SpawnManager : MonoBehaviour
 
     public KeyPickup SpawnKeyAt(string keyId, string name, Vector3 pos, Zone inZone, Zone forZone = null)
     {
-        var k = Instantiate(keyPrefab, pos, Quaternion.Euler(0, Random.Range(0, 360f), 0)).GetComponent<KeyPickup>();
+        var k = Instantiate(keyPrefab, pos, Quaternion.Euler(0, GameRandom.Range(0, 360f), 0)).GetComponent<KeyPickup>();
         k.keyId = keyId; k.displayName = name; k.name = "Cle_" + keyId;
         if (forZone == null) foreach (Zone z in zm.AllZones) if (z.keyId == keyId) forZone = z;
         if (inZone == null) inZone = ZoneAt(pos);
@@ -311,7 +314,7 @@ public class SpawnManager : MonoBehaviour
     {
         var (point, inZone) = FreeOpenPoint();
         if (point == null) return;
-        var n = Instantiate(codeNotePrefab, point.position + Vector3.up * .02f, Quaternion.Euler(0, Random.Range(0, 360f), 0)).GetComponent<CodeNote>();
+        var n = Instantiate(codeNotePrefab, point.position + Vector3.up * .02f, Quaternion.Euler(0, GameRandom.Range(0, 360f), 0)).GetComponent<CodeNote>();
         n.target = target; n.code = code;
         Add("code", forZone, inZone, n.gameObject);
     }
@@ -319,7 +322,7 @@ public class SpawnManager : MonoBehaviour
     private string NewCode()
     {
         string c;
-        do c = Random.Range(0, 10000).ToString("0000"); while (!codes.Add(c));
+        do c = GameRandom.Range(0, 10000).ToString("0000"); while (!codes.Add(c));
         return c;
     }
 
@@ -362,7 +365,7 @@ public class SpawnManager : MonoBehaviour
             }
             if (candidates.Count == 0) return;   // attend qu'une pièce s'ouvre
 
-            PhotoRoom pick = candidates[Random.Range(0, candidates.Count)];
+            PhotoRoom pick = candidates[GameRandom.Range(0, candidates.Count)];
             if (!SpawnPhoto(pick)) return;
             pendingPhotos--;
         }
@@ -382,8 +385,8 @@ public class SpawnManager : MonoBehaviour
         if (photoPoint == null || recPoint == null) return false;
 
         var photo = FamilyPhoto.CreatePickup(pr.member, photoPoint.position + Vector3.up * .05f,
-                                             Quaternion.Euler(0f, Random.Range(0f, 360f), 0f));
-        var rec = PhotoReceptacle.Create(pr.member, recPoint.position, Random.Range(0, 4) * 90f);
+                                             Quaternion.Euler(0f, GameRandom.Range(0f, 360f), 0f));
+        var rec = PhotoReceptacle.Create(pr.member, recPoint.position, GameRandom.Range(0, 4) * 90f);
         photosDone.Add(pr.member);
         BooksSpawned++;
         Add("photo", null, ZoneAt(photoPoint.position), photo.gameObject);
@@ -409,7 +412,7 @@ public class SpawnManager : MonoBehaviour
         Transform p = z != null ? FreePointIn(z) : null;
         if (p == null) p = FreeOpenPoint(oz => !IsOutside(oz)).Item1;
         if (p == null) { Debug.LogError("[Spawn] Aucun point pour le socle du miroir.", this); return; }
-        Pedestal = MirrorPedestal.Create(p.position, Random.Range(0, 4) * 90f, RitualManager.Instance != null ? RitualManager.Instance.ShardsToComplete : 6);
+        Pedestal = MirrorPedestal.Create(p.position, GameRandom.Range(0, 4) * 90f, RitualManager.Instance != null ? RitualManager.Instance.ShardsToComplete : 6);
         Add("socle", null, ZoneAt(p.position), Pedestal.gameObject);
     }
 
@@ -421,7 +424,7 @@ public class SpawnManager : MonoBehaviour
         foreach (Transform t in z.spawnPoints)
             if (t != null && !used.Contains(t) && t.parent != null && t.parent.name == room) free.Add(t);
         if (free.Count == 0) return null;
-        Transform pick = free[Random.Range(0, free.Count)];
+        Transform pick = free[GameRandom.Range(0, free.Count)];
         used.Add(pick);
         return pick;
     }
@@ -439,7 +442,7 @@ public class SpawnManager : MonoBehaviour
         {
             Transform p = FreePointIn(z);
             if (p == null) return;
-            var c = Instantiate(chestPrefab, p.position, Quaternion.Euler(0, Random.Range(0, 4) * 90f, 0));
+            var c = Instantiate(chestPrefab, p.position, Quaternion.Euler(0, GameRandom.Range(0, 4) * 90f, 0));
             Add("coffre", null, z, c);
         }
     }
@@ -459,7 +462,7 @@ public class SpawnManager : MonoBehaviour
     private GameObject SpawnItem(ItemData item, Transform point, Zone inZone, string what)
     {
         if (item == null || item.worldPrefab == null) return null;
-        var go = Instantiate(item.worldPrefab, point.position + Vector3.up * .15f, Quaternion.Euler(0, Random.Range(0, 360f), 0));
+        var go = Instantiate(item.worldPrefab, point.position + Vector3.up * .15f, Quaternion.Euler(0, GameRandom.Range(0, 360f), 0));
         if (go.TryGetComponent(out PickupItem p)) p.Data = item;
         Add(what, null, inZone, go);
         return go;
@@ -489,7 +492,7 @@ public class SpawnManager : MonoBehaviour
             free = zm.GetOpenSpawnPoints();
             if (free.Count == 0) return (null, null);
         }
-        Transform pick = free[Random.Range(0, free.Count)];
+        Transform pick = free[GameRandom.Range(0, free.Count)];
         used.Add(pick);
         return (pick, pointZone.TryGetValue(pick, out Zone z) ? z : null);
     }
@@ -499,7 +502,7 @@ public class SpawnManager : MonoBehaviour
         var free = new List<Transform>();
         foreach (Transform t in z.spawnPoints) if (t != null && !used.Contains(t)) free.Add(t);
         if (free.Count == 0) return null;
-        Transform pick = free[Random.Range(0, free.Count)];
+        Transform pick = free[GameRandom.Range(0, free.Count)];
         used.Add(pick);
         return pick;
     }

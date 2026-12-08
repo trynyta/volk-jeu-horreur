@@ -11,5 +11,6 @@ public static class GameInput
     public static bool TestMode;
 
     public static bool Allowed =>
-        (Cursor.lockState == CursorLockMode.Locked || TestMode) && !CodePanel.IsOpen;
+        (Cursor.lockState == CursorLockMode.Locked || TestMode) && !CodePanel.IsOpen
+        && (PlayerController.Local == null || !PlayerController.Local.Downed);   // coop : à terre, on ne fait plus rien
 }

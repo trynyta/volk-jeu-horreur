@@ -44,6 +44,7 @@ public class CodePanel : MonoBehaviour
     public void Show(string lockTitle, string expectedCode, Action<bool> onDone, PlayerController p)
     {
         if (string.IsNullOrEmpty(expectedCode)) { Debug.LogWarning("CodePanel : code vide pour " + lockTitle); return; }
+        if (Net.ApplyingRemote) return;   // coop : c'est l'autre joueur qui tape le code
         title = lockTitle;
         code = expectedCode;
         callback = onDone;

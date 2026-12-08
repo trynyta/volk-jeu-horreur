@@ -82,8 +82,29 @@ public class PlayerController : MonoBehaviour
     /// <summary>Appelé à chaque pas (pour des sons, des effets de caméra...).</summary>
     public event Action<MoveState> OnFootstep;
 
+    /// <summary>Le joueur de ce PC (pas le double de l'autre joueur en coop).</summary>
+    public static PlayerController Local { get; private set; }
+    /// <summary>Coop : mis à vrai par NetGame pendant la création du double de l'autre joueur.</summary>
+    public static bool SpawningProxy;
+    /// <summary>Coop : ce joueur est le double de l'autre joueur (piloté par le réseau, sans clavier).</summary>
+    public bool IsProxy { get; private set; }
+    /// <summary>Coop : triche d'invisibilité de l'autre joueur (reçue par le réseau).</summary>
+    public bool NetInvisible { get; set; }
+    public bool Invisible => IsProxy ? NetInvisible : Cheats.Invisible;
+    /// <summary>Coop : à terre (attrapé, en attente d'être relevé) ou mort.</summary>
+    public bool Downed { get; set; }
+    public bool Dead { get; set; }
+    /// <summary>Le monstre ne peut ni le voir ni l'attraper.</summary>
+    public bool Untargetable => Downed || Invisible;
+    public Transform CameraTransform => cameraTransform;
+
+    /// <summary>Coop : état reçu de l'autre joueur (pour le bruit et l'ouïe du monstre).</summary>
+    public void SetNetState(MoveState state, bool crouching) { State = state; isCrouching = crouching; }
+
     private void Awake()
     {
+        IsProxy = SpawningProxy;
+        if (!IsProxy) Local = this;
         controller = GetComponent<CharacterController>();
         mouseSensitivity *= GameSettings.Sensitivity;
         transform.localScale = Vector3.one * bodyScale;   // hauteur, largeur et yeux suivent
@@ -99,17 +120,31 @@ public class PlayerController : MonoBehaviour
 
     private void Start()
     {
-        LockCursor(true);
+        if (!IsProxy) LockCursor(true);
+    }
+
+    private void OnDestroy()
+    {
+        if (Local == this) Local = null;
     }
 
     private void Update()
     {
+        if (IsProxy) return;
         Keyboard kb = Keyboard.current;
         Mouse mouse = Mouse.current;
         if (kb == null || mouse == null) return;
 
         if (kb.escapeKey.wasPressedThisFrame)
             LockCursor(Cursor.lockState != CursorLockMode.Locked);
+
+        if (Downed)
+        {   // coop : à terre, la vue descend au ras du sol
+            Vector3 c = cameraTransform.localPosition;
+            c.y = Mathf.Lerp(c.y, .35f, 4f * Time.deltaTime);
+            cameraTransform.localPosition = c;
+            return;
+        }
 
         if (CanMove && GameInput.Allowed)
             Look(mouse.delta.ReadValue());

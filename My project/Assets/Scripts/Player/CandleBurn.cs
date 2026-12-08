@@ -26,10 +26,11 @@ public class CandleBurn : MonoBehaviour
         Attach();
     }
 
-    private static void Attach()
+    /// <summary>Pose le chrono sur chaque joueur : le local, et en coop le double de l'autre (rappelé par NetGame une fois le double créé).</summary>
+    public static void Attach()
     {
-        var inv = FindAnyObjectByType<PlayerController>() is PlayerController p ? p.GetComponent<Inventory>() : null;
-        if (inv != null && inv.GetComponent<CandleBurn>() == null) inv.gameObject.AddComponent<CandleBurn>();
+        foreach (var p in FindObjectsByType<PlayerController>())
+            if (p.TryGetComponent(out Inventory inv) && inv.GetComponent<CandleBurn>() == null) inv.gameObject.AddComponent<CandleBurn>();
     }
 
     private void Awake() => inventory = GetComponent<Inventory>();
@@ -45,11 +46,32 @@ public class CandleBurn : MonoBehaviour
             if (endTimes[i] <= 0f) { endTimes[i] = Time.time + duration; continue; }   // vient d'être allumée
             if (Time.time < endTimes[i]) continue;
 
-            endTimes[i] = 0f;
-            inventory.RemoveAt(i);
-            HUD.Message("La bougie s'est éteinte. Elle est perdue... il faut en trouver une autre.", 4f);
-            if (SpawnManager.Instance != null) SpawnManager.Instance.OnCandleUsed();
+            if (Net.Active)
+            {
+                // En ligne, seul l'hôte décide : l'extinction est rejouée à l'identique sur les deux PC (même bougie retirée, même nouvelle bougie)
+                if (Net.IsHost)
+                {
+                    endTimes[i] = float.MaxValue;   // en attente de l'action : on ne la renvoie pas à chaque image
+                    var pc = GetComponent<PlayerController>();
+                    NetGame.World(new NetAction { type = NetAction.CandleOut, n = pc == PlayerController.Local ? Net.MyIndex : 1 - Net.MyIndex, slot = (byte)i });
+                }
+                continue;
+            }
+            Extinguish(i);
         }
+    }
+
+    /// <summary>La bougie allumée de cette case s'éteint : elle est perdue, une nouvelle apparaît ailleurs.</summary>
+    public void Extinguish(int slot)
+    {
+        if (slot < 0 || slot >= inventory.SlotCount) return;
+        ItemData it = inventory.GetItem(slot);
+        if (it == null || it.type != ItemType.LitCandle) return;
+        if (endTimes != null && slot < endTimes.Length) endTimes[slot] = 0f;
+        inventory.RemoveAt(slot);
+        if (GetComponent<PlayerController>() == PlayerController.Local)
+            HUD.Message("La bougie s'est éteinte. Elle est perdue... il faut en trouver une autre.", 4f);
+        if (SpawnManager.Instance != null) SpawnManager.Instance.OnCandleUsed();
     }
 
     /// <summary>Secondes restantes de la bougie allumée de cette case (-1 si aucune).</summary>

@@ -24,7 +24,8 @@ public class MonsterClone : MonoBehaviour
 
     private NavMeshAgent agent;
     private Animator animator;
-    private Transform player;
+    /// <summary>Coop (invité) : copie d'un clone de l'hôte, déplacée par le réseau.</summary>
+    public bool Puppet { get; set; }
     private Vector3 lastPos;
     private float stepAcc;
     private float retarget;
@@ -54,36 +55,36 @@ public class MonsterClone : MonoBehaviour
 
     private void Start()
     {
-        var pc = FindAnyObjectByType<PlayerController>();
-        if (pc != null) player = pc.transform;
+        if (Puppet) agent.enabled = false;
         lastPos = transform.position;
         // Mêmes sons que le vrai (07/12/2026) : rugissement à l'apparition, puis des pas faibles ; plus de souffle ni de murmure
         SoundManager.Play(Sfx.MonsterGrowl, transform.position + Vector3.up * 1.5f, 1f, 30f);
-        NewDestination();
+        if (!Puppet) NewDestination();
     }
 
     private void Update()
     {
         Age += Time.deltaTime;
-        if (Age >= Lifetime) { Vanish(); return; }
+        if (!Puppet && Age >= Lifetime) { Vanish(); return; }
 
-        // Traverse le joueur : disparaît, sans aucun dégât
-        if (player != null)
-        {
-            Vector3 d = player.position - transform.position; d.y = 0f;
-            if (d.magnitude <= touchDistance && Mathf.Abs(player.position.y - transform.position.y) < 1.5f) { Vanish(); return; }
-        }
+        // Traverse un joueur : disparaît, sans aucun dégât (en coop, l'hôte vérifie les deux joueurs)
+        if (!Puppet)
+            foreach (var h in PlayerHiding.All)
+            {
+                Vector3 d = h.transform.position - transform.position; d.y = 0f;
+                if (d.magnitude <= touchDistance && Mathf.Abs(h.transform.position.y - transform.position.y) < 1.5f) { Vanish(); return; }
+            }
 
         retarget -= Time.deltaTime;
-        if (agent.isOnNavMesh && (retarget <= 0f || (!agent.pathPending && agent.remainingDistance < .5f))) NewDestination();
+        if (!Puppet && agent.isOnNavMesh && (retarget <= 0f || (!agent.pathPending && agent.remainingDistance < .5f))) NewDestination();
 
+        Vector3 delta = transform.position - lastPos; delta.y = 0f;
         if (animator != null)
         {
-            animator.SetFloat(SpeedId, agent.velocity.magnitude);
+            animator.SetFloat(SpeedId, Puppet ? delta.magnitude / Mathf.Max(Time.deltaTime, 1e-4f) : agent.velocity.magnitude);
             animator.SetBool(ChasingId, true);
         }
 
-        Vector3 delta = transform.position - lastPos; delta.y = 0f;
         stepAcc += delta.magnitude; lastPos = transform.position;
         if (stepAcc >= strideLength) { stepAcc = 0f; SoundManager.Play(Sfx.MonsterStep, transform.position, .3f, Mathf.Min(stepDistance, 15f)); }
     }

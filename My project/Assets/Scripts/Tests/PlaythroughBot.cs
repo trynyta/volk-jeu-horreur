@@ -79,6 +79,7 @@ public class PlaythroughBot : MonoBehaviour
     {
         float t = GameTime;
         log.AppendLine($"[{(int)(t / 60):00}:{(int)(t % 60):00}] {s}");
+        if (Net.Active) Debug.Log($"[BOT] {s}");   // coop : visible dans le journal du joueur
     }
 
     private void Anomaly(string s) { anomalies++; Log("!! " + s); }
@@ -415,7 +416,7 @@ public class PlaythroughBot : MonoBehaviour
                 Vector3 st = b.center + d2 * (doorObj != null ? 1.1f : .9f + attempt * .3f);
                 float refY = doorObj != null ? doorObj.transform.position.y : baseY;
                 st.y = refY;
-                if (!NavMesh.SamplePosition(st, out var hs, .6f, qf)) { pourquoi.Append($" {a}:horsNav"); continue; }
+                if (!NavMesh.SamplePosition(st, out var hs, 1.5f, qf)) { pourquoi.Append($" {a}:horsNav"); continue; }
                 float dy = refY - hs.position.y;   // objet posé sur un meuble : jusqu'à 1,3 m au-dessus du sol, mais pas un autre étage
                 if (dy < -.5f || dy > 1.3f) { pourquoi.Append($" {a}:dy{dy:F2}"); continue; }
                 if (Occupe(hs.position, go)) { pourquoi.Append($" {a}:occupé"); continue; }   // battant ouvert, meuble... (le NavMesh ignore les portes)

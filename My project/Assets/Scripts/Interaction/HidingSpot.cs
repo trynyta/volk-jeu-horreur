@@ -12,7 +12,6 @@ public class HidingSpot : MonoBehaviour, IInteractable
     [Tooltip("Distance devant la cachette où le joueur ressort")]
     [SerializeField] private float exitDistance = 1.1f;
 
-    private static PlayerHiding hiding;
 
     public bool IsBed => kind == Kind.Lit;
 
@@ -35,10 +34,10 @@ public class HidingSpot : MonoBehaviour, IInteractable
     {
         get
         {
-            if (hiding == null) hiding = FindAnyObjectByType<PlayerHiding>();
+            var hiding = PlayerHiding.Local;
             if (hiding == null) return string.Empty;
             if (hiding.Current == this) return "[E] Sortir";
-            if (hiding.Current != null) return string.Empty;
+            if (hiding.Current != null || hiding.OccupiedByOther(this)) return string.Empty;
             return IsBed ? "[E] Se cacher sous le lit" : "[E] Se cacher dans l'armoire";
         }
     }
@@ -46,7 +45,6 @@ public class HidingSpot : MonoBehaviour, IInteractable
     public void Interact(GameObject interactor)
     {
         if (!interactor.TryGetComponent(out PlayerHiding h)) return;
-        hiding = h;
         if (h.Current == this) h.Exit();
         else if (h.Current == null) h.Hide(this);
     }

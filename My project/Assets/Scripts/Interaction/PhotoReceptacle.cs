@@ -20,6 +20,9 @@ public class PhotoReceptacle : MonoBehaviour, IInteractable
     private Transform shardVisual;
     private Transform lid;
     private static Inventory playerInventory;
+    private Action burnDone;
+    private Transform fire;
+    private Coroutine burning;
 
     public FamilyMember Member => member;
     public bool IsDone => step == Step.Termine;
@@ -95,7 +98,7 @@ public class PhotoReceptacle : MonoBehaviour, IInteractable
 
     private static Inventory PlayerInv()
     {
-        if (playerInventory == null) playerInventory = FindAnyObjectByType<Inventory>();
+        if (playerInventory == null && PlayerController.Local != null) playerInventory = PlayerController.Local.GetComponent<Inventory>();
         return playerInventory;
     }
 
@@ -115,13 +118,14 @@ public class PhotoReceptacle : MonoBehaviour, IInteractable
     {
         if (step != Step.PhotoPosee) return;
         step = Step.Brule;
-        StartCoroutine(Burning(duration, onDone));
+        burnDone = onDone;
+        burning = StartCoroutine(Burning(duration));
     }
 
-    private IEnumerator Burning(float duration, Action onDone)
+    private IEnumerator Burning(float duration)
     {
         // Flammes placeholder : cube orange émissif + lumière qui vacille
-        var fire = Part(transform, "Flammes", new Vector3(0f, 1.0f, 0f), new Vector3(.2f, .25f, .25f), new Color(1f, .45f, .1f), false);
+        fire = Part(transform, "Flammes", new Vector3(0f, 1.0f, 0f), new Vector3(.2f, .25f, .25f), new Color(1f, .45f, .1f), false);
         var mat = fire.GetComponent<Renderer>().material;
         if (mat.HasProperty("_EmissionColor")) { mat.EnableKeyword("_EMISSION"); mat.SetColor("_EmissionColor", new Color(4f, 1.5f, .3f)); }
         var light = fire.gameObject.AddComponent<Light>();
@@ -137,19 +141,36 @@ public class PhotoReceptacle : MonoBehaviour, IInteractable
             light.intensity = 3.45f * flick * (1f - k * .5f);
             yield return null;
         }
-        Destroy(fire.gameObject);
-        if (photoVisual != null) photoVisual.gameObject.SetActive(false);
+        burning = null;
+        // Fin du rituel : décidée par l'hôte en coop (même moment, même ordre sur les deux PC)
+        if (!Net.IsClient) NetGame.World(new NetAction { type = NetAction.BurnDone, id = NetGame.IdOf(this) });
+        else { while (true) yield return null; }   // invité : les flammes restent jusqu'à l'action de l'hôte
+    }
 
-        // Le couvercle s'ouvre et révèle le morceau de miroir
+    /// <summary>La photo a fini de brûler : le réceptacle s'ouvre et donne le morceau de miroir.</summary>
+    public void CompleteBurn()
+    {
+        if (step != Step.Brule) return;
+        if (burning != null) StopCoroutine(burning);
+        burning = null;
+        if (fire != null) Destroy(fire.gameObject);
+        if (photoVisual != null) photoVisual.gameObject.SetActive(false);
         SoundManager.Play(Sfx.ChestOpen, transform.position + Vector3.up, .7f, 12f);
+        StartCoroutine(OpenLid());
+        if (shardVisual != null) shardVisual.gameObject.SetActive(true);
+        step = Step.MorceauPret;
+        burnDone?.Invoke();
+    }
+
+    // Le couvercle s'ouvre et révèle le morceau de miroir
+    private IEnumerator OpenLid()
+    {
         for (float t = 0; t < .6f; t += Time.deltaTime)
         {
             if (lid != null) lid.localRotation = Quaternion.Euler(-100f * (t / .6f), 0f, 0f);
             yield return null;
         }
-        if (shardVisual != null) shardVisual.gameObject.SetActive(true);
-        step = Step.MorceauPret;
-        onDone?.Invoke();
+        if (lid != null) lid.localRotation = Quaternion.Euler(-100f, 0f, 0f);
     }
 
     // ------------------------------------------------------------------ Création (placeholder)
@@ -223,7 +244,7 @@ public class PhotoReceptacle : MonoBehaviour, IInteractable
         go.transform.SetParent(parent, false);
         go.transform.localPosition = localPos;
         go.transform.localScale = scale;
-        go.GetComponent<Renderer>().material.color = new Color(color.r, color.g, color.b, 1f);
+        go.GetComponent<Renderer>().material = RandomUtil.Lit(new Color(color.r, color.g, color.b, 1f));
         return go.transform;
     }
 }

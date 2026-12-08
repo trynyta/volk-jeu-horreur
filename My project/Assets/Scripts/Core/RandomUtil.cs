@@ -8,14 +8,14 @@ public static class RandomUtil
     {
         for (int i = list.Count - 1; i > 0; i--)
         {
-            int j = Random.Range(0, i + 1);
+            int j = GameRandom.Range(0, i + 1);
             (list[i], list[j]) = (list[j], list[i]);
         }
     }
 
     public static T Pick<T>(IList<T> list)
     {
-        return list == null || list.Count == 0 ? default : list[Random.Range(0, list.Count)];
+        return list == null || list.Count == 0 ? default : list[GameRandom.Range(0, list.Count)];
     }
 
     /// <summary>
@@ -45,5 +45,13 @@ public static class RandomUtil
         GameObject spawned = Object.Instantiate(item.worldPrefab, position, rotation);
         if (spawned.TryGetComponent(out PickupItem pickup)) pickup.Data = item;
         return spawned;
+    }
+
+    /// <summary>Matériau URP Lit teinté : le matériau par défaut d'une primitive est rose dans la build (URP).
+    /// Lit est déjà dans la build car les matériaux de la scène l'utilisent.</summary>
+    public static Material Lit(Color c)
+    {
+        var sh = Shader.Find("Universal Render Pipeline/Lit");
+        return sh != null ? new Material(sh) { color = c } : null;
     }
 }
