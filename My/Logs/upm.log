@@ -1,0 +1,7 @@
+[2026-12-08T20:12:02.301Z][INFO] Command-line: 'C:\\Program Files\\Unity\\Hub\\Editor\\6000.6.10f1\\Editor\\Data\\Resources\\PackageManager\\Server\\UnityPackageManager.exe' server -s 16300 --ipc-path Unity-Upm-16300 -l 2 --log-file E:\\VOLK\\volk-jeu-horreur\\My/Logs/upm.log
+[2026-12-08T20:12:02.323Z][INFO] Detected environment variables:
+  GIT_ASKPASS=
+  GIT_TERMINAL_PROMPT=0
+[2026-12-08T20:12:02.426Z][INFO] IPC server started (IPC path=Unity-Upm-16300).
+[2026-12-08T20:12:02.427Z][INFO] Hint: To connect to this UPM instance, launch Unity with the command-line parameter -upmIpcPath Upm-16300.
+[2026-12-08T20:12:11.476Z][INFO] Shutting down UnityPackageManager.exe: parent process [16300] is no longer running.

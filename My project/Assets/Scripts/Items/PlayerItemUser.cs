@@ -26,10 +26,40 @@ public class PlayerItemUser : MonoBehaviour
     {
         Mouse mouse = Mouse.current;
         if (mouse == null || !GameInput.Allowed) return;
-        if (mouse.leftButton.wasPressedThisFrame) UseSelected();
+        if (mouse.leftButton.wasPressedThisFrame) Prepare();
     }
 
-    private void UseSelected()
+    /// <summary>
+    /// Clic du joueur de ce PC : ce qui dépend de sa vue (où poser, où lancer, croix face au monstre)
+    /// est décidé ici, puis l'action est rejouée à l'identique sur chaque PC (Use).
+    /// </summary>
+    private void Prepare()
+    {
+        ItemData item = inventory.SelectedItem;
+        if (item == null) return;
+        var a = new NetAction { type = NetAction.Use };
+        if (!item.isFake)
+            switch (item.type)
+            {
+                case ItemType.WolfTrap:
+                case ItemType.Mine:
+                    if (!FindTrapSpot(out a.a)) { HUD.Message("Pas de place pour le poser ici."); return; }
+                    a.f = transform.eulerAngles.y;
+                    break;
+                case ItemType.Distraction:
+                    Transform point = throwPoint != null ? throwPoint : transform;
+                    a.a = point.position;
+                    a.q = point.rotation;
+                    break;
+                case ItemType.Cross:
+                    a.ok = FindCrossTarget() != null;
+                    break;
+            }
+        NetGame.Act(a);
+    }
+
+    /// <summary>Utilise l'objet sélectionné (action rejouée, voir Prepare).</summary>
+    public void Use(NetAction a)
     {
         ItemData item = inventory.SelectedItem;
         if (item == null) return;
@@ -51,7 +81,7 @@ public class PlayerItemUser : MonoBehaviour
                 break;
 
             case ItemType.Distraction:
-                if (Throw(item)) Consume();
+                if (Throw(item, a.a, a.q)) Consume();
                 break;
 
             case ItemType.SlowMonster:
@@ -77,15 +107,19 @@ public class PlayerItemUser : MonoBehaviour
                 break;
 
             case ItemType.WolfTrap:
-                if (PlaceTrap(PlacedTrap.Kind.PiegeALoup, item.worldPrefab)) { HUD.Message("Piège à loup posé."); Consume(); }
+                PlaceTrap(PlacedTrap.Kind.PiegeALoup, item.worldPrefab, a.a, a.f);
+                HUD.Message("Piège à loup posé.");
+                Consume();
                 break;
 
             case ItemType.Mine:
-                if (PlaceTrap(PlacedTrap.Kind.Mine, item.worldPrefab)) { HUD.Message("Mine posée. Ne marche pas dessus."); Consume(); }
+                PlaceTrap(PlacedTrap.Kind.Mine, item.worldPrefab, a.a, a.f);
+                HUD.Message("Mine posée. Ne marche pas dessus.");
+                Consume();
                 break;
 
             case ItemType.Cross:
-                UseCross();
+                UseCross(a.ok);
                 break;
 
             default:
@@ -107,24 +141,27 @@ public class PlayerItemUser : MonoBehaviour
     [Tooltip("Angle max entre le regard et le monstre pour la croix")]
     [SerializeField] private float crossAngle = 50f;
 
-    /// <summary>Pose un piège / une mine au sol devant le joueur.</summary>
-    private bool PlaceTrap(PlacedTrap.Kind kind, GameObject itemPrefab)
+    /// <summary>Point au sol devant le joueur où poser un piège / une mine (faux s'il n'y a pas la place).</summary>
+    private bool FindTrapSpot(out Vector3 spot)
     {
+        spot = default;
         Vector3 fwd = transform.forward; fwd.y = 0f; fwd.Normalize();
         Vector3 probe = transform.position + fwd * placeDistance + Vector3.up * 1f;
         if (Physics.CheckSphere(probe, .2f, ~0, QueryTriggerInteraction.Ignore) ||
             !Physics.Raycast(probe, Vector3.down, out RaycastHit hit, 2.5f, ~0, QueryTriggerInteraction.Ignore))
-        {
-            HUD.Message("Pas de place pour le poser ici.");
             return false;
-        }
-        PlacedTrap.Create(kind, hit.point + Vector3.up * .01f, transform.eulerAngles.y, itemPrefab);
-        SoundManager.Play(Sfx.Drop, hit.point, .6f, 8f);
+        spot = hit.point + Vector3.up * .01f;
         return true;
     }
 
-    /// <summary>Croix brandie face au monstre : il est étourdi, la croix brûle (1 utilisation).</summary>
-    private void UseCross()
+    private static void PlaceTrap(PlacedTrap.Kind kind, GameObject itemPrefab, Vector3 spot, float yaw)
+    {
+        PlacedTrap.Create(kind, spot, yaw, itemPrefab);
+        SoundManager.Play(Sfx.Drop, spot, .6f, 8f);
+    }
+
+    /// <summary>Le vrai monstre face à la croix : à portée, devant le regard, sans mur entre les deux.</summary>
+    private Monster FindCrossTarget()
     {
         Transform eye = Camera.main != null ? Camera.main.transform : transform;
         foreach (Monster m in Monster.All)
@@ -134,14 +171,25 @@ public class PlayerItemUser : MonoBehaviour
             if (to.magnitude > crossRange || Vector3.Angle(eye.forward, to) > crossAngle) continue;
             if (Physics.Raycast(eye.position, to.normalized, out RaycastHit hit, to.magnitude, ~0, QueryTriggerInteraction.Ignore)
                 && !hit.transform.IsChildOf(m.transform)) continue;
+            return m;
+        }
+        return null;
+    }
 
-            m.Stun(MonsterProgression.Current.crossStun);
-            SoundManager.Play2D(Sfx.AltarDeposit, 1f, 1.4f);
-            HUD.Message("La croix s'embrase ! Le monstre est étourdi.", 3f);
-            Consume();
+    /// <summary>Croix brandie face au monstre : il est étourdi, la croix brûle (1 utilisation).</summary>
+    private void UseCross(bool hit)
+    {
+        Monster target = null;
+        foreach (Monster m in Monster.All) if (m != null && !m.IsDead) { target = m; break; }
+        if (!hit || target == null)
+        {
+            HUD.Message("La croix ne réagit pas... rien à repousser ici.");
             return;
         }
-        HUD.Message("La croix ne réagit pas... rien à repousser ici.");
+        target.Stun(MonsterProgression.Current.crossStun);
+        SoundManager.Play2D(Sfx.AltarDeposit, 1f, 1.4f);
+        HUD.Message("La croix s'embrase ! Le monstre est étourdi.", 3f);
+        Consume();
     }
 
     private void SlowNearbyMonsters(ItemData item)
@@ -165,7 +213,7 @@ public class PlayerItemUser : MonoBehaviour
         Consume();
     }
 
-    private bool Throw(ItemData item)
+    private bool Throw(ItemData item, Vector3 position, Quaternion rotation)
     {
         if (item.worldPrefab == null)
         {
@@ -173,8 +221,7 @@ public class PlayerItemUser : MonoBehaviour
             return false;
         }
 
-        Transform point = throwPoint != null ? throwPoint : transform;
-        GameObject thrown = Instantiate(item.worldPrefab, point.position, point.rotation);
+        GameObject thrown = Instantiate(item.worldPrefab, position, rotation);
 
         // Un objet lancé ne se ramasse plus : sinon distractions infinies.
         if (thrown.TryGetComponent(out PickupItem pickup)) Destroy(pickup);
@@ -183,8 +230,8 @@ public class PlayerItemUser : MonoBehaviour
         if (!thrown.TryGetComponent(out NoiseOnImpact noise)) noise = thrown.AddComponent<NoiseOnImpact>();
         noise.Configure(item.value);
 
-        rb.AddForce(point.forward * throwForce, ForceMode.VelocityChange);
-        SoundManager.Play(Sfx.Throw, point.position, 0.6f, 8f);
+        rb.AddForce(rotation * Vector3.forward * throwForce, ForceMode.VelocityChange);
+        SoundManager.Play(Sfx.Throw, position, 0.6f, 8f);
         return true;
     }
 }

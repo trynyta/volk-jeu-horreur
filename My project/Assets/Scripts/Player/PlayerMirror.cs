@@ -21,10 +21,19 @@ public class PlayerMirror : MonoBehaviour
     private Transform mirrorVisual;
     private float progress;
     private bool hintShown;
+    private PlayerController owner;
+    private PlayerHiding hiding;
+
+    /// <summary>Miroir levé (clic droit du joueur de ce PC, ou reçu du réseau pour l'autre joueur).</summary>
+    public bool Raised { get; private set; }
+    /// <summary>Coop : l'autre joueur lève son miroir.</summary>
+    public bool NetRaised { get; set; }
 
     private void Start()
     {
-        cam = Camera.main != null ? Camera.main.transform : transform;
+        owner = GetComponent<PlayerController>();
+        hiding = GetComponent<PlayerHiding>();
+        cam = owner != null && owner.CameraTransform != null ? owner.CameraTransform : transform;
         mirrorVisual = BuildVisual(cam);
         mirrorVisual.gameObject.SetActive(false);
     }
@@ -33,13 +42,16 @@ public class PlayerMirror : MonoBehaviour
     {
         var rm = RitualManager.Instance;
         var gm = GameManager.Instance;
-        bool active = rm != null && rm.HasMirror && (gm == null || (!gm.IsGameOver && !gm.IsVictory)) && !PlayerHiding.IsHidden;
+        bool proxy = owner != null && owner.IsProxy;
+        bool active = rm != null && rm.HasMirror && (gm == null || (!gm.IsGameOver && !gm.IsVictory))
+                      && (hiding == null || hiding.Current == null) && (owner == null || !owner.Downed);
         Mouse mouse = Mouse.current;
-        bool raised = active && GameInput.Allowed && mouse != null && mouse.rightButton.isPressed;
+        bool raised = active && (proxy ? NetRaised : GameInput.Allowed && mouse != null && mouse.rightButton.isPressed);
+        Raised = raised;
 
         if (mirrorVisual != null && mirrorVisual.gameObject.activeSelf != raised) mirrorVisual.gameObject.SetActive(raised);
 
-        if (active && !hintShown)
+        if (active && !hintShown && !proxy)
         {
             hintShown = true;
             HUD.Message("Maintiens le clic droit pour lever le miroir face au vrai loup.", 5f);
@@ -61,14 +73,13 @@ public class PlayerMirror : MonoBehaviour
         // Il se voit : il se fige pendant qu'on lui montre son reflet
         target.Stun(.3f);
         progress += Time.deltaTime;
-        HUD.Prompt($"Il voit son reflet... ({Mathf.RoundToInt(Mathf.Clamp01(progress / showTime) * 100f)} %)");
+        if (!proxy) HUD.Prompt($"Il voit son reflet... ({Mathf.RoundToInt(Mathf.Clamp01(progress / showTime) * 100f)} %)");
 
-        if (progress >= showTime)
+        // Coop : l'hôte décide (il voit le vrai monstre et le miroir des deux joueurs)
+        if (progress >= showTime && !Net.IsClient)
         {
             progress = 0f;
-            SoundManager.Play(Sfx.Impact, target.HeadPosition, 1f, 30f, 0f);   // le reflet se brise dans son regard
-            SoundManager.Play(Sfx.MonsterDeath, target.HeadPosition, 1f, 60f, 0f);
-            if (gm != null) gm.StartVictory(target);
+            NetGame.World(new NetAction { type = NetAction.Victory, a = target.transform.position });
         }
     }
 
@@ -118,7 +129,7 @@ public class PlayerMirror : MonoBehaviour
         Destroy(frame.GetComponent<Collider>());
         frame.transform.SetParent(root, false);
         frame.transform.localScale = new Vector3(.22f, .3f, .015f);
-        frame.GetComponent<Renderer>().material.color = new Color(.2f, .12f, .06f);
+        frame.GetComponent<Renderer>().material = RandomUtil.Lit(new Color(.2f, .12f, .06f));
         frame.GetComponent<Renderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
 
         var glass = GameObject.CreatePrimitive(PrimitiveType.Cube);

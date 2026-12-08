@@ -97,7 +97,7 @@ public static class FamilyPhoto
         go.transform.SetParent(parent, false);
         go.transform.localPosition = localPos;
         go.transform.localScale = scale;
-        go.GetComponent<Renderer>().material.color = color;
+        go.GetComponent<Renderer>().material = RandomUtil.Lit(color);
         return go;
     }
 }

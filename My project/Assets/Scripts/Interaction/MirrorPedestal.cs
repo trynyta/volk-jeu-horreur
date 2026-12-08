@@ -103,7 +103,7 @@ public class MirrorPedestal : MonoBehaviour, IInteractable
         go.transform.SetParent(parent, false);
         go.transform.localPosition = localPos;
         go.transform.localScale = scale;
-        go.GetComponent<Renderer>().material.color = new Color(color.r, color.g, color.b, 1f);
+        go.GetComponent<Renderer>().material = RandomUtil.Lit(new Color(color.r, color.g, color.b, 1f));
         return go.transform;
     }
 }

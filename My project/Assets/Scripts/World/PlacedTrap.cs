@@ -22,6 +22,7 @@ public class PlacedTrap : MonoBehaviour
 
     private float armTimer;
     private bool triggered;
+    private bool sent;   // coop : déclenchement envoyé, en attente de l'action
     private Transform jawL, jawR;
     private Light blink;
 
@@ -93,7 +94,7 @@ public class PlacedTrap : MonoBehaviour
         go.transform.SetParent(transform, false);
         go.transform.localPosition = pos;
         go.transform.localScale = scale;
-        go.GetComponent<Renderer>().material.color = color;
+        go.GetComponent<Renderer>().material = RandomUtil.Lit(color);
         return go;
     }
 
@@ -104,22 +105,48 @@ public class PlacedTrap : MonoBehaviour
         armTimer += Time.deltaTime;
         if (armTimer < armDelay) return;
 
-        foreach (Monster m in Monster.All)
-        {
-            if (m == null || m.IsDead) continue;
-            if (Flat(m.transform.position - transform.position) <= monsterRadius) { TriggerOnMonster(m); return; }
-        }
+        if (sent) return;
+        // Le monstre : vu par l'hôte seulement (coop). Le joueur : chaque PC vérifie le sien.
+        if (!Net.IsClient)
+            foreach (Monster m in Monster.All)
+            {
+                if (m == null || m.IsDead) continue;
+                if (Flat(m.transform.position - transform.position) <= monsterRadius)
+                {
+                    sent = true;
+                    NetGame.World(new NetAction { type = NetAction.TrapMonster, id = NetGame.IdOf(this) });
+                    return;
+                }
+            }
 
         var player = PlayerRef();
-        if (player != null && !PlayerHiding.IsHidden && !Cheats.Invisible && Flat(player.transform.position - transform.position) <= playerRadius
+        if (player != null && !PlayerHiding.IsHidden && !player.Untargetable && Flat(player.transform.position - transform.position) <= playerRadius
             && Mathf.Abs(player.transform.position.y - transform.position.y) < 1f)
-            TriggerOnPlayer(player);
+        {
+            sent = true;
+            NetGame.Act(new NetAction { type = NetAction.TrapStep, id = NetGame.IdOf(this) });
+        }
+    }
+
+    /// <summary>Action rejouée : le monstre marche dessus.</summary>
+    public void NetTriggerMonster()
+    {
+        var m = MonsterDirector.Instance != null ? MonsterDirector.Instance.Current : null;
+        if (triggered || m == null) return;
+        TriggerOnMonster(m);
+    }
+
+    /// <summary>Action rejouée : ce joueur marche dessus.</summary>
+    public void NetTriggerPlayer(PlayerController p)
+    {
+        if (triggered || p == null) return;
+        TriggerOnPlayer(p);
     }
 
     private static PlayerController cachedPlayer;
     private static PlayerController PlayerRef()
     {
-        if (cachedPlayer == null) cachedPlayer = FindAnyObjectByType<PlayerController>();
+        if (cachedPlayer == null) cachedPlayer = PlayerController.Local;
         return cachedPlayer;
     }
 

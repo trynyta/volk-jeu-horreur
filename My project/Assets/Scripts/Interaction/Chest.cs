@@ -85,8 +85,10 @@ public class Chest : MonoBehaviour, IHoldInteractable
         if (!configured)
         {
             // Piégé = piège à la place de l'objet (consignes : item OU piège)
-            trap = UnityEngine.Random.value < trapChance ? RandomUtil.Pick(possibleTraps) : ChestTrap.None;
-            if (!lootLocked) loot = trap != ChestTrap.None || UnityEngine.Random.value < emptyChance ? null : RollLoot();
+            // Tirage propre à ce coffre : identique sur les deux PC en coop
+            var r = GameRandom.Keyed(transform.position);
+            trap = r.NextDouble() < trapChance && possibleTraps.Length > 0 ? possibleTraps[r.Next(possibleTraps.Length)] : ChestTrap.None;
+            if (!lootLocked) loot = trap != ChestTrap.None || r.NextDouble() < emptyChance ? null : RollLoot(r);
         }
         UpdateTell();
     }
@@ -108,7 +110,7 @@ public class Chest : MonoBehaviour, IHoldInteractable
         lootLocked = true;
     }
 
-    private ItemData RollLoot()
+    private ItemData RollLoot(System.Random r)
     {
         if (lootTable == null || lootTable.Length == 0) return null;
 
@@ -116,7 +118,7 @@ public class Chest : MonoBehaviour, IHoldInteractable
         foreach (LootEntry entry in lootTable) total += entry.weight;
         if (total <= 0f) return null;
 
-        float roll = UnityEngine.Random.value * total;
+        float roll = (float)r.NextDouble() * total;
         foreach (LootEntry entry in lootTable)
         {
             roll -= entry.weight;
@@ -198,7 +200,7 @@ public class Chest : MonoBehaviour, IHoldInteractable
                 break;
 
             case ChestTrap.ChauvesSouris:
-                BatSwarm.Spawn(transform.position + Vector3.up * .5f);
+                if (!Net.ApplyingRemote) BatSwarm.Spawn(transform.position + Vector3.up * .5f);   // screamer pour celui qui ouvre
                 HUD.Message(string.Empty);
                 break;
         }

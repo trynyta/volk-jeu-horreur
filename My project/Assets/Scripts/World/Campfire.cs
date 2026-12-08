@@ -61,7 +61,8 @@ public class Campfire : MonoBehaviour, IInteractable
 
     private static Inventory PlayerInv()
     {
-        if (playerInventory == null) playerInventory = FindAnyObjectByType<Inventory>();
+        if (playerInventory == null)
+            playerInventory = PlayerController.Local != null ? PlayerController.Local.GetComponent<Inventory>() : FindAnyObjectByType<Inventory>();   // en coop : pas celui du double
         return playerInventory;
     }
 

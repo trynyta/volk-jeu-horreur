@@ -108,7 +108,7 @@ public class Door : MonoBehaviour, IInteractable
 
             case LockType.Code:
                 if (CodePanel.Instance == null) { Debug.LogWarning("Door : aucun CodePanel dans le HUD.", this); return; }
-                CodePanel.Instance.Show(zone.displayName, zone.code, ok => { if (ok) Unlock(); }, interactor.GetComponent<PlayerController>());
+                CodePanel.Instance.Show(zone.displayName, zone.code, ok => { if (ok) NetGame.Act(new NetAction { type = NetAction.Unlock, id = NetGame.IdOf(this) }); }, interactor.GetComponent<PlayerController>());
                 break;
 
             default:
@@ -117,8 +117,9 @@ public class Door : MonoBehaviour, IInteractable
         }
     }
 
-    private void Unlock()
+    public void Unlock()
     {
+        if (!IsLocked) return;   // coop : déjà ouverte par l'autre joueur
         if (ZoneManager.Instance != null) ZoneManager.Instance.Open(zone);
         else zone.SetOpen(true);
         if (!isOpen) Toggle();
@@ -135,9 +136,13 @@ public class Door : MonoBehaviour, IInteractable
 
     private bool HasKey(GameObject interactor = null)
     {
-        if (interactor != null && interactor.TryGetComponent(out KeyRing r)) playerKeys = r;
-        if (playerKeys == null) playerKeys = FindAnyObjectByType<KeyRing>();
-        return playerKeys != null && playerKeys.Has(zone.keyId);
+        KeyRing r = interactor != null ? interactor.GetComponent<KeyRing>() : null;   // celui qui ouvre (le double de l'autre joueur en coop)
+        if (r == null)
+        {
+            if (playerKeys == null && PlayerController.Local != null) playerKeys = PlayerController.Local.GetComponent<KeyRing>();
+            r = playerKeys;
+        }
+        return r != null && r.Has(zone.keyId);
     }
 
     private void Update()

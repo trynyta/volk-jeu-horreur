@@ -14,6 +14,7 @@ public class MonsterDoorOpener : MonoBehaviour
 
     private void Update()
     {
+        if (Net.IsClient) return;   // coop : l'hôte ouvre, l'invité reçoit l'action
         timer -= Time.deltaTime;
         if (timer > 0f) return;
         timer = checkInterval;
@@ -23,7 +24,8 @@ public class MonsterDoorOpener : MonoBehaviour
         for (int i = 0; i < n; i++)
         {
             var door = hits[i].GetComponentInParent<Door>();
-            if (door != null && !door.IsOpen && !door.IsLocked) door.OpenBy(gameObject);
+            if (door != null && !door.IsOpen && !door.IsLocked)
+                NetGame.World(new NetAction { type = NetAction.MonsterDoor, id = NetGame.IdOf(door) });
         }
     }
 }

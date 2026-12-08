@@ -35,6 +35,7 @@ public static class NoiseSystem
         if (radius <= 0f) return;
 
         OnNoise?.Invoke(new NoiseEvent(position, radius, source));
+        NetGame.ForwardNoise(position, radius, source);   // coop : le monstre (chez l'hôte) entend aussi l'invité
 
         if (DebugDraw) DrawCircle(position, radius, Color.yellow, 0.5f);
     }

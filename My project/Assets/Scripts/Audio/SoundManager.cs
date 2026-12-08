@@ -94,6 +94,7 @@ public class SoundManager : MonoBehaviour
     /// <summary>Joue un son dans le monde. maxDistance = au-delà, on ne l'entend plus.</summary>
     public static void Play(Sfx id, Vector3 position, float volume = 1f, float maxDistance = 25f, float pitchJitter = 0.06f)
     {
+        if (Net.Relaying) Net.SendSound?.Invoke(id, position, volume, maxDistance);   // coop : son de l'IA du monstre, joué aussi chez l'invité
         SoundManager m = Instance;
         if (m == null) return;
         AudioSource src = m.NextVoice();
@@ -106,6 +107,7 @@ public class SoundManager : MonoBehaviour
     /// <summary>Joue un son « dans la tête » du joueur (interface, musique, cœur).</summary>
     public static void Play2D(Sfx id, float volume = 1f, float pitch = 1f)
     {
+        if (Net.ApplyingRemote) return;   // coop : son « dans la tête » de l'autre joueur
         SoundManager m = Instance;
         if (m == null) return;
         AudioSource src = m.NextVoice();

@@ -31,6 +31,7 @@ public class ZoneManager : MonoBehaviour
     {
         Instance = this;
         zones = FindObjectsByType<Zone>(FindObjectsInactive.Include);
+        System.Array.Sort(zones, (a, b) => string.CompareOrdinal(a.zoneId + a.name, b.zoneId + b.name)); // même ordre sur les deux PC (coop)
         GenerateCodes();
 
         foreach (Zone z in zones)
@@ -56,7 +57,7 @@ public class ZoneManager : MonoBehaviour
             if (string.IsNullOrEmpty(z.code) || z.code.Length != codeLength)
             {
                 string c;
-                do c = UnityEngine.Random.Range(0, (int)Mathf.Pow(10, codeLength)).ToString(new string('0', codeLength));
+                do c = GameRandom.Range(0, (int)Mathf.Pow(10, codeLength)).ToString(new string('0', codeLength));
                 while (!used.Add(c));
                 z.code = c;
             }

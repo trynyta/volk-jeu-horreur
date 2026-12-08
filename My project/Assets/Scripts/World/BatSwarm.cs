@@ -34,8 +34,7 @@ public class BatSwarm : MonoBehaviour
         {
             var b = GameObject.CreatePrimitive(PrimitiveType.Cube);
             Destroy(b.GetComponent<Collider>());
-            // Matériau par défaut du cube, teinté noir (pas de Shader.Find : le shader pourrait manquer dans la build)
-            b.GetComponent<Renderer>().material.color = new Color(.03f, .02f, .02f);
+            b.GetComponent<Renderer>().material = RandomUtil.Lit(new Color(.03f, .02f, .02f));
             b.transform.SetParent(transform, false);
             b.transform.localPosition = Random.insideUnitSphere * .3f;
             b.transform.localScale = new Vector3(.35f, .04f, .15f);
