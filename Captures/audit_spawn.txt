@@ -1,0 +1,121 @@
+79 points, 79 avec défaut
+point | zone | défaut
+SP_Salon_01 | Salon | FLOTTE 0,05 m au-dessus de Dalle_Sud  @ (-8.50, 0.05, -5.50)
+SP_Salon_02 | Salon | FLOTTE 0,05 m au-dessus de Dalle_Sud  @ (-3.88, 0.05, -5.72)
+SP_Salon_03 | Salon | FLOTTE 0,05 m au-dessus de Dalle_Sud  @ (-8.50, 0.05, -0.50)
+SP_Salon_04 | Salon | FLOTTE 0,05 m au-dessus de Dalle_Sud  @ (-4.00, 0.05, -0.50)
+SP_Salon_05 | Salon | FLOTTE 0,05 m au-dessus de Dalle_Sud  @ (-7.94, 0.05, -2.55)
+SP_Debarras_01 | Debarras | FLOTTE 0,05 m au-dessus de Dalle_Nord  @ (5.50, 3.05, 2.50)
+SP_Debarras_02 | Debarras | FLOTTE 0,05 m au-dessus de Dalle_Nord  @ (8.50, 3.05, 2.50)
+SP_Debarras_03 | Debarras | FLOTTE 0,05 m au-dessus de Dalle_Nord  @ (5.74, 3.05, 5.44)
+SP_Debarras_04 | Debarras | FLOTTE 0,05 m au-dessus de Dalle_Nord  @ (8.50, 3.05, 5.50)
+SP_Debarras_05 | Debarras | FLOTTE 0,05 m au-dessus de Dalle_Nord  @ (7.00, 3.05, 4.00)
+SP_Abri_01 | Abri | FLOTTE 0,05 m au-dessus de Sol_Jardin  @ (-19.50, 0.05, 19.50)
+SP_SalleAManger_01 | SalleAManger | FLOTTE 0,05 m au-dessus de Dalle_Sud  @ (-8.50, 0.05, 2.50)
+SP_SalleAManger_02 | SalleAManger | FLOTTE 0,05 m au-dessus de Dalle_Sud  @ (2.50, 0.05, 2.50)
+SP_SalleAManger_03 | SalleAManger | FLOTTE 0,05 m au-dessus de Dalle_Ouest  @ (-8.50, 0.05, 5.50)
+SP_SalleAManger_04 | SalleAManger | FLOTTE 0,05 m au-dessus de Dalle_Ouest  @ (2.50, 0.05, 5.50)
+SP_SalleAManger_05 | SalleAManger | FLOTTE 0,05 m au-dessus de Dalle_Sud  @ (-2.94, 0.05, 4.24)
+SP_Cellier_01 | SousSol | FLOTTE 0,05 m au-dessus de Dalle_Sud  @ (5.00, 0.05, 2.00)
+SP_Cellier_02 | SousSol | FLOTTE 0,05 m au-dessus de Dalle_Sud  @ (9.00, 0.05, 2.00)
+SP_Cellier_03 | SousSol | FLOTTE 0,05 m au-dessus de Dalle_Sud  @ (5.00, 0.05, 4.50)
+SP_Cellier_04 | SousSol | FLOTTE 0,05 m au-dessus de Dalle_Sud  @ (7.00, 0.05, 4.00)
+SP_Cave_01 | SousSol | FLOTTE 0,05 m au-dessus de Dalle  @ (-0.80, -2.95, -5.80)
+SP_Cave_02 | SousSol | FLOTTE 0,05 m au-dessus de Dalle  @ (8.80, -2.95, -5.80)
+SP_Cave_03 | SousSol | FLOTTE 0,05 m au-dessus de Dalle  @ (-0.80, -2.95, 5.80)
+SP_Cave_04 | SousSol | FLOTTE 0,05 m au-dessus de Dalle  @ (4.00, -2.95, 0.00)
+SP_Cave_05 | SousSol | FLOTTE 0,05 m au-dessus de Dalle  @ (8.80, -2.95, 2.00)
+SP_Chaufferie_01 | Chaufferie | FLOTTE 0,05 m au-dessus de Dalle  @ (-8.50, -2.95, -5.50)
+SP_Chaufferie_02 | Chaufferie | FLOTTE 0,05 m au-dessus de Dalle  @ (-3.50, -2.95, -5.50)
+SP_Chaufferie_03 | Chaufferie | FLOTTE 0,05 m au-dessus de Dalle  @ (-8.50, -2.95, 5.50)
+SP_Chaufferie_04 | Chaufferie | FLOTTE 0,05 m au-dessus de Dalle  @ (-3.50, -2.95, 5.50)
+SP_Chaufferie_05 | Chaufferie | FLOTTE 0,05 m au-dessus de Dalle  @ (-6.00, -2.95, 0.00)
+SP_Placard_01 | Placard | FLOTTE 0,05 m au-dessus de Dalle_Nord  @ (-1.00, 6.05, 2.50)
+SP_Placard_02 | Placard | FLOTTE 0,05 m au-dessus de Dalle_Nord  @ (-1.00, 6.05, 5.50)
+SP_Placard_03 | Placard | FLOTTE 0,05 m au-dessus de Dalle_Nord  @ (1.00, 6.05, 5.50)
+SP_Placard_04 | Placard | FLOTTE 0,05 m au-dessus de Dalle_Nord  @ (0.00, 6.05, 4.00)
+SP_Entree_01 | Entree | FLOTTE 0,05 m au-dessus de Dalle_Sud  @ (-1.50, 0.05, -5.80)
+SP_Entree_02 | Entree | FLOTTE 0,05 m au-dessus de Dalle_Sud  @ (-1.26, 0.05, -0.24)
+SP_Entree_03 | Entree | FLOTTE 0,05 m au-dessus de Dalle_Sud  @ (-0.18, 0.05, -3.18)
+SP_Grenier_01 | Grenier | FLOTTE 0,05 m au-dessus de Dalle_Sud  @ (-8.50, 6.05, -5.50)
+SP_Grenier_02 | Grenier | FLOTTE 0,05 m au-dessus de Dalle_Ouest  @ (-6.44, 6.05, -2.76)
+SP_Grenier_03 | Grenier | FLOTTE 0,05 m au-dessus de Dalle_Nord  @ (-3.60, 6.05, 0.80)
+SP_Grenier_04 | Grenier | FLOTTE 0,05 m au-dessus de Dalle_Nord  @ (-6.25, 6.05, 0.00)
+SP_Palier1_01 | Etage1 | FLOTTE 0,05 m au-dessus de Dalle_Ouest  @ (0.50, 3.05, -3.00)
+SP_Chambre1_01 | Etage1 | FLOTTE 0,05 m au-dessus de Dalle_Sud  @ (-8.32, 3.05, -5.68)
+SP_Chambre1_02 | Etage1 | FLOTTE 0,05 m au-dessus de Dalle_Ouest  @ (-8.50, 3.05, -0.50)
+SP_Chambre1_03 | Etage1 | FLOTTE 0,05 m au-dessus de Dalle_Ouest  @ (-4.00, 3.05, -0.50)
+SP_Chambre1_04 | Etage1 | FLOTTE 0,05 m au-dessus de Dalle_Ouest  @ (-6.25, 3.05, -3.00)
+SP_Chambre2_01 | Etage1 | FLOTTE 0,05 m au-dessus de Dalle_Sud  @ (8.50, 3.05, -5.50)
+SP_Chambre2_02 | Etage1 | FLOTTE 0,05 m au-dessus de Dalle_Nord  @ (4.00, 3.05, 0.00)
+SP_Chambre2_03 | Etage1 | FLOTTE 0,05 m au-dessus de Dalle_Est  @ (8.50, 3.05, -0.50)
+SP_Chambre2_04 | Etage1 | FLOTTE 0,05 m au-dessus de Dalle_Est  @ (6.25, 3.05, -3.00)
+SP_SalleDeBain_01 | Etage1 | FLOTTE 0,05 m au-dessus de Dalle_Nord  @ (-1.00, 3.05, 2.50)
+SP_SalleDeBain_02 | Etage1 | FLOTTE 0,05 m au-dessus de Dalle_Nord  @ (2.50, 3.05, 2.50)
+SP_SalleDeBain_03 | Etage1 | FLOTTE 0,05 m au-dessus de Dalle_Nord  @ (-1.00, 3.05, 5.50)
+SP_SalleDeBain_04 | Etage1 | FLOTTE 0,05 m au-dessus de Dalle_Nord  @ (2.50, 3.05, 5.50)
+SP_SalleDeBain_05 | Etage1 | FLOTTE 0,05 m au-dessus de Dalle_Nord  @ (0.75, 3.05, 4.00)
+SP_Chambre3_01 | Chambre3 | FLOTTE 0,05 m au-dessus de Dalle_Nord  @ (-8.50, 3.05, 2.50)
+SP_Chambre3_02 | Chambre3 | FLOTTE 0,05 m au-dessus de Dalle_Nord  @ (-4.00, 3.05, 2.50)
+SP_Chambre3_03 | Chambre3 | FLOTTE 0,05 m au-dessus de Dalle_Nord  @ (-8.50, 3.05, 5.50)
+SP_Chambre3_04 | Chambre3 | FLOTTE 0,05 m au-dessus de Dalle_Nord  @ (-4.00, 3.05, 5.75)
+SP_Chambre3_05 | Chambre3 | FLOTTE 0,05 m au-dessus de Dalle_Nord  @ (-6.25, 3.05, 4.00)
+SP_Palier2_01 | Etage2 | FLOTTE 0,05 m au-dessus de Dalle_Sud  @ (1.50, 6.05, -6.00)
+SP_Palier2_02 | Etage2 | FLOTTE 0,05 m au-dessus de Dalle_Est  @ (1.50, 6.05, -1.00)
+SP_ChambreEnfant_01 | Etage2 | FLOTTE 0,05 m au-dessus de Dalle_Sud  @ (4.00, 6.05, -5.50)
+SP_ChambreEnfant_02 | Etage2 | FLOTTE 0,05 m au-dessus de Dalle_Sud  @ (8.44, 6.05, -5.74)
+SP_ChambreEnfant_03 | Etage2 | FLOTTE 0,05 m au-dessus de Mur_2  @ (4.00, 6.05, 5.50)
+SP_ChambreEnfant_04 | Etage2 | FLOTTE 0,05 m au-dessus de Dalle_Nord  @ (8.50, 6.05, 5.50)
+SP_ChambreEnfant_05 | Etage2 | FLOTTE 0,05 m au-dessus de Dalle_Nord  @ (6.25, 6.05, 0.00)
+SP_Cuisine_01 | Cuisine | FLOTTE 0,05 m au-dessus de Dalle_Sud  @ (8.50, 0.05, -5.25)
+SP_Cuisine_02 | Cuisine | FLOTTE 0,05 m au-dessus de Dalle_Sud  @ (4.00, 0.05, -0.50)
+SP_Cuisine_03 | Cuisine | FLOTTE 0,05 m au-dessus de Dalle_Sud  @ (8.50, 0.05, -0.50)
+SP_Cuisine_04 | Cuisine | FLOTTE 0,05 m au-dessus de Dalle_Sud  @ (6.25, 0.05, -3.00)
+SP_Jardin_01 | Jardin | FLOTTE 0,05 m au-dessus de Sol_Jardin  @ (-16.11, 0.05, -18.90)
+SP_Jardin_02 | Jardin | FLOTTE 0,05 m au-dessus de Sol_Jardin  @ (14.65, 0.05, -17.35)
+SP_Jardin_03 | Jardin | FLOTTE 0,05 m au-dessus de Sol_Jardin  @ (22.00, 0.05, 0.00)
+SP_Jardin_04 | Jardin | FLOTTE 0,05 m au-dessus de Sol_Jardin  @ (-11.86, 0.05, -5.13)
+SP_Jardin_05 | Jardin | FLOTTE 0,05 m au-dessus de Sol_Jardin  @ (-0.43, 0.05, 19.75)
+SP_Jardin_06 | Jardin | FLOTTE 0,05 m au-dessus de Sol_Jardin  @ (15.00, 0.05, 14.00)
+SP_Jardin_07 | Jardin | FLOTTE 0,05 m au-dessus de Sol_Jardin  @ (-13.75, 0.05, 12.17)
+SP_Jardin_08 | Jardin | FLOTTE 0,05 m au-dessus de Sol_Jardin  @ (11.87, 0.05, -11.87)
+
+CLÉ VOITURE (12.99, 1.09, -13.76) : 
+
+prefab | pivot - bas du rendu (m) | taille
+Adrenaline | 0,120 | collision bas 0,000 m sous le rendu, taille 0,29x0,70x0,29 vs rendu 0,29x0,70x0,29
+Bouteille | 0,150 | collision bas 0,000 m sous le rendu, taille 0,20x0,70x0,20 vs rendu 0,20x0,70x0,20
+Croix | 0,200 | collision bas 0,000 m sous le rendu, taille 0,42x0,70x0,11 vs rendu 0,42x0,70x0,11
+Croix_Fausse | 0,200 | collision bas 0,000 m sous le rendu, taille 0,42x0,70x0,11 vs rendu 0,42x0,70x0,11
+Pile | 0,080 | collision bas 0,000 m sous le rendu, taille 0,35x0,56x0,35 vs rendu 0,35x0,56x0,35
+Sel | 0,110 | collision bas 0,000 m sous le rendu, taille 0,57x0,70x0,38 vs rendu 0,57x0,70x0,38
+Allumette | 0,020 | collision bas 0,000 m sous le rendu, taille 0,42x0,14x0,28 vs rendu 0,28x0,05x0,44
+BoissonEndurance | 0,140 | collision bas 0,000 m sous le rendu, taille 0,25x0,70x0,25 vs rendu 0,16x0,55x0,16
+Bougie | 0,120 | collision bas 0,000 m sous le rendu, taille 0,20x0,70x0,20 vs rendu 0,41x0,42x0,34
+BougieAllumee | 0,120 | collision bas 0,000 m sous le rendu, taille 0,20x0,70x0,20 vs rendu 0,41x0,48x0,34
+Croix | 0,150 | collision bas 0,000 m sous le rendu, taille 0,12x0,62x0,08 vs rendu 0,33x0,05x0,70
+Mine | 0,050 | collision bas 0,000 m sous le rendu, taille 0,62x0,21x0,62 vs rendu 0,70x0,21x0,64
+PiegeALoup | 0,040 | collision bas 0,000 m sous le rendu, taille 0,40x0,08x0,40 vs rendu 0,81x0,07x0,42
+Pile | 0,100 | collision bas 0,000 m sous le rendu, taille 0,28x0,70x0,28 vs rendu 0,12x0,21x0,12
+Cle | 0,018 | collision bas 0,147 m sous le rendu, taille 1,05x0,42x0,53 vs rendu 0,57x0,09x0,14
+NoteCode | 0,002 | collision bas 0,119 m sous le rendu, taille 0,63x0,25x0,80 vs rendu 0,40x0,04x0,56
+Coffre | 0,002 | collision bas -0,002 m sous le rendu, taille 0,82x0,48x0,52 vs rendu 0,87x0,54x0,47
+CoffreACode | 0,002 | collision bas -0,002 m sous le rendu, taille 0,82x0,48x0,52 vs rendu 0,87x0,54x0,50
+
+APRÈS POSE : pire écart 0,180 m — Allumette à SP_Salon_01 (0,180 m, Dalle_Sud)
+  Allumette (physique : tombe en jeu) : 0,180 m
+  PiegeALoup (physique : tombe en jeu) : 0,160 m
+  Mine (physique : tombe en jeu) : 0,150 m
+  Pile (physique : tombe en jeu) : 0,120 m
+  Sel (physique : tombe en jeu) : 0,090 m
+  Adrenaline (physique : tombe en jeu) : 0,080 m
+  Bougie (physique : tombe en jeu) : 0,080 m
+  BougieAllumee (physique : tombe en jeu) : 0,080 m
+  BoissonEndurance (physique : tombe en jeu) : 0,060 m
+  Bouteille (physique : tombe en jeu) : 0,050 m
+  Croix (physique : tombe en jeu) : 0,050 m
+  NoteCode : 0,003 m
+  Coffre : 0,003 m
+  CoffreACode : 0,003 m
+  Cle : 0,003 m
+  Croix_Fausse (physique : tombe en jeu) : 0,000 m

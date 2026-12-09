@@ -30,6 +30,24 @@ public static class RandomUtil
         float f = Mathf.Clamp(maxSize / Mathf.Max(.001f, Mathf.Max(b.size.x, b.size.y, b.size.z)), 1f, factor);
         t.localScale *= f;
         t.position += Vector3.up * ((t.position.y - b.min.y) * (f - 1f));
+        // objet lancé (physique) : il tombe tout seul ; sinon on le pose sur son support (les pivots des modèles ne sont pas au bas)
+        var rb = t.GetComponent<Rigidbody>();
+        if (rb == null || rb.isKinematic) Ground(t);
+    }
+
+    /// <summary>Pose le bas du rendu sur la première surface sous l'objet (sol, meuble), à 1 m au plus. Retire le flottement
+    /// et l'enfoncement dus aux pivots des modèles.</summary>
+    public static void Ground(Transform t)
+    {
+        var renderers = t.GetComponentsInChildren<Renderer>();
+        if (renderers.Length == 0) return;
+        Bounds b = renderers[0].bounds;
+        foreach (var r in renderers) b.Encapsulate(r.bounds);
+        var from = new Vector3(b.center.x, b.max.y + .05f, b.center.z);
+        float best = float.MaxValue; Vector3 hitPoint = Vector3.zero;
+        foreach (var h in Physics.RaycastAll(from, Vector3.down, b.size.y + 1.05f, ~0, QueryTriggerInteraction.Ignore))
+            if (!h.collider.transform.IsChildOf(t) && h.distance < best) { best = h.distance; hitPoint = h.point; }
+        if (best < float.MaxValue) t.position += Vector3.up * (hitPoint.y + .003f - b.min.y);
     }
 
     /// <summary>Fait apparaître le prefab d'un item dans le monde, prêt à être ramassé.</summary>

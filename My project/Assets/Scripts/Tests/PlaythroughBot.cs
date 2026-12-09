@@ -58,6 +58,7 @@ public class PlaythroughBot : MonoBehaviour
     private GameObject player;
     private CharacterController cc;
     private PlayerController pc;
+    private bool ripping;   // victoire : il reste à marcher jusqu'au monstre pour lui arracher la tête
     private Transform cam;
     private Inventory inv;
     private KeyRing ring;
@@ -206,7 +207,7 @@ public class PlaythroughBot : MonoBehaviour
         float giveUp = Time.time + 150f;
         while (Time.time < giveUp)
         {
-            if (GameManager.Instance != null && (GameManager.Instance.IsGameOver || GameManager.Instance.IsVictory)) break;
+            if (GameManager.Instance != null && (GameManager.Instance.IsGameOver || (GameManager.Instance.IsVictory && !ripping))) break;
             if (CodePanel.IsOpen) { yield return null; continue; }
             Vector3 pos = player.transform.position;
             if (Flat(pos - target).magnitude < stopDist && Mathf.Abs(pos.y - target.y) < 2.2f) { ok = true; break; }
@@ -782,7 +783,14 @@ public class PlaythroughBot : MonoBehaviour
             Milestone("Victoire : le miroir fait tomber le monstre");
             yield return 1.5f;
             Monster m = md.Current;
-            if (m != null) { yield return UseObject(m.gameObject, r => { }); }
+            if (m != null)
+            {
+                ripping = true;
+                bool ripped = false;
+                yield return UseObject(m.gameObject, r => ripped = r);
+                ripping = false;
+                if (ripped) Milestone("Tête arrachée");
+            }
         }
     }
 

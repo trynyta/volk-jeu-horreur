@@ -45,8 +45,6 @@ public class RitualManager : MonoBehaviour
 
     /// <summary>Un rituel vient d'être accompli (nombre total, 1 à 6).</summary>
     public event Action<int> OnBookBurned;
-    /// <summary>Les 6 photos sont brûlées (la victoire, elle, vient du reflet).</summary>
-    public event Action OnAllBooksBurned;
 
     private void Awake() => Instance = this;
 
@@ -97,18 +95,6 @@ public class RitualManager : MonoBehaviour
         return true;
     }
 
-    /// <summary>ANCIEN SYSTÈME (livres) : gardé pour les anciens tests, plus utilisé en jeu.</summary>
-    public bool TryBurn(Book book, Inventory inv, GameObject who)
-    {
-        if (book == null || book.IsBurning) return false;
-        int lit = inv != null ? inv.IndexOf(ItemType.LitCandle) : -1;
-        if (lit < 0) { HUD.Message("Il faut une bougie allumée."); return false; }
-        inv.RemoveAt(lit);
-        NoiseSystem.MakeNoise(book.transform.position, burnBookNoise, who);
-        book.Burn(burnDuration, () => { OnRitualDone(); ShardsPlaced++; });
-        return true;
-    }
-
     /// <summary>Le joueur prend le morceau de miroir sorti d'un réceptacle.</summary>
     public void TakeShard()
     {
@@ -143,6 +129,17 @@ public class RitualManager : MonoBehaviour
         return true;
     }
 
+    /// <summary>Coop : le joueur qui portait le miroir est mort → le miroir retourne sur le socle pour le survivant.</summary>
+    public void DropMirror(GameObject who)
+    {
+        var pm = who != null ? who.GetComponent<PlayerMirror>() : null;
+        if (!HasMirror || pm == null) return;
+        pm.enabled = false;   // son visuel reste caché (à terre) ; Destroy en fin d'image
+        Destroy(pm);
+        HasMirror = false;
+        UpdateObjective();
+    }
+
     /// <summary>
     /// TEMPORAIRE (test) : fait comme si 'count' rituels étaient déjà accomplis (morceaux déjà sur le socle).
     /// Le monstre apparaît et prend le bon niveau (événements normaux).
@@ -170,7 +167,6 @@ public class RitualManager : MonoBehaviour
         if (AllBurned)
         {
             HUD.Message("La dernière photo se consume. Ramasse le morceau et complète le miroir.", 5f);
-            OnAllBooksBurned?.Invoke();
         }
         else
         {

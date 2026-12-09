@@ -64,6 +64,7 @@ public static class Corrections0712
         Traversables();
         Physics.SyncTransforms();
         PointsAuSol();
+        Tombes();
         Lumieres();
         FeuDeCamp();
     }
@@ -94,8 +95,8 @@ public static class Corrections0712
     static readonly Type[] Jeu =
     {
         typeof(HidingSpot), typeof(LightSwitch), typeof(TvStatic), typeof(MirrorSurface), typeof(PhotoReceptacle), typeof(FamilyPhoto),
-        typeof(RitualAltar), typeof(MirrorPedestal), typeof(PickupItem), typeof(KeyPickup), typeof(Chest), typeof(CodeChest), typeof(CodeNote),
-        typeof(Book), typeof(CreakyBoard), typeof(Door), typeof(Zone), typeof(Light),
+        typeof(MirrorPedestal), typeof(PickupItem), typeof(KeyPickup), typeof(Chest), typeof(CodeChest), typeof(CodeNote),
+        typeof(CreakyBoard), typeof(Door), typeof(Zone), typeof(Light),
     };
 
     static void Salon()
@@ -269,6 +270,27 @@ public static class Corrections0712
             if (!Physics.Raycast(p + Vector3.up * .05f, Vector3.down, out var h, 3f, ~0, QueryTriggerInteraction.Ignore)) continue;
             sp.position = h.point;
             Note(sp.name + " : point d'apparition reposé au sol (son meuble a été retiré)");
+        }
+    }
+
+    // ---------- 08/12 : tombes du cimetière ----------
+    // Les boîtes de collision du blockout (Tombe_0..5) sont restées au milieu des tombes Blender, à 50 cm de la vraie stèle :
+    // sur les tombes basses (dalle de 40 cm), le joueur butait sur un « caillou invisible ». La collision passe sur la stèle.
+    static void Tombes()
+    {
+        var steles = UnityEngine.Object.FindObjectsByType<MeshRenderer>(FindObjectsInactive.Exclude)
+            .Where(r => r.enabled && r.name.StartsWith("g") && r.name.EndsWith("_Mesh") && r.bounds.size.y > .6f && r.bounds.size.y < 2f).ToList();
+        foreach (var c in UnityEngine.Object.FindObjectsByType<BoxCollider>(FindObjectsInactive.Exclude))
+        {
+            if (!c.enabled || !c.name.StartsWith("Tombe_")) continue;
+            var r = c.GetComponent<Renderer>();
+            if (r != null && r.enabled) continue;
+            Vector3 p = c.bounds.center;
+            var stele = steles.OrderBy(s => Vector2.Distance(new Vector2(s.bounds.center.x, s.bounds.center.z), new Vector2(p.x, p.z))).FirstOrDefault();
+            if (stele == null || Vector2.Distance(new Vector2(stele.bounds.center.x, stele.bounds.center.z), new Vector2(p.x, p.z)) > 1.2f) continue;
+            c.enabled = false;
+            if (stele.GetComponent<Collider>() == null) stele.gameObject.AddComponent<BoxCollider>();   // se cale sur le maillage
+            Note($"Tombe : collision de {c.name} déplacée sur sa stèle {stele.name} ({stele.bounds.center:F1})");
         }
     }
 

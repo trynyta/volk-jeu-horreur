@@ -790,7 +790,6 @@ public static partial class WorldBlockoutBuilder
         var so = new SerializedObject(sm);
         so.FindProperty("keyPrefab").objectReferenceValue = ItemAssetsBuilder.World("Cle");
         so.FindProperty("codeNotePrefab").objectReferenceValue = ItemAssetsBuilder.World("NoteCode");
-        so.FindProperty("bookPrefab").objectReferenceValue = ItemAssetsBuilder.World("Livre");
         so.FindProperty("chestPrefab").objectReferenceValue = ItemAssetsBuilder.World("Coffre");
         so.FindProperty("codeChestPrefab").objectReferenceValue = ItemAssetsBuilder.World("CoffreACode");
         so.FindProperty("candleItem").objectReferenceValue = AssetDatabase.LoadAssetAtPath<ItemData>("Assets/World/Items/Bougie.asset");

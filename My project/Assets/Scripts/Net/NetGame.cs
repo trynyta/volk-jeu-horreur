@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.Collections;
@@ -50,7 +50,7 @@ public class NetGame : MonoBehaviour
     public static NetGame Instance { get; private set; }
 
     // shortcut: réglages coop en constantes, à sortir dans un ScriptableObject s'ils doivent être réglés souvent
-    public const float ReviveDelay = 30f;      // temps pour relever l'autre avant sa mort
+    public const float ReviveDelay = 90f;      // 1 min 30 (demande du 08/12) : temps pour relever l'autre avant sa mort
     public const float ReviveHold = 3f; // maintenir E pour relever
     const float PoseInterval = .05f;
     const float SnapInterval = .05f;
@@ -72,6 +72,7 @@ public class NetGame : MonoBehaviour
     Inventory localInv;
     Flashlight localLamp, proxyLamp;
     Transform proxyBody;
+    CharacterAnim proxyAnim;   // personnage choisi au salon par l'autre joueur (capsule si non importé)
     readonly float[] downTimer = new float[2];
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -191,6 +192,7 @@ public class NetGame : MonoBehaviour
     void Do(NetAction a, PlayerController who, Inventory inv)
     {
         GameObject go = who != null ? who.gameObject : null;
+        if (who != null && who == proxy && proxyAnim != null) Gesture(a);
         switch (a.type)
         {
             case NetAction.Interact:
@@ -353,6 +355,14 @@ public class NetGame : MonoBehaviour
         proxyBody.localPosition = Vector3.up * .9f;
         proxyBody.localScale = new Vector3(.6f, .9f, .6f);
         body.GetComponent<Renderer>().material = RandomUtil.Lit(new Color(.16f, .14f, .13f));
+        proxyAnim = CharacterAnim.Spawn(Lobby.PartnerCharacter, go.transform);
+        if (proxyAnim != null)
+        {   // le vrai personnage remplace la capsule
+            Destroy(body);
+            proxyBody = null;
+            proxyAnim.transform.localPosition = Vector3.zero;
+            proxyAnim.transform.localRotation = Quaternion.identity;
+        }
         go.AddComponent<ReviveTarget>().Owner = proxy;
 
         // Les deux joueurs apparaissent au même endroit : l'invité se décale d'un pas
@@ -375,6 +385,7 @@ public class NetGame : MonoBehaviour
 
     void SendPose()
     {
+        if (local.Dead) return;   // vue spectateur : la caméra quitte le corps, l'autre verrait la lampe flotter
         poseTimer += Time.unscaledDeltaTime;
         if (poseTimer < PoseInterval) return;
         poseTimer = 0f;
@@ -437,7 +448,9 @@ public class NetGame : MonoBehaviour
             Vector3 c = cam.localPosition; c.y = poseCamY; cam.localPosition = c;
         }
 
-        bool hidden = proxy.GetComponent<PlayerHiding>().Current != null;
+        var spot = proxy.GetComponent<PlayerHiding>().Current;
+        bool hidden = spot != null;
+        if (proxyAnim != null) AnimateProxy(spot);
         if (proxyBody != null)
         {
             proxyBody.gameObject.SetActive(!hidden);
@@ -456,6 +469,59 @@ public class NetGame : MonoBehaviour
         stepTimer = 0f;
         float volume = proxy.State == MoveState.Run ? 1f : proxy.State == MoveState.Crouch ? .18f : .5f;
         SoundManager.Play(Sfx.Footstep, t.position, volume, 12f, .1f);
+    }
+
+    /// <summary>Geste du coéquipier qui agit : ramasser, ouvrir un coffre, boire, poser un piège...</summary>
+    void Gesture(NetAction a)
+    {
+        var target = Get(a.id);
+        switch (a.type)
+        {
+            case NetAction.Interact:
+                if (target is PickupItem || target is KeyPickup) proxyAnim.Play(CharacterAnim.TPickUp);
+                else proxyAnim.Play(CharacterAnim.TInteract);
+                break;
+            case NetAction.Hold:
+                if (a.ok) proxyAnim.Play(target is Chest ? CharacterAnim.TOpenChest : CharacterAnim.TInteract);
+                break;
+            case NetAction.Use:
+                var item = proxy.GetComponent<Inventory>().SelectedItem;
+                if (item == null) break;
+                if (item.type == ItemType.SpeedBoost) proxyAnim.Play(CharacterAnim.TDrink);
+                else if (item.type == ItemType.WolfTrap || item.type == ItemType.Mine || item.type == ItemType.Distraction) proxyAnim.Play(CharacterAnim.TThrow);
+                else proxyAnim.Play(CharacterAnim.TInteract);
+                break;
+            case NetAction.Caught:
+                proxyAnim.Play(CharacterAnim.THit);
+                break;
+        }
+    }
+
+    /// <summary>
+    /// Anime le coéquipier : marche / course (vitesse mesurée), accroupi, à terre, sous un lit (allongé),
+    /// dans une armoire (caché : invisible), à genoux quand il relève l'autre, et ce qu'il tient en main.
+    /// </summary>
+    void AnimateProxy(HidingSpot spot)
+    {
+        bool inWardrobe = spot != null && !spot.IsBed;
+        proxyAnim.gameObject.SetActive(!inWardrobe);
+        if (inWardrobe) return;
+        proxyAnim.SetCrouch(proxy.IsCrouching);
+        proxyAnim.SetDowned(proxy.Downed);
+        proxyAnim.SetLying(spot != null && spot.IsBed);
+        // à genoux : il est tout près de moi alors que je suis à terre (il me relève)
+        bool reviving = local != null && local.Downed && !local.Dead && !proxy.Downed
+                        && (local.transform.position - proxy.transform.position).sqrMagnitude < 2.5f * 2.5f
+                        && proxy.State == MoveState.Idle;
+        proxyAnim.SetKneel(reviving);
+        var item = proxy.GetComponent<Inventory>().SelectedItem;
+        var hold = CharacterAnim.Hold.Rien;
+        if (item != null && (item.type == ItemType.Photo)) hold = CharacterAnim.Hold.Objet;
+        else if (item != null && (item.type == ItemType.LitCandle || item.type == ItemType.Candle)) hold = CharacterAnim.Hold.Bougie;
+        else if (proxyLamp != null && proxyLamp.IsOn) hold = CharacterAnim.Hold.Lampe;
+        var mirror = proxy.GetComponent<PlayerMirror>();
+        if (mirror != null && mirror.NetRaised) hold = CharacterAnim.Hold.Objet;
+        proxyAnim.SetHold(hold);
     }
 
     /// <summary>Invité : bruit de son joueur (pas, saut, lampe...) envoyé à l'hôte, où le monstre l'entend.</summary>
@@ -501,6 +567,7 @@ public class NetGame : MonoBehaviour
             w.WriteValueSafe(m.transform.position);
             w.WriteValueSafe(m.transform.rotation);
             w.WriteValueSafe((byte)m.State);
+            w.WriteValueSafe(m.Player != null && local != null && m.Player != local.transform);   // vise l'invité
             Animator an = m.Anim != null ? m.Anim : m.GetComponentInChildren<Animator>();
             bool hasAnim = an != null;
             w.WriteValueSafe(hasAnim);
@@ -555,7 +622,8 @@ public class NetGame : MonoBehaviour
             r.ReadValueSafe(out byte state);
             r.ReadValueSafe(out g.snapAnim);
             Animator an = m != null ? (m.Anim != null ? m.Anim : m.GetComponentInChildren<Animator>()) : null;
-            if (m != null && !m.IsDead) m.NetSetState((MonsterState)state);
+            r.ReadValueSafe(out bool targetsGuest);
+            if (m != null && !m.IsDead) m.NetSetState((MonsterState)state, targetsGuest);
             if (g.snapAnim)
             {
                 r.ReadValueSafe(out g.snapModelPos);
@@ -693,6 +761,12 @@ public class NetGame : MonoBehaviour
         if (pc == null || pc.Dead) return;
         pc.Downed = true;
         pc.Dead = true;
+        // ce qu'il portait reste en jeu (sinon photo ou miroir perdus = partie impossible à gagner) ; rejoué à l'identique sur les deux PC
+        var inv = pc.GetComponent<Inventory>();
+        if (inv != null)
+            for (int i = 0; i < inv.SlotCount; i++)
+                inv.Drop(i, pc.transform.position + Vector3.up * .3f + pc.transform.right * (i - .5f) * .4f, Quaternion.identity);
+        if (RitualManager.Instance != null) RitualManager.Instance.DropMirror(pc.gameObject);
         HUD.Message(pc == local ? "Tu es mort. Ton coéquipier continue seul..." : "Ton coéquipier est mort. Tu es seul.", 5f);
         CheckAllDown();
     }
@@ -722,11 +796,42 @@ public class NetGame : MonoBehaviour
 
     void LateUpdate()
     {
+        if (local != null && local.Dead) { Spectate(); return; }
         // Compte à rebours affiché au joueur à terre
         if (!Net.Active || local == null || !local.Downed || local.Dead) return;
         int n = Net.MyIndex;
         if (Net.IsClient) downTimer[n] -= Time.deltaTime;
         HUD.Prompt($"À terre : {Mathf.Max(0, Mathf.CeilToInt(downTimer[n]))} s");
+    }
+
+    float spectateYaw, spectatePitch = 20f;
+
+    /// <summary>
+    /// Coop, joueur mort : la caméra tourne autour du coéquipier encore debout (souris),
+    /// au lieu de rester figée au sol jusqu'à la fin de la partie (bug du 08/12/2026).
+    /// </summary>
+    void Spectate()
+    {
+        Transform cam = local.CameraTransform;
+        if (cam == null) return;
+        HUD.Prompt("Tu es mort : tu suis ton coéquipier. [Échap] menu");
+        if (proxy == null || proxy.Dead) return;
+        var mouse = UnityEngine.InputSystem.Mouse.current;
+        if (mouse != null && GameInput.Allowed)
+        {
+            Vector2 d = mouse.delta.ReadValue() * .15f;
+            spectateYaw += d.x;
+            spectatePitch = Mathf.Clamp(spectatePitch - d.y, -10f, 70f);
+        }
+        Vector3 pivot = proxy.transform.position + Vector3.up * 1.5f;
+        Quaternion rot = Quaternion.Euler(spectatePitch, proxy.transform.eulerAngles.y + spectateYaw, 0f);
+        Vector3 want = pivot - rot * Vector3.forward * 3f;
+        // la caméra ne traverse pas les murs
+        if (Physics.SphereCast(pivot, .2f, want - pivot, out RaycastHit hit, 3f, ~0, QueryTriggerInteraction.Ignore)
+            && !hit.transform.IsChildOf(proxy.transform))
+            want = pivot + (want - pivot).normalized * Mathf.Max(.3f, hit.distance - .1f);
+        cam.position = Vector3.Lerp(cam.position, want, 8f * Time.deltaTime);
+        cam.rotation = Quaternion.LookRotation(pivot - cam.position);
     }
 
     /// <summary>L'autre joueur a quitté la partie (NetSession).</summary>

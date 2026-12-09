@@ -158,13 +158,6 @@ public static class ItemAssetsBuilder
         note.AddComponent<CodeNote>();
         Save(note, "NoteCode");
 
-        // Livre maudit
-        var book = new GameObject("Livre");
-        Cube(book.transform, "Couverture", new Vector3(0, .03f, 0), new Vector3(.22f, .06f, .3f), Mat("Livre", new Color(.45f, .05f, .05f), .25f));
-        Cube(book.transform, "Pages", new Vector3(.01f, .03f, 0), new Vector3(.2f, .05f, .29f), Mat("Papier", new Color(.9f, .88f, .8f), .15f));
-        book.AddComponent<BoxCollider>().size = new Vector3(.3f, .15f, .35f);
-        book.AddComponent<Book>();
-        Save(book, "Livre");
 
         // Coffre (normal ou piégé, tiré au hasard)
         var chest = ChestBase("Coffre", Mat("Coffre", new Color(.4f, .25f, .12f)), out var lid, out var top, false);

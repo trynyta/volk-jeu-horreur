@@ -1,3 +1,4 @@
+using System.Linq;
 using System.IO;
 using UnityEditor;
 using UnityEditor.Compilation;
@@ -34,7 +35,7 @@ static class FlagBuild
         for (int i = 0; i < args.Length - 1; i++) if (args[i] == "-buildOut") dir = args[i + 1];
         var r = BuildPipeline.BuildPlayer(new BuildPlayerOptions
         {
-            scenes = new[] { "Assets/Scenes/Menu.unity", "Assets/Scenes/Maison.unity" },
+            scenes = EditorBuildSettings.scenes.Where(x => x.enabled).Select(x => x.path).ToArray(),   // Menu, Maison, MenuFond
             locationPathName = Path.Combine(dir, "Volk.exe"),
             target = BuildTarget.StandaloneWindows64,
             options = BuildOptions.None
@@ -62,7 +63,7 @@ static class FlagBuild
         File.Delete(build);
         var r = BuildPipeline.BuildPlayer(new BuildPlayerOptions
         {
-            scenes = new[] { "Assets/Scenes/Menu.unity", "Assets/Scenes/Maison.unity" },
+            scenes = EditorBuildSettings.scenes.Where(x => x.enabled).Select(x => x.path).ToArray(),   // Menu, Maison, MenuFond
             locationPathName = Path.Combine(dir, "Volk.exe"),
             target = BuildTarget.StandaloneWindows64,
             options = BuildOptions.None

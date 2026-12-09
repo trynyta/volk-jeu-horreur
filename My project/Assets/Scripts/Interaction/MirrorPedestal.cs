@@ -41,6 +41,7 @@ public class MirrorPedestal : MonoBehaviour, IInteractable
         if (rm == null || shardVisuals == null) return;
         for (int i = 0; i < shardVisuals.Length; i++)
             if (shardVisuals[i] != null) shardVisuals[i].gameObject.SetActive(i < rm.ShardsPlaced && !rm.HasMirror);
+        if (mirrorRoot != null && !rm.HasMirror && !mirrorRoot.gameObject.activeSelf) mirrorRoot.gameObject.SetActive(true);   // rendu par un mort (coop)
     }
 
     // ------------------------------------------------------------------ Création (placeholder)

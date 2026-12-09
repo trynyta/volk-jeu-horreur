@@ -23,3 +23,10 @@ Blender/scene_unity/assets_ph/
 !Blender/scene_unity/bibliotheque.blend
 !Blender/scene_unity/props.blend
 My project/Assets/Screenshots/
+
+# Builds de test, journaux et captures de travail (09/12/2026)
+Build/
+build tests/
+My project/Tests/
+Tests/*.log
+graphify-out/

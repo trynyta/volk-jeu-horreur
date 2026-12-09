@@ -585,7 +585,7 @@ public class SmokeTestRunner : MonoBehaviour
         var prog = MonsterProgression.Active;
         Check("Table chargée depuis un ScriptableObject", prog != null);
         if (prog == null) yield break;
-        float[] speed = { .75f, .95f, 1.15f, 1.35f, 1.6f };
+        float[] speed = { .6f, .8f, 1.15f, 1.35f, 1.6f };   // 08/12 : premiers rituels plus lents
         int[] clones = { 3, 6, 9, 12, 15 };
         float[] life = { 6, 8, 10, 12, 15 };
         float[] cross = { 30, 24, 18, 11, 5 };
@@ -1532,7 +1532,7 @@ public class SmokeTestRunner : MonoBehaviour
               photos == attendues && sm.PhotosSpawned == attendues, $"({photos})");
         Check("Un réceptacle par photo", receptacles == photos, $"({receptacles})");
         Check("Socle du miroir posé dès le début, dans la maison", sm.Pedestal != null && pedestalInside);
-        Check("2 bougies au départ dans la maison", candles == 2, $"({candles})");
+        Check("3 bougies au départ dans la maison", candles == 3, $"({candles})");   // 08/12 : +50 %
         Check("Coffres dans les zones ouvertes", chests >= 3, $"({chests})");
 
         int guard = 0;
@@ -1577,7 +1577,7 @@ public class SmokeTestRunner : MonoBehaviour
                 foreach (var c in Physics.OverlapSphere(t.position + Vector3.up * .5f, .3f, ~0, QueryTriggerInteraction.Ignore))
                 {
                     if (c.GetComponentInParent<PickupItem>() || c.GetComponentInParent<Chest>() || c.GetComponentInParent<KeyPickup>()
-                        || c.GetComponentInParent<CodeNote>() || c.GetComponentInParent<Book>() || c.GetComponentInParent<CodeChest>()
+                        || c.GetComponentInParent<CodeNote>() ||c.GetComponentInParent<CodeChest>()
                         || c.GetComponentInParent<PhotoReceptacle>() || c.GetComponentInParent<MirrorPedestal>()   // objets de jeu posés sur un point
                         || c.GetComponentInParent<Door>() || c.transform.IsChildOf(player.transform)) continue;
                     blocked++; blockedNames += t.name + "(" + c.name + ") "; break;

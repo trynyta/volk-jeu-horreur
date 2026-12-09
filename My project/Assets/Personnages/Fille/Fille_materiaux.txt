@@ -1,0 +1,8 @@
+Chaussures_fille;Fille_Chaussures_fille_couleur.png;0.5;
+Cheveux_roux;Fille_Cheveux_roux_couleur.png;0.38;
+Peau_fille;Fille_Peau_fille_couleur.png;0.52;
+Meches_roux;Fille_Meches_roux_couleur.png;0.35;
+Oeil_g;Fille_Oeil_g_couleur.png;0.06;
+Oeil_d;Fille_Oeil_d_couleur.png;0.06;
+Short_fille;Fille_Short_fille_couleur.png;0.92;
+Tshirt_fille;Fille_Tshirt_fille_couleur.png;0.9;

@@ -26,26 +26,17 @@ public static class BatchTasks
     const string MenuScene = "Assets/Scenes/Menu.unity";
     const string GameScene = "Assets/Scenes/Maison.unity";
 
-    /// <summary>Menu → lance la scène Maison ; liste des scènes du jeu : Menu puis Maison.</summary>
+    const string MenuFondScene = "Assets/Scenes/MenuFond.unity";   // décor 3D du menu (VolkMenu le charge)
+
+    /// <summary>Liste des scènes du jeu : Menu, Maison, MenuFond (le menu VolkMenu lance Maison lui-même).</summary>
     [MenuItem("Horreur/Menu/Brancher le menu sur Maison")]
     public static void SetupMenuScene()
     {
-        if (System.IO.File.Exists(MenuScene))
-        {
-            var scene = UnityEditor.SceneManagement.EditorSceneManager.OpenScene(MenuScene);
-            foreach (var menu in UnityEngine.Object.FindObjectsByType<MainMenu>())
-            {
-                var so = new SerializedObject(menu);
-                so.FindProperty("gameSceneName").stringValue = "Maison";
-                so.ApplyModifiedPropertiesWithoutUndo();
-            }
-            UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene);
-            UnityEditor.SceneManagement.EditorSceneManager.OpenScene(GameScene);
-        }
         EditorBuildSettings.scenes = new[]
         {
             new EditorBuildSettingsScene(MenuScene, true),
             new EditorBuildSettingsScene(GameScene, true),
+            new EditorBuildSettingsScene(MenuFondScene, true),
         };
     }
 
@@ -56,7 +47,7 @@ public static class BatchTasks
         string exe = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "..", "..", "Build", "Jeu", "Maison.exe"));
         var r = BuildPipeline.BuildPlayer(new BuildPlayerOptions
         {
-            scenes = new[] { MenuScene, GameScene },
+            scenes = new[] { MenuScene, GameScene, MenuFondScene },
             locationPathName = exe,
             target = BuildTarget.StandaloneWindows64,
             options = BuildOptions.None
@@ -83,7 +74,7 @@ public static class BatchTasks
         string exe = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "..", "..", "Build", "Jeu", "Maison.exe"));
         var r = BuildPipeline.BuildPlayer(new BuildPlayerOptions
         {
-            scenes = new[] { MenuScene, GameScene }, locationPathName = exe,
+            scenes = new[] { MenuScene, GameScene, MenuFondScene }, locationPathName = exe,
             target = BuildTarget.StandaloneWindows64, options = BuildOptions.None
         });
         Debug.Log($"[BATCH] Build du jeu : {r.summary.result} → {exe}");

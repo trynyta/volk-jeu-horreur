@@ -40,7 +40,6 @@ public class MonsterDash : MonoBehaviour
     private float savedAngularSpeed;
     private NavMeshPath path;
 
-    public bool IsDashing => dashing;
 
     private void Awake()
     {
@@ -88,6 +87,7 @@ public class MonsterDash : MonoBehaviour
     {
         Transform player = monster.Player;
         if (player == null || !agent.enabled || !agent.isOnNavMesh) return false;
+        if (!monster.TargetsLocal) return false;   // coop : hors de vue n'est vérifié que pour la caméra de ce PC
         Camera cam = Camera.main;
 
         for (int i = 0; i < 25; i++)

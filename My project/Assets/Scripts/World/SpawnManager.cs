@@ -21,7 +21,6 @@ public class SpawnManager : MonoBehaviour
     [Header("Prefabs")]
     [SerializeField] private GameObject keyPrefab;
     [SerializeField] private GameObject codeNotePrefab;
-    [SerializeField] private GameObject bookPrefab;
     [SerializeField] private GameObject chestPrefab;
     [SerializeField] private GameObject codeChestPrefab;
     [Header("Socle et réceptacles (bois et modèle Blender, branchés par AmenagementPieces)")]
@@ -83,8 +82,6 @@ public class SpawnManager : MonoBehaviour
     [Tooltip("Zone du socle du miroir (posé dès le début)")]
     [SerializeField] private string pedestalZoneId = "Salon";
 
-    [Header("Ancien système (livres) — plus utilisé")]
-    [SerializeField] private int totalBooks = 6;
     [Tooltip("Zones considérées comme « dehors »")]
     [SerializeField] private string[] outsideZoneIds = { "Jardin", "Abri" };
 
@@ -95,7 +92,8 @@ public class SpawnManager : MonoBehaviour
 
     [Header("Bougies")]
     [Tooltip("Bougies posées dans la maison au départ (zones ouvertes, jamais dehors)")]
-    [SerializeField] private int candlesAtStart = 2;
+    // 3 = +50 % (demande du 08/12) ; nom changé pour ignorer l'ancienne valeur 2 enregistrée dans la scène
+    [SerializeField] private int candlesInHouse = 3;
 
     [Header("Croix")]
     [Tooltip("Croix posées dès le début de la partie")]
@@ -162,8 +160,8 @@ public class SpawnManager : MonoBehaviour
         }
         zm.OnZoneOpened += OnZoneOpened;
 
-        // Bougies : 2 au départ dans la maison (décidé le 07/12/2026), puis une nouvelle à chaque bougie utilisée ou perdue
-        for (int i = 0; i < candlesAtStart; i++) OnCandleUsed();
+        // Bougies : 3 au départ dans la maison (2 le 07/12, +50 % le 08/12), puis une nouvelle à chaque bougie utilisée ou perdue
+        for (int i = 0; i < candlesInHouse; i++) OnCandleUsed();
 
         foreach (Zone z in zm.OpenZones) SpawnChests(z);
         for (int i = 0; i < crossesAtStart; i++) SpawnCross();
@@ -268,6 +266,7 @@ public class SpawnManager : MonoBehaviour
             var (point, inZone) = FreeOpenPoint();
             if (point == null) return;
             var chest = Instantiate(codeChestPrefab, point.position, Quaternion.Euler(0, GameRandom.Range(0, 360f), 0)).GetComponent<CodeChest>();
+            RandomUtil.Ground(chest.transform);
             chest.code = c; chest.keyId = z.keyId; chest.keyName = Capitalize(z.keyName);
             Add("coffre_code", z, inZone, chest.gameObject);
             SpawnNote("Coffre à code", c, z);
@@ -276,9 +275,9 @@ public class SpawnManager : MonoBehaviour
         {
             // Une seule clé dehors, bien en vue sur le capot de la voiture ; les autres sont dans la maison
             var car = z.zoneId == "Abri" ? GameObject.Find("Voiture_Abandonnee_Mesh") : null;
-            if (car != null && car.TryGetComponent(out Renderer body))
+            if (car != null && car.transform.parent != null)
             {
-                SpawnKeyAt(z.keyId, Capitalize(z.keyName), HoodPoint(body), null, z);
+                SpawnKeyAt(z.keyId, Capitalize(z.keyName), HoodPoint(car.transform.parent), null, z);
                 return;
             }
             var (point, inZone) = FreeOpenPoint(o => !IsOutside(o));
@@ -287,17 +286,30 @@ public class SpawnManager : MonoBehaviour
         }
     }
 
-    /// <summary>Dessus du capot : à un tiers de la longueur, hauteur trouvée sur le maillage.</summary>
-    private static Vector3 HoodPoint(Renderer car)
+    /// <summary>Dessus du capot ou du coffre : un point de la carrosserie (le plus gros rendu du modèle, pas l'intérieur)
+    /// où la collision du joueur et le maillage coïncident, sinon au sol à côté de la portière.</summary>
+    public static Vector3 HoodPoint(Transform model)
     {
-        Bounds b = car.bounds;
-        Vector3 along = b.size.x > b.size.z ? Vector3.right * b.size.x : Vector3.forward * b.size.z;
-        Vector3 p = b.center + along * .35f;
-        var col = car.GetComponent<MeshCollider>();
-        if (col == null) col = car.gameObject.AddComponent<MeshCollider>();
-        var ray = new Ray(new Vector3(p.x, b.max.y + 1f, p.z), Vector3.down);
-        p.y = col.Raycast(ray, out RaycastHit hit, b.size.y + 2f) ? hit.point.y : b.max.y;
-        return p + Vector3.up * .05f;
+        Renderer body = null;
+        foreach (var r in model.GetComponentsInChildren<Renderer>())
+            if (!r.name.Contains("Verre") && (body == null || r.bounds.size.sqrMagnitude > body.bounds.size.sqrMagnitude)) body = r;
+        if (body == null) return model.position;
+        Bounds b = body.bounds;
+        var col = body.GetComponent<MeshCollider>();
+        if (col == null) col = body.gameObject.AddComponent<MeshCollider>();
+        Vector3 along = b.size.x > b.size.z ? Vector3.right * b.extents.x : Vector3.forward * b.extents.z;
+        foreach (float k in new[] { .55f, -.55f, .45f, -.45f, .65f, -.65f })
+        {
+            Vector3 top = b.center + along * k; top.y = b.max.y + 1f;
+            if (!col.Raycast(new Ray(top, Vector3.down), out RaycastHit mesh, b.size.y + 2f)) continue;
+            if (mesh.point.y < b.min.y + .5f || mesh.point.y > b.min.y + 1.3f) continue;   // ni le toit ni le sol
+            if (Physics.Raycast(top, Vector3.down, out RaycastHit any, b.size.y + 2f, ~0, QueryTriggerInteraction.Ignore)
+                && any.point.y > mesh.point.y + .03f) continue;                            // caché dans une collision (habitacle)
+            return mesh.point + Vector3.up * .01f;
+        }
+        Vector3 side = b.size.x > b.size.z ? Vector3.forward * (b.extents.z + .7f) : Vector3.right * (b.extents.x + .7f);
+        Vector3 g = b.center - side; g.y = b.max.y + 1f;
+        return Physics.Raycast(g, Vector3.down, out RaycastHit h, b.size.y + 5f, ~0, QueryTriggerInteraction.Ignore) ? h.point : new Vector3(g.x, b.min.y, g.z);
     }
 
     public KeyPickup SpawnKeyAt(string keyId, string name, Vector3 pos, Zone inZone, Zone forZone = null)
@@ -315,6 +327,7 @@ public class SpawnManager : MonoBehaviour
         var (point, inZone) = FreeOpenPoint();
         if (point == null) return;
         var n = Instantiate(codeNotePrefab, point.position + Vector3.up * .02f, Quaternion.Euler(0, GameRandom.Range(0, 360f), 0)).GetComponent<CodeNote>();
+        RandomUtil.Ground(n.transform);
         n.target = target; n.code = code;
         Add("code", forZone, inZone, n.gameObject);
     }
@@ -443,6 +456,7 @@ public class SpawnManager : MonoBehaviour
             Transform p = FreePointIn(z);
             if (p == null) return;
             var c = Instantiate(chestPrefab, p.position, Quaternion.Euler(0, GameRandom.Range(0, 4) * 90f, 0));
+            RandomUtil.Ground(c.transform);
             Add("coffre", null, z, c);
         }
     }
@@ -451,12 +465,6 @@ public class SpawnManager : MonoBehaviour
     {
         var (point, inZone) = FreeOpenPoint();
         return point == null ? null : SpawnItem(item, point, inZone, what);
-    }
-
-    private GameObject SpawnItemInZone(ItemData item, Zone z, string what)
-    {
-        Transform p = FreePointIn(z);
-        return p == null ? null : SpawnItem(item, p, z, what);
     }
 
     private GameObject SpawnItem(ItemData item, Transform point, Zone inZone, string what)
@@ -489,7 +497,9 @@ public class SpawnManager : MonoBehaviour
         if (free.Count == 0)
         {
             Debug.LogWarning("[Spawn] Plus de point libre dans les zones ouvertes : réutilisation.");
-            free = zm.GetOpenSpawnPoints();
+            // réutilise un point déjà pris, mais garde le filtre (bougies et clés jamais dehors)
+            free = zm.GetOpenSpawnPoints().FindAll(t => allow == null || allow(pointZone.TryGetValue(t, out Zone tz) ? tz : null));
+            if (free.Count == 0) free = zm.GetOpenSpawnPoints();
             if (free.Count == 0) return (null, null);
         }
         Transform pick = free[GameRandom.Range(0, free.Count)];

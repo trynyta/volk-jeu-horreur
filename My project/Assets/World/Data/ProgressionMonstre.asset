@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MonsterProgression
   levels:
   - behaviour: Calme, erre, attrape si proche
-    speedMultiplier: 0.75
+    speedMultiplier: 0.6
     maxClones: 3
     cloneLifetime: 6
     crossStun: 30
@@ -24,9 +24,11 @@ MonoBehaviour:
     patrolRunChance: 0
     searchDuration: 6
     alwaysHunt: 0
-    chaseOnSightChance: 0.25
+    chaseOnSightChance: 0.15
+    chaseGiveUpTime: 5
+    runHearingFactor: 0.5
   - behaviour: Cherche plus souvent
-    speedMultiplier: 0.95
+    speedMultiplier: 0.8
     maxClones: 6
     cloneLifetime: 8
     crossStun: 24
@@ -36,7 +38,9 @@ MonoBehaviour:
     patrolRunChance: 0.1
     searchDuration: 10
     alwaysHunt: 0
-    chaseOnSightChance: 0.45
+    chaseOnSightChance: 0.3
+    chaseGiveUpTime: 8
+    runHearingFactor: 0.7
   - behaviour: Agressif, suit les bruits
     speedMultiplier: 1.15
     maxClones: 9
@@ -48,7 +52,9 @@ MonoBehaviour:
     patrolRunChance: 0.3
     searchDuration: 14
     alwaysHunt: 0
-    chaseOnSightChance: 0.7
+    chaseOnSightChance: 0.6
+    chaseGiveUpTime: 14
+    runHearingFactor: 0.85
   - behaviour: "Tr\xE8s agressif, chasse"
     speedMultiplier: 1.35
     maxClones: 12
@@ -61,6 +67,8 @@ MonoBehaviour:
     searchDuration: 20
     alwaysHunt: 0
     chaseOnSightChance: 0.9
+    chaseGiveUpTime: 0
+    runHearingFactor: 1
   - behaviour: "En p\xE9tard, chasse en permanence"
     speedMultiplier: 1.6
     maxClones: 15
@@ -73,6 +81,8 @@ MonoBehaviour:
     searchDuration: 25
     alwaysHunt: 1
     chaseOnSightChance: 1
+    chaseGiveUpTime: 0
+    runHearingFactor: 1
   trapSlowFactor: 0.5
   cloneSpeedFactor: 1.4
   cloneInterval: {x: 15, y: 35}

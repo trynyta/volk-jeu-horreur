@@ -1,0 +1,35 @@
+NavMesh actuel : 32 cases de 1 m avec du NavMesh sans sol dessous (47/10908 sondes)
+(-22, 0, -12) x2 : dessous Sol_Jardin 0,3 m plus bas
+(-22, 0, -11) x1 : dessous Sol_Jardin 0,3 m plus bas
+(-19, 0, -14) x1 : dessous Sol_Jardin 0,3 m plus bas
+(-19, 0, 20) x2 : dessous Sol_Jardin 0,4 m plus bas
+(-17, 0, 8) x2 : dessous Sol_Jardin 0,3 m plus bas
+(-12, 0, 17) x1 : dessous Sol_Jardin 0,3 m plus bas
+(-11, 0, -17) x1 : dessous Sol_Jardin 0,3 m plus bas
+(-10, 0, -18) x1 : dessous Sol_Jardin 0,3 m plus bas
+(-6, 0, 11) x1 : dessous Debris_17 0,3 m plus bas
+(0, 0, 16) x1 : dessous Sol_Jardin 0,4 m plus bas
+(2, 0, -16) x2 : dessous Sol_Jardin 0,3 m plus bas
+(2, 0, 9) x1 : dessous Sol_Jardin 0,3 m plus bas
+(6, 0, -14) x1 : dessous Sol_Jardin 0,3 m plus bas
+(9, 0, 6) x3 : dessous Dalle 3,1 m plus bas
+(13, 0, -10) x1 : dessous Sol_Jardin 0,3 m plus bas
+(20, 0, -9) x2 : dessous Sol_Jardin 0,3 m plus bas
+(20, 0, 1) x1 : dessous Sol_Jardin 0,3 m plus bas
+(-28, 1, 14) x1 : dessous Debris_Foret_12 0,3 m plus bas
+(-26, 1, 14) x1 : dessous Debris_Foret_12 0,4 m plus bas
+(-24, 1, 14) x6 : dessous Debris_Foret_12 0,3 m plus bas
+(17, 1, -19) x2 : dessous Debris_05 0,3 m plus bas
+(18, 1, -19) x1 : dessous Debris_05 0,3 m plus bas
+(2, 2, -2) x1 : dessous Marche_07 0,3 m plus bas
+(0, 3, 6) x1 : dessous Dalle_Nord 0,3 m plus bas
+(10, 3, 2) x1 : dessous Dalle_Nord 0,4 m plus bas
+(-9, 6, -3) x2 : dessous Dalle_Ouest 0,3 m plus bas
+(-8, 6, -3) x1 : dessous Dalle_Ouest 0,3 m plus bas
+(-7, 6, 6) x2 : dessous Dalle_Nord 0,3 m plus bas
+(-2, 6, 3) x1 : dessous Dalle_Nord 0,4 m plus bas
+(0, 6, -6) x1 : dessous Dalle_Sud 0,3 m plus bas
+(1, 6, 5) x1 : dessous Dalle_Nord 0,3 m plus bas
+(2, 6, 4) x1 : dessous Dalle_Nord 0,4 m plus bas
+
+Avec buildHeightMesh (non sauvegardé) : 38 cases de 1 m avec du NavMesh sans sol dessous (66/10908 sondes)

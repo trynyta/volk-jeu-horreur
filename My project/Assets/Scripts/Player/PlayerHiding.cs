@@ -93,6 +93,7 @@ public class PlayerHiding : MonoBehaviour
 
         cc.enabled = false;
         controller.CanMove = false;
+        controller.SetNetState(MoveState.Idle, false);   // sinon il reste « en course » et le bruit de sortie lance une poursuite
         transform.SetPositionAndRotation(spot.HidePosition, Quaternion.Euler(0, spot.LookYaw, 0));
         if (cam != null)
         {

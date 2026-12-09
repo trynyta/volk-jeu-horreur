@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using Unity.Collections;
 using Unity.Netcode;
@@ -30,11 +30,34 @@ public class NetSession : MonoBehaviour
     UnityTransport transport;
     string code = "", joinCode = "", status = "", address = "127.0.0.1";
     bool busy, partnerHere;
-    bool lobbyOpen;   // menu : le salon à 2 joueurs est affiché (bouton « En ligne »)
     /// <summary>Menu pause : au prochain menu principal, le salon en ligne s'ouvre tout de suite.</summary>
     public static bool OpenLobbyOnMenu;
     string autoMode, codeFile;
     bool autoBot;
+
+    // ---- Pilotage par le menu (VolkMenu) ----
+    public static bool Busy => Instance != null && Instance.busy;
+    public static bool Listening => Instance != null && Instance.nm != null && Instance.nm.IsListening;
+    public static bool IsServer => Listening && Instance.nm.IsServer;
+    public static bool PartnerHere => Instance != null && Instance.partnerHere;
+    public static string Status => Instance != null ? Instance.status : "";
+    public static string JoinCode => Instance != null ? Instance.joinCode : "";
+    public void HostOnline() { retries = 0; Online(true); }
+    public void JoinOnline(string c) { code = c ?? ""; retries = 0; Online(false); }
+    public void HostLan() => Lan(true);
+    public void JoinLan(string ip) { address = string.IsNullOrWhiteSpace(ip) ? "127.0.0.1" : ip.Trim(); Lan(false); }
+    public void Cancel() => Leave();
+    /// <summary>Hôte : lance la partie à deux (l'invité doit être prêt).</summary>
+    public void StartGame() => Launch();
+
+    /// <summary>Salon : envoie mon personnage et si je suis prêt à l'autre joueur.</summary>
+    public static void SendLobby()
+    {
+        using var w = new FastBufferWriter(16, Allocator.Temp);
+        w.WriteValueSafe(Lobby.MyCharacter);
+        w.WriteValueSafe(Lobby.MyReady);
+        Send("lobby", w, NetworkDelivery.ReliableSequenced);
+    }
 
     /// <summary>Connecté à l'autre joueur (salon ou partie).</summary>
     public static bool Connected => Instance != null && Instance.nm != null && Instance.nm.IsListening && Instance.partnerHere;
@@ -84,9 +107,12 @@ public class NetSession : MonoBehaviour
             EnableSceneManagement = false,
             ConnectionApproval = true
         };
-        // Pas de 3e joueur, et pas d'arrivée en cours de partie (les mondes ne seraient pas les mêmes)
+        // Pas de 3e joueur, pas d'arrivée en cours de partie (ni après le départ de l'autre : Net.Active repasse à faux),
+        // et même version des deux côtés (les objets sont numérotés d'après la scène)
+        nm.NetworkConfig.ConnectionData = System.Text.Encoding.UTF8.GetBytes(Application.version);
         nm.ConnectionApprovalCallback = (req, res) =>
-            res.Approved = nm.ConnectedClientsIds.Count < 2 && !Net.Active;
+            res.Approved = nm.ConnectedClientsIds.Count < 2 && !Net.Active && SceneManager.GetActiveScene().name == MenuScene
+                           && System.Text.Encoding.UTF8.GetString(req.Payload ?? new byte[0]) == Application.version;
         nm.OnClientConnectedCallback += OnConnected;
         nm.OnClientDisconnectCallback += OnDisconnected;
         nm.OnTransportFailure += TransportFailed;
@@ -171,6 +197,11 @@ public class NetSession : MonoBehaviour
         cmm.RegisterNamedMessageHandler("act", (s, r) => { if (nm.IsServer) NetGame.Enqueue(NetAction.Read(r)); });
         cmm.RegisterNamedMessageHandler("do", (s, r) => { if (!nm.IsServer) NetGame.Enqueue(NetAction.Read(r)); });
         cmm.RegisterNamedMessageHandler("pose", (s, r) => NetGame.OnPose(r));
+        cmm.RegisterNamedMessageHandler("lobby", (s, r) =>
+        {
+            r.ReadValueSafe(out int ch); r.ReadValueSafe(out bool ready);
+            Lobby.PartnerCharacter = Mathf.Clamp(ch, 0, CharacterAnim.Characters.Length - 1); Lobby.PartnerReady = ready;
+        });
         cmm.RegisterNamedMessageHandler("snap", (s, r) => NetGame.OnSnapshot(r));
         cmm.RegisterNamedMessageHandler("noise", (s, r) => NetGame.OnNoise(r));
         cmm.RegisterNamedMessageHandler("snd", (s, r) =>
@@ -207,6 +238,8 @@ public class NetSession : MonoBehaviour
     {
         if (nm.IsServer && id == NetworkManager.ServerClientId) return;   // l'hôte lui-même
         partnerHere = true;
+        Lobby.PartnerReady = false;
+        SendLobby();   // l'autre voit tout de suite mon personnage
         Debug.Log("[Net] Autre joueur connecté");
         status = nm.IsServer ? "L'autre joueur est là !" : "Connecté. L'hôte va lancer la partie.";
         if (autoMode == "host" && nm.IsServer) Launch();
@@ -235,6 +268,7 @@ public class NetSession : MonoBehaviour
     void Launch()
     {
         if (!nm.IsServer || !partnerHere) return;
+        if (!Lobby.PartnerReady && autoMode == null) { status = "L'autre joueur n'est pas prêt."; return; }
         int seed = Environment.TickCount;
         using (var w = new FastBufferWriter(8, Allocator.Temp))
         {
@@ -268,7 +302,6 @@ public class NetSession : MonoBehaviour
     void OnSceneLoaded(Scene s, LoadSceneMode m)
     {
         if (s.name == MenuScene && Net.Active) Leave();
-        if (s.name == MenuScene) { lobbyOpen = OpenLobbyOnMenu; OpenLobbyOnMenu = false; }
         if (s.name == GameScene && autoBot)
         {
             PlaythroughBot.Invincible = true;
@@ -343,55 +376,29 @@ public class NetSession : MonoBehaviour
 
     // ------------------------------------------------------------------ Salon (menu) et état (jeu, Échap)
 
+    /// <summary>En partie, menu pause ouvert : petit panneau coop (code, état, quitter). Le menu a son propre salon (VolkMenu).</summary>
     void OnGUI()
     {
-        if (nm == null) return;
-        bool inMenu = SceneManager.GetActiveScene().name == MenuScene;
-        if (!inMenu && (Cursor.lockState == CursorLockMode.Locked || !nm.IsListening)) return;
+        if (nm == null || !nm.IsListening || Cursor.lockState == CursorLockMode.Locked) return;
+        if (SceneManager.GetActiveScene().name == MenuScene) return;
 
-        GUI.skin.label.fontSize = GUI.skin.button.fontSize = GUI.skin.textField.fontSize = 16;
-        // Menu principal : un bouton « En ligne » ouvre le salon (il reste ouvert tant qu'on est connecté)
-        if (inMenu && !lobbyOpen && !nm.IsListening)
-        {
-            if (GUI.Button(new Rect(12, 12, 220, 40), "En ligne (2 joueurs)")) lobbyOpen = true;
-            return;
-        }
+        GUI.skin.label.fontSize = GUI.skin.button.fontSize = 16;
         GUILayout.BeginArea(new Rect(12, 12, 320, 360), GUI.skin.box);
         GUILayout.Label("<b>Coop à 2 joueurs</b>", new GUIStyle(GUI.skin.label) { richText = true });
-        if (busy) GUILayout.Label("Connexion au serveur...");
-        else if (!nm.IsListening)
+        if (nm.IsServer && joinCode != "")
         {
-            if (GUILayout.Button("Héberger en ligne")) Online(true);
-            GUILayout.Label("Code de l'hôte :");
-            code = GUILayout.TextField(code, 12);
-            if (GUILayout.Button("Rejoindre avec le code")) { retries = 0; Online(false); }
-            GUILayout.Space(6);
-            GUILayout.Label("Réseau local (même box) :");
-            address = GUILayout.TextField(address);
-            GUILayout.BeginHorizontal();
-            if (GUILayout.Button("Héberger")) Lan(true);
-            if (GUILayout.Button("Rejoindre")) Lan(false);
-            GUILayout.EndHorizontal();
-            if (inMenu && GUILayout.Button("Fermer")) lobbyOpen = false;
+            GUILayout.Label("Code de partie : " + joinCode);
+            if (GUILayout.Button("Copier le code")) GUIUtility.systemCopyBuffer = joinCode;
         }
-        else
-        {
-            if (nm.IsServer && joinCode != "")
-            {
-                GUILayout.Label("Code de partie : " + joinCode);
-                if (GUILayout.Button("Copier le code")) GUIUtility.systemCopyBuffer = joinCode;
-            }
-            GUILayout.Label(Net.Active ? (partnerHere ? "En partie à deux." : "Seul (l'autre est parti).") : status);
-            if (inMenu && nm.IsServer && partnerHere && GUILayout.Button("Lancer la partie à deux")) Launch();
-            if (GUILayout.Button(inMenu ? "Annuler" : "Quitter la partie")) QuitCoop(inMenu);
-        }
-        if (!nm.IsListening && status != "") GUILayout.Label(status);
+        GUILayout.Label(Net.Active ? (partnerHere ? "En partie à deux." : "Seul (l'autre est parti).") : status);
+        if (GUILayout.Button("Quitter la partie")) QuitCoop();
         GUILayout.EndArea();
     }
 
-    void QuitCoop(bool inMenu)
+    void QuitCoop()
     {
         Leave();
-        if (!inMenu) { PlayerController.LockCursor(false); SceneManager.LoadScene(MenuScene); }
+        PlayerController.LockCursor(false);
+        SceneManager.LoadScene(MenuScene);
     }
 }

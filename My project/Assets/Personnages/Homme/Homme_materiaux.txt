@@ -1,0 +1,9 @@
+Beard;Homme_Beard_couleur.png;0.68;
+human ;Homme_human_couleur.png;0.5;
+Bottes;Homme_Bottes_couleur.png;0.5;
+EyeBrows;;0.8;0.08,0.06,0.05
+EyeBrows0_Mirrored;;0.8;0.08,0.06,0.05
+EyeBrows1;;0.8;0.08,0.06,0.05
+EyeBrows1_Mirrored;;0.8;0.08,0.06,0.05
+Pantalon;Homme_Pantalon_couleur.png;0.93;
+Tshirt;Homme_Tshirt_couleur.png;0.92;

@@ -11,5 +11,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Maison.unity
     guid: 697a9c9d2a8d2624682e7fbea34f5fb7
+  - enabled: 1
+    path: Assets/Scenes/MenuFond.unity
+    guid: a4189067e04019b46abc90db89a4c468
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

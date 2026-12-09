@@ -1,0 +1,74 @@
+Autour de (9, 0, 6), boîte 2,5 x 1,2 x 2,5 m
+rendu Refonte_Visuels/Maison_Structure/Niveau_SousSol/MurExt_Est/Mur_0.003 bornes (9.85, -3.00, -6.85)..(10.15, -0.21, 6.85) collision=False statique=True
+rendu Refonte_Visuels/Maison_Structure/Escaliers/Escalier_Cave_RDC/Marche_12 bornes (7.88, -3.00, 5.60)..(8.16, -0.60, 6.80) collision=False statique=True
+rendu Maison_Structure/Niveau_SousSol/MurExt_Est/Mur_0 bornes (9.85, -3.00, -6.85)..(10.15, 0.00, 6.85) collision=True statique=True
+rendu Refonte_Visuels/Maison_Structure/Escaliers/Escalier_Cave_RDC/Marche_15 bornes (8.72, -3.00, 5.60)..(9.00, 0.00, 6.80) collision=False statique=True
+rendu Maison_Structure/Niveau_RDC/MurExt_Nord/Mur_8 bornes (-0.30, 0.00, 6.85)..(10.15, 3.00, 7.15) collision=True statique=True
+rendu Refonte_Visuels/Degats_Refonte/Murs_Platre_Eclate bornes (-9.84, -2.03, -7.18)..(9.84, 7.62, 6.84) collision=False statique=True
+rendu Maison_Structure/Escaliers/Escalier_Cave_RDC/Marche_12 bornes (7.88, -3.00, 5.60)..(8.16, -0.60, 6.80) collision=True statique=True
+rendu Maison_Structure/Niveau_SousSol/MurExt_Nord/Mur_0 bornes (-10.15, -3.00, 6.85)..(10.15, 0.00, 7.15) collision=True statique=True
+rendu Refonte_Visuels/Zone_Jardin/Environnement/Herbe_Refonte/Herbe_066 bornes (9.83, -0.01, 0.72)..(13.34, 0.88, 5.36) collision=False statique=True
+rendu Refonte_Visuels/Maison_Structure/Escaliers/Escalier_Cave_RDC/Marche_14 bornes (8.44, -3.00, 5.60)..(8.72, -0.20, 6.80) collision=False statique=True
+rendu Refonte_Visuels/Zone_Jardin/Environnement/Herbe_Refonte/Herbe_065 bornes (9.04, -0.01, 4.51)..(13.11, 0.89, 9.04) collision=False statique=True
+rendu Refonte_Visuels/Maison_Structure/Niveau_RDC/MurExt_Nord.001/Mur_8 bornes (-0.30, 0.00, 6.85)..(10.15, 3.00, 7.15) collision=False statique=True
+rendu Refonte_Visuels/Salissures/Salissure_facade bornes (-10.22, 0.50, -8.52)..(10.22, 1.95, 7.22) collision=False statique=True
+rendu Refonte_Visuels/Details_Architecture/Chambranles bornes (-17.70, -3.00, -7.18)..(10.18, 8.28, 20.05) collision=False statique=True
+rendu Maison_Structure/Escaliers/Escalier_Cave_RDC/Marche_15 bornes (8.72, -3.00, 5.60)..(9.00, 0.00, 6.80) collision=True statique=True
+rendu Refonte_Visuels/Maison_Structure/Niveau_RDC/GardeCorps_Cave_Lat/Mur_0.015 bornes (4.70, 0.00, 5.46)..(8.40, 1.00, 5.54) collision=False statique=True
+rendu Refonte_Props/Toile_Araignee_3.012/Toile_Araignee_Mesh bornes (8.63, -0.87, 6.55)..(9.35, -0.19, 7.27) collision=True statique=False
+rendu Refonte_Visuels/Salissures/Salissure_humidite_rdc_3 bornes (3.75, 0.00, 1.08)..(9.84, 1.37, 6.84) collision=False statique=True
+rendu Refonte_Visuels/Maison_Structure/Escaliers/Escalier_Cave_RDC/Marche_13 bornes (8.16, -3.00, 5.60)..(8.44, -0.40, 6.80) collision=False statique=True
+rendu Maison_Structure/Niveau_RDC/MurExt_Est/Mur_2 bornes (9.85, 0.00, -2.50)..(10.15, 3.00, 6.85) collision=True statique=True
+rendu Refonte_Visuels/Details_Architecture/Chambranles_Doublure bornes (-17.67, -3.00, -7.15)..(10.15, 8.22, 19.98) collision=False statique=True
+rendu Maison_Structure/Niveau_RDC/GardeCorps_Cave_Lat/Mur_0 bornes (4.70, 0.00, 5.46)..(8.40, 1.00, 5.54) collision=True statique=True
+rendu Maison_Structure/Niveau_RDC/Sol/Dalle_Sud bornes (-9.85, -0.20, -6.85)..(9.85, 0.00, 5.50) collision=True statique=True
+rendu Refonte_Visuels/Details_Architecture/Soubassement bornes (-10.21, -0.05, -7.21)..(10.21, 0.50, 7.21) collision=False statique=True
+rendu Refonte_Visuels/Facade_Refonte/Toit_Gouttieres bornes (-10.45, 0.00, -7.71)..(10.50, 10.16, 7.71) collision=False statique=True
+rendu Refonte_Visuels/Maison_Structure/Niveau_RDC/MurExt_Est.001/Mur_2.001 bornes (9.85, 0.00, -2.50)..(10.15, 3.00, 6.85) collision=False statique=True
+rendu Maison_Structure/Niveau_RDC/Sol/Dalle_Est bornes (9.10, -0.20, 5.50)..(9.85, 0.00, 6.85) collision=True statique=True
+rendu Refonte_Visuels/Maison_Structure/Niveau_RDC/Sol.001/Dalle_Est bornes (9.10, -0.20, 5.50)..(9.85, 0.00, 6.85) collision=False statique=True
+rendu Refonte_Visuels/Maison_Structure/Niveau_RDC/Sol.001/Dalle_Sud bornes (-9.85, -0.20, -6.85)..(9.85, 0.00, 5.50) collision=False statique=True
+rendu Refonte_Props/Toile_Araignee_2.012/Toile_Araignee_Mesh bornes (9.55, -0.92, 6.55)..(10.12, -0.19, 7.12) collision=True statique=False
+rendu Maison_Structure/Escaliers/Escalier_Cave_RDC/Marche_13 bornes (8.16, -3.00, 5.60)..(8.44, -0.40, 6.80) collision=True statique=True
+rendu Maison_Structure/Escaliers/Escalier_Cave_RDC/Marche_14 bornes (8.44, -3.00, 5.60)..(8.72, -0.20, 6.80) collision=True statique=True
+rendu Refonte_Visuels/Zone_Jardin/Environnement/Terrain/Sol_Jardin bornes (-23.09, 0.00, -23.09)..(23.09, 0.00, 23.09) collision=True statique=True
+rendu Refonte_Visuels/Maison_Structure/Niveau_SousSol/MurExt_Nord/Mur_0.001 bornes (-10.15, -3.00, 6.85)..(10.15, -0.21, 7.15) collision=False statique=True
+collision Maison_Structure/Niveau_SousSol/MurExt_Nord/Mur_0 BoxCollider trigger=False bornes (-10.15, -3.00, 6.85)..(10.15, 0.00, 7.15)
+collision Maison_Structure/Niveau_RDC/GardeCorps_Cave_Lat/Mur_0 BoxCollider trigger=False bornes (4.70, 0.00, 5.46)..(8.40, 1.00, 5.54)
+collision Maison_Structure/Escaliers/Escalier_Cave_RDC/Marche_13 BoxCollider trigger=False bornes (8.16, -3.00, 5.60)..(8.44, -0.40, 6.80)
+collision Maison_Structure/Niveau_RDC/Sol/Dalle_Sud BoxCollider trigger=False bornes (-9.85, -0.20, -6.85)..(9.85, 0.00, 5.50)
+collision Maison_Structure/Niveau_RDC/MurExt_Nord/Mur_8 BoxCollider trigger=False bornes (-0.30, 0.00, 6.85)..(10.15, 3.00, 7.15)
+collision Maison_Structure/Niveau_RDC/Sol/Dalle_Est BoxCollider trigger=False bornes (9.10, -0.20, 5.50)..(9.85, 0.00, 6.85)
+collision Maison_Structure/Niveau_RDC/MurExt_Est/Mur_2 BoxCollider trigger=False bornes (9.85, 0.00, -2.50)..(10.15, 3.00, 6.85)
+collision Maison_Structure/Escaliers/Escalier_Cave_RDC/Marche_15 BoxCollider trigger=False bornes (8.72, -3.00, 5.60)..(9.00, 0.00, 6.80)
+collision Maison_Structure/Niveau_SousSol/MurExt_Est/Mur_0 BoxCollider trigger=False bornes (9.85, -3.00, -6.85)..(10.15, 0.00, 6.85)
+collision Maison_Structure/Escaliers/Escalier_Cave_RDC/Marche_14 BoxCollider trigger=False bornes (8.44, -3.00, 5.60)..(8.72, -0.20, 6.80)
+collision Maison_Structure/Escaliers/Escalier_Cave_RDC/Marche_12 BoxCollider trigger=False bornes (7.88, -3.00, 5.60)..(8.16, -0.60, 6.80)
+collision Refonte_Visuels/Zone_Jardin/Environnement/Terrain/Sol_Jardin MeshCollider trigger=False bornes (-23.09, 0.00, -23.09)..(23.09, 0.00, 23.09)
+collision Refonte_Props/Toile_Araignee_1.012/Toile_Araignee_Mesh MeshCollider trigger=False bornes (9.51, 0.41, 7.00)..(9.51, 0.41, 7.00)
+surface Systemes/NavMesh geometry=PhysicsColliders collect=All layers=-1
+(8,0,5,0) navmesh=0,00 sol=Dalle_Sud y=0,00
+(8,0,5,5) navmesh=non sol=Dalle_Sud y=0,00
+(8,0,6,0) navmesh=non sol=Marche_12 y=-0,60
+(8,0,6,5) navmesh=non sol=Marche_12 y=-0,60
+(8,0,7,0) navmesh=non sol=Mur_0 y=0,00
+(8,5,5,0) navmesh=0,00 sol=Dalle_Sud y=0,00
+(8,5,5,5) navmesh=0,04 sol=Dalle_Sud y=0,00
+(8,5,6,0) navmesh=-0,12 sol=Marche_14 y=-0,20
+(8,5,6,5) navmesh=-0,24 sol=Marche_14 y=-0,20
+(8,5,7,0) navmesh=non sol=Mur_0 y=0,00
+(9,0,5,0) navmesh=0,00 sol=Dalle_Sud y=0,00
+(9,0,5,5) navmesh=0,00 sol=Dalle_Sud y=0,00
+(9,0,6,0) navmesh=0,05 sol=Marche_15 y=0,00
+(9,0,6,5) navmesh=0,04 sol=Marche_15 y=0,00
+(9,0,7,0) navmesh=non sol=Mur_0 y=0,00
+(9,5,5,0) navmesh=0,00 sol=Dalle_Sud y=0,00
+(9,5,5,5) navmesh=0,00 sol=Dalle_Est y=0,00
+(9,5,6,0) navmesh=0,00 sol=Dalle_Est y=0,00
+(9,5,6,5) navmesh=0,00 sol=Dalle_Est y=0,00
+(9,5,7,0) navmesh=non sol=Mur_0 y=0,00
+(10,0,5,0) navmesh=non sol=Mur_0 y=0,00
+(10,0,5,5) navmesh=non sol=Mur_0 y=0,00
+(10,0,6,0) navmesh=non sol=Mur_0 y=0,00
+(10,0,6,5) navmesh=non sol=Mur_0 y=0,00
+(10,0,7,0) navmesh=non sol=Mur_0 y=0,00

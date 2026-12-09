@@ -1,0 +1,173 @@
+Départ du joueur : (0.00, 0.05, -19.79)
+Portes : 20, zones : 14
+Chemins : 99 complets, 0 impossibles
+
+Obstacles solides traversés par le NavMesh (nom @ point, nombre de chemins) :
+
+--- Réglages NavMesh ---
+Surface NavMesh : rayon 0,3, hauteur 2, marche 0,35, pente 45
+Triangles : 2727
+  étage y≈-3 m : 768 sommets
+  étage y≈0 m : 3846 sommets
+  étage y≈3 m : 716 sommets
+  étage y≈6 m : 699 sommets
+  étage y≈9 m : 26 sommets
+  étage y≈12 m : 40 sommets
+
+--- Escaliers (colliders) ---
+  Escalier_RDC_Etage1/Marche_10 BoxCollider bounds centre (1.7, 1.0, -1.7) taille (1.2, 2.0, 0.3)
+  Escalier_Cave_RDC/Marche_05 BoxCollider bounds centre (6.1, -2.5, 6.2) taille (0.3, 1.0, 1.2)
+  Escalier_Etage1_Etage2/Raccord_Escalier BoxCollider bounds centre (-1.7, 5.9, -0.2) taille (1.2, 0.2, 0.2)
+  Escalier_RDC_Etage1/Marche_02 BoxCollider bounds centre (1.7, 0.2, -4.0) taille (1.2, 0.4, 0.3)
+  Escalier_Etage1_Etage2/Marche_03 BoxCollider bounds centre (-1.7, 3.3, -3.7) taille (1.2, 0.6, 0.3)
+  Escalier_RDC_Etage1/Marche_03 BoxCollider bounds centre (1.7, 0.3, -3.7) taille (1.2, 0.6, 0.3)
+  Escalier_Etage1_Etage2/Marche_11 BoxCollider bounds centre (-1.7, 4.1, -1.5) taille (1.2, 2.2, 0.3)
+  Escalier_RDC_Etage1/Marche_11 BoxCollider bounds centre (1.7, 1.1, -1.5) taille (1.2, 2.2, 0.3)
+  Escalier_Cave_RDC/Marche_10 BoxCollider bounds centre (7.5, -2.0, 6.2) taille (0.3, 2.0, 1.2)
+  Escalier_RDC_Etage1/Marche_09 BoxCollider bounds centre (1.7, 0.9, -2.0) taille (1.2, 1.8, 0.3)
+  Escalier_Cave_RDC/Marche_06 BoxCollider bounds centre (6.3, -2.4, 6.2) taille (0.3, 1.2, 1.2)
+  Escalier_RDC_Etage1/Marche_04 BoxCollider bounds centre (1.7, 0.4, -3.4) taille (1.2, 0.8, 0.3)
+  Escalier_Cave_RDC/Marche_01 BoxCollider bounds centre (4.9, -2.9, 6.2) taille (0.3, 0.2, 1.2)
+  Escalier_RDC_Etage1/Marche_14 BoxCollider bounds centre (1.7, 1.4, -0.6) taille (1.2, 2.8, 0.3)
+  Escalier_Etage1_Etage2/Marche_02 BoxCollider bounds centre (-1.7, 3.2, -4.0) taille (1.2, 0.4, 0.3)
+  Escalier_RDC_Etage1/Marche_08 BoxCollider bounds centre (1.7, 0.8, -2.3) taille (1.2, 1.6, 0.3)
+  Escalier_Cave_RDC/Marche_02 BoxCollider bounds centre (5.2, -2.8, 6.2) taille (0.3, 0.4, 1.2)
+  Escalier_Etage1_Etage2/Marche_04 BoxCollider bounds centre (-1.7, 3.4, -3.4) taille (1.2, 0.8, 0.3)
+  Escalier_RDC_Etage1/Marche_13 BoxCollider bounds centre (1.7, 1.3, -0.9) taille (1.2, 2.6, 0.3)
+  Escalier_Cave_RDC/Marche_03 BoxCollider bounds centre (5.5, -2.7, 6.2) taille (0.3, 0.6, 1.2)
+  Escalier_RDC_Etage1/Marche_07 BoxCollider bounds centre (1.7, 0.7, -2.6) taille (1.2, 1.4, 0.3)
+  Escalier_Cave_RDC/Marche_14 BoxCollider bounds centre (8.6, -1.6, 6.2) taille (0.3, 2.8, 1.2)
+  Escalier_Cave_RDC/Marche_11 BoxCollider bounds centre (7.7, -1.9, 6.2) taille (0.3, 2.2, 1.2)
+  Escalier_Etage1_Etage2/Marche_07 BoxCollider bounds centre (-1.7, 3.7, -2.6) taille (1.2, 1.4, 0.3)
+  Escalier_Etage1_Etage2/Marche_06 BoxCollider bounds centre (-1.7, 3.6, -2.9) taille (1.2, 1.2, 0.3)
+
+--- Escalier RDC -> étage 1 : points du NavMesh le long des marches ---
+  marche 01 haut y=0,20 z=-4,26 : NavMesh à y=0,29 (écart 0,09)
+  marche 02 haut y=0,40 z=-3,98 : NavMesh à y=0,56 (écart 0,16)
+  marche 03 haut y=0,60 z=-3,70 : NavMesh à y=0,68 (écart 0,08)
+  marche 04 haut y=0,80 z=-3,42 : NavMesh à y=0,82 (écart 0,02)
+  marche 05 haut y=1,00 z=-3,14 : NavMesh à y=1,10 (écart 0,10)
+  marche 06 haut y=1,20 z=-2,86 : NavMesh à y=1,42 (écart 0,22)
+  marche 07 haut y=1,40 z=-2,58 : NavMesh à y=1,48 (écart 0,08)
+  marche 08 haut y=1,60 z=-2,30 : NavMesh à y=1,63 (écart 0,03)
+  marche 09 haut y=1,80 z=-2,02 : NavMesh à y=1,83 (écart 0,03)
+  marche 10 haut y=2,00 z=-1,74 : NavMesh à y=2,05 (écart 0,05)
+  marche 11 haut y=2,20 z=-1,46 : NavMesh à y=2,27 (écart 0,07)
+  marche 12 haut y=2,40 z=-1,18 : NavMesh à y=2,49 (écart 0,09)
+  marche 13 haut y=2,60 z=-0,90 : NavMesh à y=2,71 (écart 0,11)
+  marche 14 haut y=2,80 z=-0,62 : NavMesh à y=2,86 (écart 0,06)
+  marche 15 haut y=3,00 z=-0,34 : NavMesh à y=2,94 (écart 0,06)
+bas True (1.70, 0.02, -5.00) haut True (1.70, 3.05, 0.00)
+chemin bas->haut : PathComplete, coins : (1.7, 0.0, -5.0) (1.7, 3.1, 0.0)
+
+--- Chemin départ -> bas de l'escalier RDC/E1 ---
+vers (1.7, 0.0, -5.0) : PathComplete, 5 coins : (0.0, 0.0, -19.8) (0.2, 0.0, -6.7) (1.3, 0.0, -5.6) (1.5, 0.0, -5.4) (1.7, 0.0, -5.0)
+vers (1.7, 0.0, -6.4) : PathComplete, 4 coins : (0.0, 0.0, -19.8) (0.2, 0.0, -6.7) (0.8, 0.0, -6.4) (1.7, 0.0, -6.4)
+vers (1.7, 0.0, -9.0) : PathComplete, 2 coins : (0.0, 0.0, -19.8) (1.7, 0.0, -9.0)
+vers (0.0, 0.0, -12.0) : PathComplete, 2 coins : (0.0, 0.0, -19.8) (0.0, 0.0, -12.0)
+porte Porte_Entree_vers_Etage1 pos (1.70, 0.00, -5.20) avant (0.0, 0.0, 1.0) verrouillée=True zone=Etage1
+porte Porte_Jardin_vers_Entree pos (0.00, 0.00, -7.00) avant (0.0, 0.0, 1.0) verrouillée=True zone=Entree
+
+--- Colliders dans l'embrasure de la porte d'entrée et près de (10.3,-3.1) ---
+  porte entrée : Charniere/Battant BoxCollider bounds (-0.02, 1.09, -7.00) taille (1.15, 2.18, 0.05)
+  porte entrée : Details_Architecture/Auvent_Bois MeshCollider bounds (0.09, 1.39, -7.95) taille (2.80, 2.77, 1.60)
+  est (10.3,-3.1) : Charniere/Battant BoxCollider bounds (10.00, 1.09, -3.03) taille (0.05, 2.18, 0.95)
+  est (10.3,-3.1) : MurExt_Est/Mur_0 BoxCollider bounds (10.00, 1.50, -5.18) taille (0.30, 3.00, 3.35)
+
+--- Du haut de l'escalier vers l'étage 1 ---
+haut de l'escalier (1.70, 3.05, 0.00), SP_Palier1_01 en (0.50, 3.05, -3.00)
+échantillon palier (0.50, 3.05, -3.00) : PathComplete, coins : (1.7, 3.1, 0.0) (1.2, 3.1, 0.3) (0.8, 3.1, 0.3) (0.6, 3.1, 0.0) (0.5, 3.1, -3.0)
+  (1.7, 3, -1,0) : NavMesh y=2,63
+  (1.7, 3, -0,5) : NavMesh y=2,89
+  (1.7, 3, 0,0) : NavMesh y=3,05
+  (1.7, 3, 0,5) : NavMesh y=3,05
+  (1.7, 3, 1,0) : vide
+  (1.7, 3, 1,5) : NavMesh y=3,05
+  (1.7, 3, 2,0) : NavMesh y=3,05
+  (1.7, 3, 2,5) : NavMesh y=3,05
+  (1.7, 3, 3,0) : NavMesh y=3,05
+
+--- Carte de l'étage 1 autour de l'escalier (. = NavMesh, # = collider à 1 m, espace = vide) x -3..4, z -6..2 ---
+z= 2,00 ###.........................#
+z= 1,75 ### ##......................#
+z= 1,50 # # ##......................#
+z= 1,25 # # ## ........##.......... #
+z= 1,00 #############################
+z= 0,75 ..#     #...........# #......
+z= 0,50 ..#     #.............#......
+z= 0,25 ..#     #.............#......
+z= 0,00   #     #.......#.....#......
+z=-0,25   #######.......#.....#......
+z=-0,50   #######.......#.....#......
+z=-0,75 ..#######.......# ... ###....
+z=-1,00 ..#######.......#     ###....
+z=-1,25 ..#######.......#     ###....
+z=-1,50 ..#######.......#     ###....
+z=-1,75 ..#######.......#     ###....
+z=-2,00 ..#######.......#     # .....
+z=-2,25 ..#######.......#     #......
+z=-2,50 ..#######.......#     # .....
+z=-2,75 . #######.......#     #  ....
+z=-3,00 #########.......#     #  ....
+z=-3,25 #########.......#     # .... 
+z=-3,50 #########.......#     #..... 
+z=-3,75 #########.......#     #..... 
+z=-4,00 ###     #.......#     #......
+z=-4,25 ..# ..  #.......#     #......
+z=-4,50 ..#.... #.......#######......
+z=-4,75 ..#.... #.............#......
+z=-5,00 .##.....#.............#......
+z=-5,25 ..#######.............#......
+z=-5,50 ..#...................#......
+z=-5,75 ..#...................#......
+z=-6,00 ..#...................#......
+
+--- Sondes de connexion à l'étage 1 ---
+  couloir -> palier : PathComplete (0.00, 3.05, 0.50) -> (0.00, 3.05, -3.00), 2 coins, dernier (0.00, 3.05, -3.00)
+  palier est -> couloir : PathComplete (1.70, 3.05, 0.50) -> (0.00, 3.05, 0.50), 2 coins, dernier (0.00, 3.05, 0.50)
+  palier est -> palier est bande : PathComplete (1.70, 3.05, 0.50) -> (1.70, 3.05, 0.00), 2 coins, dernier (1.70, 3.05, 0.00)
+  marche 15 -> landing : PathComplete (1.70, 2.95, -0.30) -> (1.70, 3.05, 0.50), 2 coins, dernier (1.70, 3.05, 0.50)
+  marche 12 -> landing : PathComplete (1.70, 2.48, -1.20) -> (1.70, 3.05, 0.50), 2 coins, dernier (1.70, 3.05, 0.50)
+  RDC bas escalier -> landing : PathComplete (1.70, 0.02, -5.00) -> (1.70, 3.05, 0.50), 2 coins, dernier (1.70, 3.05, 0.50)
+
+--- Colliders près du haut de l'escalier ---
+  Sol/Dalle_Nord BoxCollider centre (0.00, 2.90, 3.38) min (-9.85, 2.80, -0.10) max (9.85, 3.00, 6.85)
+  Sol/Dalle_Est BoxCollider centre (6.13, 2.90, -2.30) min (2.40, 2.80, -4.50) max (9.85, 3.00, -0.10)
+  Escalier_RDC_Etage1/Raccord_Escalier BoxCollider centre (1.70, 2.90, -0.15) min (1.10, 2.80, -0.25) max (2.30, 3.00, -0.05)
+  Escalier_RDC_Etage1/Marche_15 BoxCollider centre (1.70, 1.50, -0.34) min (1.10, 0.00, -0.48) max (2.30, 3.00, -0.20)
+  GardeCorps_Lat/Mur_0 BoxCollider centre (1.00, 3.50, -2.30) min (0.96, 3.00, -4.50) max (1.04, 4.00, -0.10)
+  Cage_Escalier_Mur/Mur_0 BoxCollider centre (1.00, 1.50, -2.10) min (0.93, 0.00, -5.20) max (1.08, 3.00, 1.00)
+  Sol/Dalle_Ouest BoxCollider centre (-4.43, 2.90, -2.30) min (-9.85, 2.80, -4.50) max (1.00, 3.00, -0.10)
+
+--- Connexion bas -> haut de chaque escalier ---
+  Escalier_Etage1_Etage2 : PathComplete  bas (-1.70, 3.06, -5.16) haut (-1.70, 6.05, 0.60)  dernier coin (-1.70, 6.05, 0.60)
+  Escalier_RDC_Etage1 : PathComplete  bas (1.70, 0.00, -5.16) haut (1.70, 3.05, 0.60)  dernier coin (1.70, 3.05, 0.60)
+  Escalier_Cave_RDC : PathComplete  bas (4.04, -2.99, 6.20) haut (9.50, 0.00, 6.20)  dernier coin (9.50, 0.00, 6.20)
+
+--- NavMesh.Raycast le long du palier ---
+  (1.70, 2.95, -0.30) -> (1.70, 3.05, 0.60) : libre
+  (1.70, 3.05, 0.60) -> (1.70, 2.95, -0.30) : libre
+  (1.70, 3.05, 0.60) -> (0.00, 3.05, 0.60) : libre
+  (1.40, 3.05, 0.10) -> (1.40, 3.05, 0.50) : libre
+  (2.00, 3.05, 0.10) -> (2.00, 3.05, 0.50) : libre
+
+--- Colliders au-dessus du palier (y 3.1..5.2, z -0.1..0.4) ---
+--- et à y 2.9..3.1 ---
+  Sol/Dalle_Nord BoxCollider min (-9.85, 2.80, -0.10) max (9.85, 3.00, 6.85)
+  Escalier_RDC_Etage1/Raccord_Escalier BoxCollider min (1.10, 2.80, -0.25) max (2.30, 3.00, -0.05)
+
+--- Fuite du NavMesh à travers le mur de la cage (x=1.0) à z=-3.9 ---
+  x=0,4 : NavMesh y=0,00
+  x=0,5 : NavMesh y=0,00
+  x=0,6 : vide
+  x=0,7 : vide
+  x=0,8 : vide
+  x=0,9 : vide
+  x=1,0 : vide
+  x=1,1 : vide
+  x=1,2 : vide
+  x=1,3 : NavMesh y=0,50
+  x=1,4 : NavMesh y=0,50
+  x=1,5 : NavMesh y=0,58
+  x=1,6 : NavMesh y=0,54
+chemin ouest->escalier : PathComplete (0.4, 0.0, -4.1) (0.6, 0.0, -5.3) (0.9, 0.0, -5.6) (1.3, 0.0, -5.6) (1.5, 0.0, -5.4) (1.5, 0.6, -3.9)

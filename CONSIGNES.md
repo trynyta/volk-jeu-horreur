@@ -64,7 +64,7 @@ Règles d'apparition (à respecter strictement) :
 - Pas plus de 1 photo dehors (jardin, abri) en même temps.
 - Le code d'une porte n'apparaît **jamais derrière cette même porte**.
 - Le joueur ne doit jamais être bloqué. Plus il ouvre la maison, plus les photos et réceptacles peuvent être loin.
-- Bougies (décidé le 07/12/2026) : **2 au départ dans la maison**, puis une nouvelle apparaît ailleurs à chaque bougie utilisée ou éteinte (section 5). Plus de bougie placée dans les pièces fermées (les bougies citées dans l'ordre de déverrouillage ci-dessous ne sont plus posées).
+- Bougies (décidé le 07/12/2026, **3 depuis le 08/12/2026**, +50 %) : **3 au départ dans la maison**, puis une nouvelle apparaît ailleurs à chaque bougie utilisée ou éteinte (section 5). Plus de bougie placée dans les pièces fermées (les bougies citées dans l'ordre de déverrouillage ci-dessous ne sont plus posées).
 - Il doit vraiment y avoir des croix : 2 dès le départ, une chance à chaque zone ouverte, puis au fil de la partie (10 max). Elles brillent un peu pour qu'on les repère.
 
 Ouverture des zones : par clé ou par code à 4 chiffres. Certaines clés sont elles-mêmes derrière un code.
@@ -98,7 +98,7 @@ Vue à la première personne. Actions : marcher, courir, s'accroupir, sauter,int
 | --- | --- | --- |
 | Lampe torche | Éclaire | Item de base, autonomie illimitée, impossible à lâcher, hors inventaire |
 | Clé | Ouvre une porte précise | Hors inventaire. Modèle Blender (plus de cube). Posée **sur un meuble** ; plus tard rangée dans un meuble (tiroir, armoire, commode), animations faites par l'auteur |
-| Bougie | S'allume au feu de camp, brûle une photo | Allumée : s'éteint après 2 min (flamme qui faiblit et vacille les 15 dernières s), une bougie éteinte est perdue. 2 au départ dans la maison ; à chaque bougie utilisée (photo brûlée ou éteinte), une nouvelle apparaît ailleurs, comme les photos |
+| Bougie | S'allume au feu de camp, brûle une photo | Allumée : s'éteint après 2 min (flamme qui faiblit et vacille les 15 dernières s), une bougie éteinte est perdue. 3 au départ dans la maison ; à chaque bougie utilisée (photo brûlée ou éteinte), une nouvelle apparaît ailleurs, comme les photos |
 | Boisson énergisante | Ajoute un boost de vitesse 20 % pendant 10 s | |
 | Piège à loup | Posé au sol, ralentit le monstre  | Si le joueur marche dessus : bloqué, 5 s pour le réouvrir |
 | Mine explosive | Posée au sol, étourdit le monstre étourdit le monstre avec une explosion | Si le joueur marche dessus : plus de course pendant 20 s |
@@ -170,6 +170,7 @@ Début beaucoup plus faible (décidé le 24/11/2026, valeurs réglables) :
 - Réveil de 25 s après son apparition : il erre, n'entend pas le rituel et ne poursuit pas, sauf si le joueur est tout près.
 - Quand il voit le joueur, il ne le poursuit pas forcément : 25 % de chance au rituel 1, 45 % au 2, 70 % au 3, 90 % au 4, 100 % au 5. S'il ne le poursuit pas, il ne retente pas avant 6 s. Tout près, il attrape toujours.
 - Ses pas sont lourds et s'entendent jusqu'à 35 m : on sait où il est. (07/12/2026 : pas plus discrets, audibles jusqu'à 15 m environ.)
+- Premiers rituels encore plus faibles (08/12/2026) : vitesse x0,6 puis x0,8 ; chance de poursuite à vue 15 %, 30 %, 60 % aux rituels 1-3 ; il **abandonne** une poursuite après 5 s, 8 s, 14 s sans te voir (ensuite il ne lâche plus) ; il entend la course de moins loin (50 %, 70 %, 85 %).
 - Détection (07/12/2026) : ouïe et vue à **35 %** au premier niveau, puis **x1,3 par rituel** (35 %, 46 %, 59 %, 77 %), et bien plus forte au dernier rituel (180 %).
 
 Déplacements : marche, court, sprinte, au sol, sur les murs et au plafond. Il est attiré par le bruit : course, ouverture de coffre, ouverture de porte et rituels l'attirent vers le joueur (section 10). Un joueur caché (armoire ou lit) est en sécurité, mais pas longtemps : s'il reste caché plus de **1 minute** d'affilée, le monstre le trouve et l'attrape (mort, section 9). Le chrono repart à zéro quand il sort de la cachette avec un cooldown de 10s
@@ -240,6 +241,8 @@ Victoire (miroir complet montré au monstre) :
 Menu (proposition) : Jouer, Options (volume, sensibilité souris), Quitter. Pas de sauvegarde, pas de chargement.
 
 Menu en ligne et pause (décidé le 08/12/2026) : le menu principal a un bouton **En ligne (2 joueurs)** qui ouvre le salon (héberger, rejoindre avec le code). En jeu, **Échap** ouvre un menu pause : Reprendre, **Menu en ligne** (retour au menu, salon déjà ouvert) et **Retour au menu principal**. En solo la pause fige le jeu ; en coop le jeu continue. En coop, c'est l'hôte qui décide quand une bougie s'éteint (la même sur les deux PC).
+
+Menu principal et salon (décidé le 08/12/2026, inspiré de Devour) : au lancement, le menu s'affiche sur une **vue 3D de la maison** de nuit (porche éclairé). Logo **Volk** : le V du logo de l'auteur + « olk » (police provisoire Georgia en attendant le fichier de police de l'auteur dans VOLK/LOGO). Liens : Solo, Héberger une partie, Rejoindre une partie, Options, Quitter. Le **salon** (avant la partie) montre les personnages devant la maison : choix du personnage (**Fille** ou **Homme**, modèles Blender de l'auteur, animés) et de la map (**La maison** ; La forêt, L'église, Le moulin affichées **verrouillées**, « bientôt »). L'hôte invite avec un code ; l'invité clique « Prêt » ; l'hôte lance quand l'ami est prêt. En coop, le coéquipier est visible avec son personnage et ses animations (marche, course, accroupi, à terre, sous le lit, objet en main, gestes). Mort en coop : vue spectateur sur le coéquipier.
 
 ## 10. Son et ambiance
 
@@ -320,5 +323,5 @@ Questions encore ouvertes à trancher avec l'auteur :
 Décisions à venir :
 
 - Rituel miroir : lampe UV (où la trouve-t-on ? proposition : objet à trouver, hors inventaire, touche U, autonomie illimitée) ; morceaux de miroir hors inventaire ou 1 emplacement chacun ? ; reflet (distance, durée, animation de chute, clic droit pour lever le miroir ?) ; quelle pièce pour chaque membre (à décider avec la map définitive, la map actuelle étant un essai, puis à faire correspondre à l'ordre de déverrouillage, sinon une photo serait derrière une porte fermée trop tôt), où sont les réceptacles, lieu du socle. Étapes à ajouter en section 11 : 5 bis lampe UV et secrets, 5 ter fin par le reflet ; la victoire de l'étape 9 est à rebrancher sur le reflet.
-- Coop en ligne à 2 joueurs (décidé le 04/12/2026), développée dès maintenant ; le solo reste jouable. Joueur attrapé : à terre, relevable par son coéquipier avant un délai (à régler) ; les 2 à terre = partie perdue. Les 2 joueurs peuvent porter et brûler les photos. Connexion par code de partie (Unity Relay). Fait (05/12/2026) : tout est synchronisé (portes, codes, clés, coffres, objets, photos, réceptacles, miroir, pièges, croix, interrupteurs, cachettes, monstre, clones, sons). Réglages : délai pour relever 30 s, maintenir E 3 s, clés partagées, une cachette = un joueur.
+- Coop en ligne à 2 joueurs (décidé le 04/12/2026), développée dès maintenant ; le solo reste jouable. Joueur attrapé : à terre, relevable par son coéquipier avant un délai (à régler) ; les 2 à terre = partie perdue. Les 2 joueurs peuvent porter et brûler les photos. Connexion par code de partie (Unity Relay). Fait (05/12/2026) : tout est synchronisé (portes, codes, clés, coffres, objets, photos, réceptacles, miroir, pièges, croix, interrupteurs, cachettes, monstre, clones, sons). Réglages : délai pour relever **90 s** (08/12/2026, avant 30 s), maintenir E 3 s, clés partagées, une cachette = un joueur.
 - Valeurs des humeurs et des signaux de danger, à régler en test.

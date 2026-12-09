@@ -14,7 +14,8 @@ public class ZoneManager : MonoBehaviour
     [SerializeField, Range(3, 8)] private int codeLength = 4;
     [Tooltip("TEST : affiche les codes dans la console et sur le pavé à code. " +
              "À couper quand les codes apparaîtront dans la maison (étape 4).")]
-    [SerializeField] private bool debugShowCodes = true;
+    // nom changé le 09/12 pour ignorer le « vrai » enregistré dans les scènes : le pavé donnait la réponse en jeu
+    [SerializeField] private bool showCodesForTests;
 
     private Zone[] zones = new Zone[0];
     private readonly List<Zone> openZones = new List<Zone>();
@@ -24,7 +25,7 @@ public class ZoneManager : MonoBehaviour
 
     public IReadOnlyList<Zone> OpenZones => openZones;
     public IReadOnlyList<Zone> AllZones => zones;
-    public bool DebugShowCodes => debugShowCodes;
+    public bool DebugShowCodes => showCodesForTests;
     public int CodeLength => codeLength;
 
     private void Awake()
@@ -61,7 +62,7 @@ public class ZoneManager : MonoBehaviour
                 while (!used.Add(c));
                 z.code = c;
             }
-            if (debugShowCodes) Debug.Log($"[Zones][TEST] Code {z.displayName} = {z.code}");
+            if (showCodesForTests) Debug.Log($"[Zones][TEST] Code {z.displayName} = {z.code}");
         }
     }
 

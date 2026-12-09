@@ -22,7 +22,6 @@ public class CloneSpawner : MonoBehaviour
 
     public GameObject ClonePrefab => clonePrefab;
 
-    public int SpawnedTotal { get; private set; }
 
     private void Update()
     {
@@ -87,7 +86,6 @@ public class CloneSpawner : MonoBehaviour
             var clone = go.GetComponent<MonsterClone>();
             float factor = MonsterProgression.Active != null ? MonsterProgression.Active.cloneSpeedFactor : 1.4f;
             clone.Setup(m.ChaseSpeed * factor, MonsterProgression.CloneLifetime);
-            SpawnedTotal++;
             // Humeur « Trompeur » : sons doublés, ricanement à l'apparition du clone
             var mood = MonsterProgression.ActiveMood;
             if (mood != null && mood.doubledSounds)

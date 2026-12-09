@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -95,7 +95,9 @@ public class GameManager : MonoBehaviour
     private IEnumerator DeathSequence(Monster monster)
     {
         BuildOverlay();
-        Transform cam = playerCamera;
+        // Caméra perdue (scène rechargée, joueur recréé) : sans elle la séquence plantait et le joueur restait figé
+        Transform cam = playerCamera != null ? playerCamera : (Camera.main != null ? Camera.main.transform : null);
+        if (cam == null) { ReturnToMenu(); yield break; }
 
         // 1) Gros plan : le monstre se jette sur le visage du joueur (screamer)
         DeathPhase = "screamer";
@@ -227,7 +229,8 @@ public class GameManager : MonoBehaviour
     {
         BuildOverlay();
         SoundManager.Play2D(Sfx.Impact, 1f, .6f);
-        Transform cam = playerCamera;
+        Transform cam = playerCamera != null ? playerCamera : (Camera.main != null ? Camera.main.transform : null);
+        if (cam == null) { ReturnToMenu(); yield break; }
         if (monster != null && ripper) monster.DetachHead(cam);   // coop : seul celui qui l'arrache tient la tête
         Quaternion start = cam.rotation;
         for (float t = 0; t < .8f; t += Time.deltaTime)

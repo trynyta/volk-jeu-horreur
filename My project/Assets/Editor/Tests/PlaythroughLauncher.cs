@@ -58,6 +58,8 @@ public static class PlaythroughLauncher
     }
 
     // Sans fenêtre : Unity.exe -batchmode -nographics -projectpath ... -executeMethod PlaythroughLauncher.RunBatch
+    public static void RunBatchInvincible() { SessionState.SetBool("PlaythroughLauncher.Invincible", true); RunBatch(); }
+
     public static void RunBatch()
     {
         SessionState.SetBool("PlaythroughLauncher.Batch", true);

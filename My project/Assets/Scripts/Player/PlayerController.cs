@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -79,8 +79,6 @@ public class PlayerController : MonoBehaviour
     /// <summary>Mettre à false pour bloquer le joueur (cinématique, mort, menu...).</summary>
     public bool CanMove { get; set; } = true;
 
-    /// <summary>Appelé à chaque pas (pour des sons, des effets de caméra...).</summary>
-    public event Action<MoveState> OnFootstep;
 
     /// <summary>Le joueur de ce PC (pas le double de l'autre joueur en coop).</summary>
     public static PlayerController Local { get; private set; }
@@ -138,11 +136,13 @@ public class PlayerController : MonoBehaviour
         if (kb.escapeKey.wasPressedThisFrame)
             LockCursor(Cursor.lockState != CursorLockMode.Locked);
 
+        if (Dead) return;   // coop : mort, la caméra suit le coéquipier (NetGame.Spectate)
         if (Downed)
-        {   // coop : à terre, la vue descend au ras du sol
+        {   // coop : à terre, la vue descend au ras du sol ; on peut encore regarder autour (sinon on croit le jeu bloqué)
             Vector3 c = cameraTransform.localPosition;
             c.y = Mathf.Lerp(c.y, .35f, 4f * Time.deltaTime);
             cameraTransform.localPosition = c;
+            if (GameInput.Allowed) Look(mouse.delta.ReadValue());
             return;
         }
 
@@ -285,7 +285,6 @@ public class PlayerController : MonoBehaviour
 
         NoiseSystem.MakeNoise(transform.position, radius, gameObject);
         PlayFootstepSound();
-        OnFootstep?.Invoke(State);
     }
 
     private void PlayFootstepSound()

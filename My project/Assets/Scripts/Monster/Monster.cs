@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -141,6 +141,8 @@ public class Monster : MonoBehaviour
     private float moodSpeed = 1f;
     private float moodHearing = 1f;
     private bool alwaysHunt;
+    private float chaseGiveUpTime;          // 0 = ne lâche jamais (niveaux avancés)
+    private float runHearingFactor = 1f;
     private float sightDecisionTimer;
     private float calmTimer;
     private float hideCatchTimer = -1f;
@@ -211,7 +213,11 @@ public class Monster : MonoBehaviour
     }
 
     /// <summary>Coop (invité) : état reçu de l'hôte, pour les sons et les signaux de danger.</summary>
-    public void NetSetState(MonsterState s) => state = s;
+    public void NetSetState(MonsterState s, bool targetsMe) { state = s; netTargetsMe = targetsMe; }
+    private bool netTargetsMe = true;
+    /// <summary>Vise le joueur de ce PC (coop : seul le joueur poursuivi reçoit les signaux de poursuite).</summary>
+    public bool TargetsLocal => Net.IsClient ? netTargetsMe
+        : player == null || PlayerController.Local == null || player == PlayerController.Local.transform;
     public Animator Anim => animator;
 
     // ---------- Coop : deux joueurs possibles (IA seulement chez l'hôte) ----------
@@ -237,6 +243,8 @@ public class Monster : MonoBehaviour
     /// <summary>Coop : garde sa proie s'il la poursuit, sinon vise le joueur le plus proche qu'il peut atteindre.</summary>
     private void PickTarget()
     {
+        // l'autre joueur a quitté la partie : sa cible est détruite, il revient sur celui qui reste
+        if (playerController == null && PlayerController.Local != null) { huntingHidden = false; SetTarget(PlayerController.Local); }
         if (PlayerHiding.All.Count < 2 || huntingHidden) return;
         retargetTimer -= Time.deltaTime;
         if (retargetTimer > 0f && !TargetGone) return;
@@ -289,6 +297,7 @@ public class Monster : MonoBehaviour
             if (stunTimer <= 0f && agentReady)
             {
                 agent.isStopped = false;
+                searchCenter = transform.position;   // fouille là où il a été sonné (pas un vieux bruit ni l'origine)
                 SetState(MonsterState.Search);
             }
             if (agentReady) UpdateAnimator();
@@ -375,7 +384,9 @@ public class Monster : MonoBehaviour
             case MonsterState.Feint: UpdateFeint(); break;
         }
 
-        agent.speed = BaseSpeed(state) * slowMultiplier * speedMultiplier * moodSpeed * (1f + rage * rageSpeedBonus);
+        // feinte : exactement la vitesse d'un clone (CloneSpawner), sans rage ni ralenti qui le trahiraient
+        agent.speed = BaseSpeed(state) * speedMultiplier * moodSpeed
+                      * (state == MonsterState.Feint ? 1f : slowMultiplier * (1f + rage * rageSpeedBonus));
         CheckStuck(agentReady);
         UpdateAnimator();
     }
@@ -392,7 +403,14 @@ public class Monster : MonoBehaviour
         stuckTime += Time.deltaTime;
         if (stuckTime < stuckTimeout) return;
         stuckTime = 0f;
-        if (state == MonsterState.Chase) { if (RandomNavPoint(transform.position, 3f, out Vector3 free)) agent.Warp(free); }
+        if (state == MonsterState.Chase)
+        {
+            if (agent.pathStatus != NavMeshPathStatus.PathComplete) return;   // joueur hors d'atteinte : il attend, pas de petits sauts
+            // décalage court, en ligne droite sur le NavMesh : jamais à travers un mur vers une autre pièce
+            for (int i = 0; i < 6; i++)
+                if (RandomNavPoint(transform.position, 2f, out Vector3 free) && !NavMesh.Raycast(transform.position, free, out _, NavMesh.AllAreas))
+                { agent.Warp(free); break; }
+        }
         else if (state == MonsterState.Patrol) GoToNextPatrolPoint();
         else if (RandomNavPoint(transform.position, 6f, out Vector3 p)) agent.SetDestination(p);
     }
@@ -454,8 +472,15 @@ public class Monster : MonoBehaviour
             return;
         }
 
+        // Premiers rituels : il abandonne s'il ne te voit plus depuis un moment (08/12/2026)
+        if (chaseGiveUpTime > 0f && timeSinceSeen > chaseGiveUpTime)
+        {
+            searchCenter = lastKnownPlayerPosition;
+            SetState(MonsterState.Search);
+            return;
+        }
+        if (chaseGiveUpTime <= 0f) timeSinceSeen = 0f;
         lastKnownPlayerPosition = player.position;
-        timeSinceSeen = 0f;
         agent.SetDestination(player.position);
 
         Vector3 flat = player.position - transform.position;
@@ -578,11 +603,9 @@ public class Monster : MonoBehaviour
 
     // ---------- Pilotage externe (passage éclair, mur, plafond) ----------
 
-    /// <summary>Test de vue, utilisable quand le monstre est piloté par un autre composant.</summary>
-    public bool CanSeePlayerNow() => !dead && CheckSight();
 
     /// <summary>Il te voit ET décide de te poursuivre (chance selon le niveau, toujours si tout près).</summary>
-    public bool WantsToChaseNow() => !dead && CheckSight() && DecidesToChase();
+    public bool WantsToChaseNow() => !dead && stunTimer <= 0f && CheckSight() && DecidesToChase();   // sonné au mur : il ne bondit pas
 
     /// <summary>Reprend la patrouille (l'agent doit être actif et sur le NavMesh).</summary>
     public void ResumePatrol()
@@ -637,7 +660,7 @@ public class Monster : MonoBehaviour
 
         // Ouïe large pour la course, mais plafonnée : il n'entend pas toute la maison
         float reach = noise.Radius * hearing;
-        if (playerRunning) reach = Mathf.Max(reach, minRunHearing * moodHearing);
+        if (playerRunning) reach = Mathf.Max(reach, minRunHearing * runHearingFactor * moodHearing);
         reach = Mathf.Min(reach, maxHearingDistance);
         if (Vector3.Distance(transform.position, noise.Position) > reach) return;
 
@@ -833,6 +856,8 @@ public class Monster : MonoBehaviour
         int niveau = Mathf.Clamp((RitualManager.Instance != null ? RitualManager.Instance.BooksBurned : 1) - 1, 0, 4);
         huntBias = niveau * huntBiasPerLevel;
         chaseOnSightChance = level.chaseOnSightChance;
+        chaseGiveUpTime = level.chaseGiveUpTime;
+        runHearingFactor = level.runHearingFactor > 0f ? level.runHearingFactor : 1f;
         moodSpeed = MonsterProgression.MoodSpeed;
         moodHearing = MonsterProgression.MoodHearing;
     }

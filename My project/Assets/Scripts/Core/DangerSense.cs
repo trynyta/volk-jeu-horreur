@@ -44,7 +44,7 @@ public static class DangerSense
         {
             if (Over) return false;
             foreach (var m in Monster.All)
-                if (m.isActiveAndEnabled && !m.IsDead && !m.IsStunned && m.State == MonsterState.Chase) return true;
+                if (m.isActiveAndEnabled && !m.IsDead && !m.IsStunned && m.State == MonsterState.Chase && m.TargetsLocal) return true;
             return false;
         }
     }
