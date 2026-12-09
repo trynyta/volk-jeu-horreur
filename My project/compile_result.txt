@@ -1310,3 +1310,4 @@ UnityGLTF.Plugins.dll : OK
 UnityGLTFScripts.dll : OK
 UnityGltf.RenderPipelines.dll : OK
 unity-websocket-sharp.dll : OK
+Assembly-CSharp.dll : OK
