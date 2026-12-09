@@ -80,7 +80,7 @@ public class Door : MonoBehaviour, IInteractable
             switch (zone.lockType)
             {
                 case LockType.Cle: return HasKey() ? "[E] Déverrouiller" : "Verrouillée";
-                case LockType.Code: return "[E] Entrer le code";
+                case LockType.Code: return ZoneManager.Instance != null && ZoneManager.Instance.DebugShowCodes ? $"[E] Entrer le code  (test : {zone.code})" : "[E] Entrer le code";
                 default: return "[E] Ouvrir";
             }
         }
