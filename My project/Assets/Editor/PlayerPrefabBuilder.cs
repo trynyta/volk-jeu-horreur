@@ -82,6 +82,8 @@ public static class PlayerPrefabBuilder
         canvasGo.AddComponent<GraphicRaycaster>();
 
         var message = Text(canvasGo.transform, "Message", new Vector2(.5f, 0), new Vector2(0, 160), 32, TextAlignmentOptions.Center);
+        // ancré par le bas, au-dessus du nom de l'objet choisi : un message sur 2 lignes monte au lieu de recouvrir les cases
+        { var mrt = (RectTransform)message.transform; mrt.pivot = new Vector2(.5f, 0); mrt.anchoredPosition = new Vector2(0, 205); message.alignment = TextAlignmentOptions.Bottom; }
         var prompt = Text(canvasGo.transform, "Prompt", new Vector2(.5f, .5f), new Vector2(0, -60), 26, TextAlignmentOptions.Center);
 
         var objective = Text(canvasGo.transform, "Objectif", new Vector2(1, 1), new Vector2(-260, -40), 26, TextAlignmentOptions.Right);

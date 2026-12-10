@@ -20,6 +20,8 @@ public class PlayerController : MonoBehaviour
 
     [Header("Vitesses (mètres / seconde)")]
     [SerializeField] private float crouchSpeed = 1.5f;
+    [Tooltip("Coop, à terre : vitesse en rampant (09/12/2026)")]
+    [SerializeField] private float crawlSpeed = .7f;
     [SerializeField] private float walkSpeed = 2.5f;
     [SerializeField] private float runSpeed = 5f;
     [SerializeField] private float gravity = -20f;
@@ -78,6 +80,8 @@ public class PlayerController : MonoBehaviour
 
     /// <summary>Mettre à false pour bloquer le joueur (cinématique, mort, menu...).</summary>
     public bool CanMove { get; set; } = true;
+    /// <summary>Pris dans un piège : ne peut pas bouger, mais peut encore regarder autour.</summary>
+    public bool Rooted { get; set; }
 
 
     /// <summary>Le joueur de ce PC (pas le double de l'autre joueur en coop).</summary>
@@ -133,7 +137,8 @@ public class PlayerController : MonoBehaviour
         Mouse mouse = Mouse.current;
         if (kb == null || mouse == null) return;
 
-        if (kb.escapeKey.wasPressedThisFrame)
+        // Échap sur un pavé à code ferme seulement le pavé (pas le menu pause)
+        if (kb.escapeKey.wasPressedThisFrame && !CodePanel.IsOpen && CodePanel.ClosedFrame != Time.frameCount)
             LockCursor(Cursor.lockState != CursorLockMode.Locked);
 
         if (Dead) return;   // coop : mort, la caméra suit le coéquipier (NetGame.Spectate)
@@ -142,11 +147,11 @@ public class PlayerController : MonoBehaviour
             Vector3 c = cameraTransform.localPosition;
             c.y = Mathf.Lerp(c.y, .35f, 4f * Time.deltaTime);
             cameraTransform.localPosition = c;
-            if (GameInput.Allowed) Look(mouse.delta.ReadValue());
+            if (GameInput.Allowed) { Look(mouse.delta.ReadValue()); Crawl(kb); }
             return;
         }
 
-        if (CanMove && GameInput.Allowed)
+        if ((CanMove || Rooted) && GameInput.Allowed)
             Look(mouse.delta.ReadValue());
 
         // Caché (armoire, lit) : le CharacterController est désactivé, on ne bouge pas
@@ -231,6 +236,24 @@ public class PlayerController : MonoBehaviour
         HandleFootsteps();
     }
 
+    /// <summary>À terre : on rampe lentement (ZQSD), sans courir ni sauter. Petit bruit de frottement.</summary>
+    private void Crawl(Keyboard kb)
+    {
+        if (!controller.enabled) return;
+        Vector2 input = Vector2.zero;
+        if (kb.wKey.isPressed) input.y += 1f;
+        if (kb.sKey.isPressed) input.y -= .6f;
+        if (kb.dKey.isPressed) input.x += .5f;
+        if (kb.aKey.isPressed) input.x -= .5f;
+        input = Vector2.ClampMagnitude(input, 1f);
+        State = input.sqrMagnitude > .01f ? MoveState.Crouch : MoveState.Idle;
+        Vector3 v = (transform.right * input.x + transform.forward * input.y) * crawlSpeed;
+        if (controller.isGrounded && verticalVelocity < 0f) verticalVelocity = -2f;
+        verticalVelocity += gravity * Time.deltaTime;
+        v.y = verticalVelocity;
+        controller.Move(v * Time.deltaTime);
+    }
+
     private void TryJump()
     {
         if (isCrouching) return;
@@ -293,7 +316,7 @@ public class PlayerController : MonoBehaviour
         if (footstepSource != null && footstepClips != null && footstepClips.Length > 0)
             footstepSource.PlayOneShot(footstepClips[UnityEngine.Random.Range(0, footstepClips.Length)], volume);
         else
-            SoundManager.Play(Sfx.Footstep, transform.position, volume, 12f, 0.1f);
+            SoundManager.Play(SoundManager.StepFor(transform.position), transform.position, volume, 12f, 0.1f);
     }
 
     /// <summary>Boost de vitesse : multiplie la vitesse pendant "duration" secondes.</summary>

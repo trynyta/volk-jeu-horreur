@@ -24,7 +24,8 @@ public class ZoneManager : MonoBehaviour
 
     public IReadOnlyList<Zone> OpenZones => openZones;
     public IReadOnlyList<Zone> AllZones => zones;
-    public bool DebugShowCodes => debugShowCodes;
+    // aide de test : jamais dans le jeu exporté (sinon le joueur voit les codes à côté des portes)
+    public bool DebugShowCodes => debugShowCodes && Application.isEditor;
     public int CodeLength => codeLength;
 
     private void Awake()

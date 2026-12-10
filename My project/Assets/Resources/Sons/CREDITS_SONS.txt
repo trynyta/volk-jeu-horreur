@@ -1,0 +1,13 @@
+Sons réels (tous CC0, domaine public) — 09/12/2026
+- Kenney « RPG Audio » et « Impact Sounds » (kenney.nl, CC0) : pas, portes, coffre, armoire, plancher, pièges, interrupteur, impacts, coffre de voiture.
+- OpenGameArt « Fire Crackling » (fire-1.wav, CC0) : croix qui brûle.
+- OpenGameArt « Fireplace Sound loop » (fire.wav, CC0) : feu de camp et chaudière.
+- OpenGameArt « SFX - Circuit breaker » (switch off.wav, CC0) : fusible qui saute.
+- OpenGameArt « Dog sounds » (Sad Dog.wav, CC0) : gémissement du chiot (fin au collier).
+Un dossier Sons/<NomDuSon>/ remplace le son synthétisé ; plusieurs fichiers = variantes tirées au hasard.
+- OpenGameArt « 80 CC0 creature SFX » (CC0) : voix du monstre (monster_01-03). Rugissements, mort et screamer restent synthétisés : fichiers trop courts, rangés dans Assets/Sons_Candidats (non chargés).
+Ajouts du 10/12/2026 (Kenney, CC0) :
+- « Impact Sounds » : footstep_grass (pas dans l'herbe), footstep_concrete (pas au sous-sol), impactPunch_medium (morsures), impactPlate_heavy (coffre de voiture qui se ferme).
+- « RPG Audio » : metalClick (serrure, interrupteur, piège désamorcé), metalLatch (capot et coffre de voiture, coffre, compteur électrique), handleCoins (trousseau de clés).
+- « RPG Audio » : cloth1-4 (se glisser sous un lit) ; « Impact Sounds » : impactGlass_light (morceaux de miroir posés sur le socle). Bougie allumée et photo brûlée : feu_court.wav (OpenGameArt, CC0).
+- Porte ou meuble verrouillé : metalLatch (RPG Audio) au lieu du clic de menu ; photo posée sur son réceptacle et note de code lue : bookPlace1-3 (RPG Audio).

@@ -112,9 +112,14 @@ public class PlayerMirror : MonoBehaviour
         {   // miroir à main (modèle couché dans Blender) : debout, poignée en bas, glace tournée vers le monstre
             var m = Instantiate(model, root);
             m.transform.localRotation = Quaternion.Euler(0f, 180f, 0f) * Quaternion.Euler(-90f, 0f, 0f) * model.transform.rotation;
-            m.transform.localScale = Vector3.one * .7f;
             foreach (var c in m.GetComponentsInChildren<Collider>()) Destroy(c);
             var rs = m.GetComponentsInChildren<Renderer>();
+            if (rs.Length > 0)
+            {   // même taille réelle que le miroir du socle (09/12/2026)
+                var b0 = rs[0].bounds; foreach (var r in rs) b0.Encapsulate(r.bounds);
+                float big = Mathf.Max(b0.size.x, b0.size.y, b0.size.z);
+                if (big > .001f) m.transform.localScale *= MirrorPedestal.MirrorHeight / big;
+            }
             // tenu juste devant la lampe : son ombre couvrait tout le mur d'un ovale noir
             foreach (var r in rs) r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             if (rs.Length > 0)

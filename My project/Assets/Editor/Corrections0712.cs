@@ -76,7 +76,7 @@ public static class Corrections0712
     static void FeuDeCamp()
     {
         // refait à chaque passage (la forme peut évoluer)
-        foreach (var ancien in UnityEngine.Object.FindObjectsByType<Campfire>(FindObjectsInactive.Include)) UnityEngine.Object.DestroyImmediate(ancien.gameObject);
+        foreach (var ancien in UnityEngine.Object.FindObjectsByType<Campfire>(FindObjectsInactive.Include)) if (ancien.IsMainFire) UnityEngine.Object.DestroyImmediate(ancien.gameObject);   // garde la chaudière
         Vector3 p = FeuPosition;
         if (Physics.Raycast(p + Vector3.up * 5f, Vector3.down, out var hit, 10f, ~0, QueryTriggerInteraction.Ignore)) p.y = hit.point.y;
         var jardin = GameObject.Find("Zone_Jardin");

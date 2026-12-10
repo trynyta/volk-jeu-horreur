@@ -37,7 +37,7 @@ public class PlayerInteractor : MonoBehaviour
             return;
         }
 
-        current = FindTarget();
+        current = FindTargetOrRevive();
 
         Keyboard kb = Keyboard.current;
         bool canAct = kb != null
@@ -84,13 +84,52 @@ public class PlayerInteractor : MonoBehaviour
     private IInteractable FindTarget()
     {
         if (cameraTransform == null) return null;
-        if (!Physics.Raycast(cameraTransform.position, cameraTransform.forward, out RaycastHit hit,
-                             reach, interactionMask, QueryTriggerInteraction.Collide))
-            return null;
-
-        IInteractable target = hit.collider.GetComponentInParent<IInteractable>();
-        if (target == null || string.IsNullOrEmpty(target.Prompt)) return null;
+        IInteractable target = null;
+        if (Physics.Raycast(cameraTransform.position, cameraTransform.forward, out RaycastHit hit,
+                            reach, interactionMask, QueryTriggerInteraction.Collide))
+        {
+            target = hit.collider.GetComponentInParent<IInteractable>();
+            if (target != null && string.IsNullOrEmpty(target.Prompt)) target = null;
+        }
+        // Objet rangé dans un meuble ouvert : le rebord (coffre de voiture, tiroir) le cache souvent à hauteur d'yeux
+        if (target == null || target is Openable)
+        {
+            var inside = StoredItemInView();
+            if (inside != null) return inside;
+        }
         return target;
+    }
+
+    [Tooltip("Angle max (degrés) pour prendre un objet rangé dans un meuble ouvert sans le viser exactement")]
+    [SerializeField] private float storedItemAngle = 10f;
+
+    private IInteractable StoredItemInView()
+    {
+        foreach (var o in Openable.All)
+        {
+            if (o == null || !o.IsOpen) continue;
+            foreach (var item in o.StoredItems)
+            {
+                if (item == null || !item.activeInHierarchy) continue;
+                Vector3 to = item.transform.position - cameraTransform.position;
+                if (to.magnitude > reach || Vector3.Angle(cameraTransform.forward, to) > storedItemAngle) continue;
+                var it = item.GetComponentInChildren<IInteractable>();
+                if (it != null && !string.IsNullOrEmpty(it.Prompt)) return it;
+            }
+        }
+        return null;
+    }
+
+    /// <summary>Ce que le joueur vise (ou null).</summary>
+    public IInteractable Current => current;
+
+    /// <summary>Visée, sinon coéquipier à terre tout près (son corps est couché : on ne le vise pas toujours).</summary>
+    private IInteractable FindTargetOrRevive()
+    {
+        var t = FindTarget();
+        if (t != null) return t;
+        var r = ReviveTarget.Current;
+        return r != null && r.Prompt.Length > 0 && (r.transform.position - transform.position).sqrMagnitude < ReviveTarget.Reach * ReviveTarget.Reach ? r : null;
     }
 
     private void CancelHold()

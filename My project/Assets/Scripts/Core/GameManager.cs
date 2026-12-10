@@ -38,6 +38,8 @@ public class GameManager : MonoBehaviour
     public bool IsGameOver { get; private set; }
     /// <summary>Vrai dès que le monstre a vu son reflet (il est au sol).</summary>
     public bool IsVictory { get; private set; }
+    [Tooltip("Fin : temps pendant lequel on voit la tête arrachée avant le fondu (s)")]
+    [SerializeField] private float headHoldTime = 1.4f;
     /// <summary>Étape de la mort en cours : "", "screamer", "devour", "menu".</summary>
     public string DeathPhase { get; private set; } = "";
 
@@ -163,7 +165,7 @@ public class GameManager : MonoBehaviour
             }
             corpse.transform.localScale = new Vector3(.45f, .85f, .3f) * Mathf.Lerp(1f, .25f, k);
             blood.transform.localScale = new Vector3(.4f + k * 1.6f, .005f, .4f + k * 1.6f);
-            if (t >= nextBite) { nextBite = t + UnityEngine.Random.Range(.4f, .8f); SoundManager.Play(Sfx.Impact, feet, .5f, 15f, .3f); }
+            if (t >= nextBite) { nextBite = t + UnityEngine.Random.Range(.4f, .8f); SoundManager.Play(Sfx.Chomp, feet, .5f, 15f, .3f); }
             if (k > .75f) SetAlpha(fade, (k - .75f) / .25f);
             yield return null;
         }
@@ -202,6 +204,55 @@ public class GameManager : MonoBehaviour
     /// <summary>Compatibilité prototype.</summary>
     public void Win() => StartVictory();
 
+    [Header("Fin alternative : le collier rouge")]
+    [Tooltip("Petit chien qui remplace le loup quand on lui passe le collier")]
+    [SerializeField] private GameObject dogPrefab;
+    [Tooltip("Temps passé à regarder le chien avant le fondu (s)")]
+    [SerializeField] private float dogEndTime = 6f;
+
+    /// <summary>
+    /// Fin alternative (09/12/2026) : le collier rouge de la chambre des filles, passé au loup étourdi,
+    /// le rend à ce qu'il était : un petit chien. Silence, puis fin.
+    /// </summary>
+    public void CollarEnding(Monster wolf)
+    {
+        if (IsVictory || IsGameOver || wolf == null) return;
+        IsVictory = true; IsGameOver = true;
+        SilenceAll();
+        foreach (var c in MonsterClone.All.ToArray()) c.Vanish();
+        if (MonsterDirector.Instance != null) MonsterDirector.Instance.DefeatMonsterAt(wolf); else wolf.Defeat(wolf.transform.position);
+        Vector3 at = wolf.transform.position;
+        foreach (var r in wolf.GetComponentsInChildren<Renderer>()) r.enabled = false;
+        foreach (var c in wolf.GetComponentsInChildren<Collider>()) c.enabled = false;
+        var rip = wolf.GetComponent<HeadRipTarget>(); if (rip != null) Destroy(rip);
+        HUD.Prompt(string.Empty);
+        StartCoroutine(DogSequence(at));
+    }
+
+    private IEnumerator DogSequence(Vector3 at)
+    {
+        BuildOverlay();
+        // éclair blanc : la bête se défait
+        for (float t = 0; t < .5f; t += Time.deltaTime) { SetAlpha(flash, 1f - t / .5f); yield return null; }
+        SetAlpha(flash, 0f);
+        if (dogPrefab != null)
+        {
+            Transform cam = playerCamera != null ? playerCamera : (Camera.main != null ? Camera.main.transform : null);
+            Vector3 look = cam != null ? Vector3.ProjectOnPlane(cam.position - at, Vector3.up) : Vector3.forward;
+            var dog = Instantiate(dogPrefab, at, Quaternion.LookRotation(look.sqrMagnitude > .01f ? look : Vector3.forward));
+            dog.name = "PetitChien";
+        }
+        SoundManager.Play(Sfx.DogWhimper, at, .8f, 12f);
+        HUD.Objective(string.Empty);
+        HUD.Message("Le collier de la petite... Ce n'était qu'un chien qu'on avait oublié.", dogEndTime);
+        yield return new WaitForSeconds(dogEndTime);
+        for (float t = 0; t < 1.5f; t += Time.deltaTime) { SetAlpha(fade, t / 1.5f); yield return null; }
+        SetAlpha(fade, 1f);
+        SetText("FIN ?");
+        yield return new WaitForSeconds(endDelay);
+        ReturnToMenu();
+    }
+
     /// <summary>Silence total : plus aucun son d'ambiance ni du monstre.</summary>
     private static void SilenceAll()
     {
@@ -239,6 +290,7 @@ public class GameManager : MonoBehaviour
             yield return null;
         }
         cam.rotation = start;
+        yield return new WaitForSeconds(headHoldTime);   // le joueur voit la tête dans sa main
         for (float t = 0; t < 1.5f; t += Time.deltaTime) { SetAlpha(fade, t / 1.5f); yield return null; }
         SetAlpha(fade, 1f);
         SetText("FIN");

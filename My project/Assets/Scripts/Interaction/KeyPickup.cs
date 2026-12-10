@@ -19,7 +19,7 @@ public class KeyPickup : MonoBehaviour, IInteractable
         if (!interactor.TryGetComponent(out KeyRing _)) return;
         foreach (var ring in FindObjectsByType<KeyRing>()) ring.Add(keyId, displayName);   // coop : les clés sont partagées
         HUD.Message($"{displayName} ramassée");
-        SoundManager.Play(Sfx.Pickup, transform.position, 0.7f, 8f);
+        SoundManager.Play(Sfx.KeyJingle, transform.position, 0.7f, 8f);
         Destroy(gameObject);
     }
 }

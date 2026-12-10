@@ -53,8 +53,6 @@ public class RitualManager : MonoBehaviour
         if (Instance == this) Instance = null;
     }
 
-    private void Start() => UpdateObjective();
-
     private void UpdateObjective()
     {
         if (HasMirror) { HUD.Objective("Montre son reflet au vrai loup (clic droit)"); return; }
@@ -72,7 +70,7 @@ public class RitualManager : MonoBehaviour
 
         inv.SetAt(candle, litCandleItem);   // CandleBurn démarre ses 2 minutes
         inv.Select(candle);
-        SoundManager.Play(Sfx.FlashlightClick, who.transform.position, .8f, 10f, .3f);
+        SoundManager.Play(Sfx.CrossBurn, who.transform.position, .45f, 10f, .1f);   // la mèche prend (avant : clic de lampe torche)
         NoiseSystem.MakeNoise(who.transform.position, lightCandleNoise, who);
         HUD.Message("La bougie s'allume. Elle tiendra 2 minutes : vite, une photo posée sur son réceptacle.", 4f);
         return true;
@@ -91,6 +89,7 @@ public class RitualManager : MonoBehaviour
         if (SpawnManager.Instance != null) SpawnManager.Instance.OnCandleUsed();   // une nouvelle bougie apparaît ailleurs
         NoiseSystem.MakeNoise(receptacle.transform.position, burnBookNoise, who);
         SoundManager.Play(Sfx.AltarDeposit, receptacle.transform.position, 1f, 40f, 0f);
+        SoundManager.Play(Sfx.CrossBurn, receptacle.transform.position, 1f, 25f, .05f);   // la photo s'embrase
         receptacle.Burn(burnDuration, OnRitualDone);
         return true;
     }
@@ -99,7 +98,7 @@ public class RitualManager : MonoBehaviour
     public void TakeShard()
     {
         ShardsCarried++;
-        SoundManager.Play2D(Sfx.Pickup, .7f, 1.3f);
+        SoundManager.Play2D(Sfx.GlassPlace, .5f, 1.15f);   // morceau de verre
         HUD.Message("Morceau de miroir ramassé. Pose-le sur le socle du miroir.", 3f);
         UpdateObjective();
     }
@@ -110,7 +109,7 @@ public class RitualManager : MonoBehaviour
         if (ShardsCarried <= 0) return false;
         ShardsPlaced = Mathf.Min(booksToWin, ShardsPlaced + ShardsCarried);
         ShardsCarried = 0;
-        SoundManager.Play2D(Sfx.ItemUse, .7f, .9f);
+        SoundManager.Play2D(Sfx.GlassPlace, .7f);
         HUD.Message(MirrorComplete
             ? "Le dernier morceau s'emboîte. Le miroir est complet... prends-le."
             : $"Morceau posé. Miroir : {ShardsPlaced} / {booksToWin}.", 4f);

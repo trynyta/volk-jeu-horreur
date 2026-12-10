@@ -11,6 +11,8 @@ public class PlayerItemUser : MonoBehaviour
     [SerializeField] private PlayerController player;
     [Tooltip("Point devant la caméra d'où partent les objets lancés")]
     [SerializeField] private Transform throwPoint;
+    [Tooltip("Distance max pour passer le collier au loup étourdi (m)")]
+    [SerializeField] private float collarReach = 2.5f;
     [SerializeField] private float throwForce = 12f;
 
     private Inventory inventory;
@@ -54,6 +56,9 @@ public class PlayerItemUser : MonoBehaviour
                 case ItemType.Cross:
                     a.ok = FindCrossTarget() != null;
                     break;
+                case ItemType.Collar:
+                    a.ok = FindCollarTarget() != null;
+                    break;
             }
         NetGame.Act(a);
     }
@@ -76,7 +81,7 @@ public class PlayerItemUser : MonoBehaviour
                 if (player == null) return;
                 player.ApplySpeedBoost(item.value, item.duration);
                 HUD.Message("Boost de vitesse !");
-                SoundManager.Play2D(Sfx.ItemUse, 0.6f, 1.25f);
+                SoundManager.Play2D(Sfx.Drink, 0.6f);
                 Consume();
                 break;
 
@@ -91,7 +96,7 @@ public class PlayerItemUser : MonoBehaviour
 
             case ItemType.Candle:
                 // Plus d'allumettes (25/11/2026) : la bougie s'allume au feu de camp du jardin
-                HUD.Message("Allume-la au feu de camp du jardin (E devant le feu).");
+                HUD.Message("Allume-la au feu de camp du jardin, ou à la vieille chaudière du sous-sol (E devant le feu).");
                 break;
 
             case ItemType.Match:
@@ -107,19 +112,26 @@ public class PlayerItemUser : MonoBehaviour
                 break;
 
             case ItemType.WolfTrap:
-                PlaceTrap(PlacedTrap.Kind.PiegeALoup, item.worldPrefab, a.a, a.f);
+                PlaceTrap(PlacedTrap.Kind.PiegeALoup, item, a.a, a.f);
                 HUD.Message("Piège à loup posé.");
                 Consume();
                 break;
 
             case ItemType.Mine:
-                PlaceTrap(PlacedTrap.Kind.Mine, item.worldPrefab, a.a, a.f);
+                PlaceTrap(PlacedTrap.Kind.Mine, item, a.a, a.f);
                 HUD.Message("Mine posée. Ne marche pas dessus.");
                 Consume();
                 break;
 
             case ItemType.Cross:
                 UseCross(a.ok);
+                break;
+
+            case ItemType.Collar:
+                Monster dog = a.ok ? FindCollarTarget(true) : null;
+                if (dog == null) { HUD.Message("Il faut d'abord l'étourdir (croix, mine), puis t'approcher pour lui passer le collier.", 4f); break; }
+                Consume();
+                if (GameManager.Instance != null) GameManager.Instance.CollarEnding(dog);
                 break;
 
             default:
@@ -154,10 +166,10 @@ public class PlayerItemUser : MonoBehaviour
         return true;
     }
 
-    private static void PlaceTrap(PlacedTrap.Kind kind, GameObject itemPrefab, Vector3 spot, float yaw)
+    private static void PlaceTrap(PlacedTrap.Kind kind, ItemData item, Vector3 spot, float yaw)
     {
-        PlacedTrap.Create(kind, spot, yaw, itemPrefab);
-        SoundManager.Play(Sfx.Drop, spot, .6f, 8f);
+        PlacedTrap.Create(kind, spot, yaw, item.worldPrefab).item = item;   // l'item revient à qui le désamorce
+        SoundManager.Play(Sfx.MetalClank, spot, .6f, 8f);   // piège et mine sont en métal
     }
 
     /// <summary>Le vrai monstre face à la croix : à portée, devant le regard, sans mur entre les deux.</summary>
@@ -176,6 +188,14 @@ public class PlayerItemUser : MonoBehaviour
         return null;
     }
 
+    /// <summary>Vrai loup étourdi, à portée de main (collier). « anyPlayer » : rejoué chez l'autre PC, on fait confiance au clic d'origine.</summary>
+    private Monster FindCollarTarget(bool anyPlayer = false)
+    {
+        foreach (Monster m in Monster.All)
+            if (m != null && !m.IsDead && m.IsStunned && (anyPlayer || Vector3.Distance(m.transform.position, transform.position) <= collarReach)) return m;
+        return null;
+    }
+
     /// <summary>Croix brandie face au monstre : il est étourdi, la croix brûle (1 utilisation).</summary>
     private void UseCross(bool hit)
     {
@@ -189,6 +209,7 @@ public class PlayerItemUser : MonoBehaviour
         target.Stun(MonsterProgression.Current.crossStun);
         SoundManager.Play2D(Sfx.AltarDeposit, 1f, 1.4f);
         HUD.Message("La croix s'embrase ! Le monstre est étourdi.", 3f);
+        HeldItemView.CrossBurned(gameObject);   // elle brûle dans la main
         Consume();
     }
 

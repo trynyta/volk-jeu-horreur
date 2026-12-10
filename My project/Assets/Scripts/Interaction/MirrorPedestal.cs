@@ -46,21 +46,31 @@ public class MirrorPedestal : MonoBehaviour, IInteractable
 
     // ------------------------------------------------------------------ Création (placeholder)
 
+    /// <summary>Échelle du miroir du socle : 0,9 m de haut x 0,36 = 32 cm, comme le miroir tenu en main.</summary>
+    public const float MirrorScale = .36f;
+    public const float MirrorHeight = .9f * MirrorScale;
+
     public static MirrorPedestal Create(Vector3 groundPos, float yaw, int shardCount)
     {
+        // le point d'apparition peut être un peu au-dessus du plancher : posé sur le sol réel (il flottait de 5 cm)
+        if (Physics.Raycast(groundPos + Vector3.up * .5f, Vector3.down, out RaycastHit sol, 1.5f, ~0, QueryTriggerInteraction.Ignore)) groundPos.y = sol.point.y;
         var root = new GameObject("SocleDuMiroir");
         root.transform.SetPositionAndRotation(groundPos, Quaternion.Euler(0f, yaw, 0f));
         var wood = new Color(.2f, .12f, .06f);
 
         var sm = SpawnManager.Instance;
         var woodMat = sm != null ? sm.WoodMaterial : null;
-        var foot = Part(root.transform, "Pied", new Vector3(0f, .45f, 0f), new Vector3(.2f, .9f, .2f), wood, true);
-        var plinth = Part(root.transform, "Base", new Vector3(0f, .03f, 0f), new Vector3(.6f, .06f, .45f), wood * .8f, true);
-        if (woodMat != null) { foot.GetComponent<Renderer>().sharedMaterial = woodMat; plinth.GetComponent<Renderer>().sharedMaterial = woodMat; }
+        // 09/12/2026 : petit pupitre, le miroir a la taille d'un miroir à main (le même que celui qu'on tient, 32 cm)
+        var foot = Part(root.transform, "Pied", new Vector3(0f, .4f, 0f), new Vector3(.07f, .8f, .07f), wood, true);
+        var plinth = Part(root.transform, "Base", new Vector3(0f, .02f, 0f), new Vector3(.32f, .04f, .26f), wood * .8f, true);
+        var shelf = Part(root.transform, "Tablette", new Vector3(0f, .81f, 0f), new Vector3(.3f, .025f, .16f), wood * .8f, true);
+        if (woodMat != null) foreach (var pc in new[] { foot, plinth, shelf }) pc.GetComponent<Renderer>().sharedMaterial = woodMat;
 
         var mirror = new GameObject("Miroir").transform;
         mirror.SetParent(root.transform, false);
-        mirror.localPosition = new Vector3(0f, 1.35f, 0f);
+        mirror.localPosition = new Vector3(0f, .99f, .02f);
+        mirror.localRotation = Quaternion.Euler(-12f, 0f, 0f);   // appuyé, un peu incliné
+        mirror.localScale = Vector3.one * MirrorScale;
 
         // Cadre (4 montants)
         Part(mirror, "CadreHaut", new Vector3(0f, .42f, 0f), new Vector3(.62f, .06f, .06f), wood * .7f, false);
@@ -87,8 +97,8 @@ public class MirrorPedestal : MonoBehaviour, IInteractable
         }
 
         var c = root.AddComponent<BoxCollider>();
-        c.center = new Vector3(0f, .9f, 0f);
-        c.size = new Vector3(.7f, 1.8f, .4f);
+        c.center = new Vector3(0f, .6f, 0f);
+        c.size = new Vector3(.36f, 1.2f, .3f);
 
         var p = root.AddComponent<MirrorPedestal>();
         p.shardVisuals = shards;

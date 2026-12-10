@@ -248,7 +248,7 @@ public class NetGame : MonoBehaviour
                 if (mon != null)
                 {
                     if (Net.IsClient) mon.transform.position = a.a;   // là où l'hôte l'a vu tomber
-                    SoundManager.Play(Sfx.Impact, mon.HeadPosition, 1f, 30f, 0f);   // le reflet se brise dans son regard
+                    SoundManager.Play(Sfx.GlassBreak, mon.HeadPosition, 1f, 30f, 0f);   // le reflet se brise dans son regard
                     SoundManager.Play(Sfx.MonsterDeath, mon.HeadPosition, 1f, 60f, 0f);
                 }
                 if (GameManager.Instance != null) GameManager.Instance.StartVictory(mon);
@@ -331,6 +331,8 @@ public class NetGame : MonoBehaviour
             foreach (var c in go.GetComponentsInChildren(t, true)) DestroyImmediate(c);
         foreach (var cv in go.GetComponentsInChildren<Canvas>(true)) if (cv != null && cv.gameObject != go) DestroyImmediate(cv.gameObject);
         foreach (var mb in go.GetComponentsInChildren<PlayerMirror>(true)) DestroyImmediate(mb);
+        foreach (var t in go.GetComponentsInChildren<Transform>(true)) if (t != null && t.name == "ObjetEnMain") DestroyImmediate(t.gameObject);   // vue 1re personne copiée
+        foreach (var ca in go.GetComponentsInChildren<CharacterAnim>(true)) if (ca != null) DestroyImmediate(ca.gameObject);   // reflet du joueur local copié
 
         PlayerController.SpawningProxy = true;
         try { go.transform.SetParent(null, true); }   // devient actif : Awake avec IsProxy
@@ -364,6 +366,9 @@ public class NetGame : MonoBehaviour
             proxyAnim.transform.localRotation = Quaternion.identity;
         }
         go.AddComponent<ReviveTarget>().Owner = proxy;
+        // objet en main, lampe dans la main gauche, tête qui suit le regard
+        var held = go.GetComponent<HeldItemView>();
+        if (held != null && proxyAnim != null) held.BindBody(proxyAnim.GetComponentInChildren<Animator>(), proxyLamp != null ? proxyLamp.GetComponentInChildren<Light>(true) : null);
 
         // Les deux joueurs apparaissent au même endroit : l'invité se décale d'un pas
         if (Net.IsClient)
@@ -468,7 +473,7 @@ public class NetGame : MonoBehaviour
         if (stepTimer < interval) return;
         stepTimer = 0f;
         float volume = proxy.State == MoveState.Run ? 1f : proxy.State == MoveState.Crouch ? .18f : .5f;
-        SoundManager.Play(Sfx.Footstep, t.position, volume, 12f, .1f);
+        SoundManager.Play(SoundManager.StepFor(t.position), t.position, volume, 12f, .1f);
     }
 
     /// <summary>Geste du coéquipier qui agit : ramasser, ouvrir un coffre, boire, poser un piège...</summary>
@@ -864,6 +869,10 @@ public class NetGame : MonoBehaviour
 public class ReviveTarget : MonoBehaviour, IHoldInteractable
 {
     public PlayerController Owner;
+    /// <summary>Le coéquipier (un seul en coop) ; relevable de partout à moins de Reach mètres.</summary>
+    public static ReviveTarget Current;
+    public const float Reach = 2.2f;
+    private void Awake() => Current = this;
 
     public string Prompt => Owner != null && Owner.Downed && !Owner.Dead ? "[Maintenir E] Relever ton coéquipier" : string.Empty;
     public float HoldDuration => Prompt.Length > 0 ? NetGame.ReviveHold : 0f;

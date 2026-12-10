@@ -202,6 +202,12 @@ def boite_fusibles():
         for x in (-0.1, 0.0, 0.1):
             tube(f'cable{x}', [(x, -0.06, 1.35), (x, -0.06, 1.33), (x * 0.5, -0.04, 1.3)], 0.008, mat('plastic_black', tile=0.05), smooth=False)
         tube('cable_mur', [(0.0, -0.03, 1.85), (0.0, -0.03, 2.4)], 0.012, mat('plastic_black', tile=0.05), smooth=False)
+        # disjoncteur général sur le flanc droit : le levier est un nœud séparé (origine = axe) animé dans Unity
+        box('disjoncteur', (0.05, 0.09, 0.14), (0.225, -0.06, 1.6), mat('plastic_black', tile=0.1), bevel=0.008)
+        lv = empty('Levier', (0.255, -0.06, 1.6))
+        cyl('axe_levier', 0.012, 0.03, (0, 0, 0), mat('iron', tile=0.05), verts=12, rot=(0, 90, 0), origin='center', parent=lv)
+        box('manche_levier', (0.018, 0.022, 0.13), (0.008, 0, 0.065), mat('iron', tile=0.05), bevel=0.004, parent=lv)
+        sphere('pommeau_levier', 0.02, (0.008, 0, 0.135), mat_color('rouge_levier', (0.45, 0.03, 0.02), 0.4), segs=12, rings=8, parent=lv)
 
 def lettres_carnet():
     """Lettres de grand-mère et carnet de chasse de grand-père (lore)."""

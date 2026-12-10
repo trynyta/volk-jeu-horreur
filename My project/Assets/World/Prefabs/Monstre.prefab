@@ -85,6 +85,9 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   hearingMultiplier: 1
+  sightMultiplier: 1
+  maxHearingDistance: 30
+  minRunHearing: 16
   patrolSpeed: 1.6
   investigateSpeed: 3.2
   chaseSpeed: 4.4
@@ -94,10 +97,16 @@ MonoBehaviour:
   waitTimeRange: {x: 1, y: 3}
   patrolRunChance: 0.2
   patrolRunSpeed: 3.2
-  loseSightDelay: 2.5
   catchDistance: 1.4
+  hideWitnessRange: 14
+  hideSearchDelay: 1.2
   chaseOnSightChance: 1
   sightDecisionCooldown: 6
+  feintDuration: {x: 6, y: 10}
+  feintWanderRadius: 12
+  huntBiasPerLevel: 0.12
+  huntRoamRadius: 9
+  stuckTimeout: 3
   searchDuration: 10
   searchRadius: 5
   rageSpeedBonus: 0.05
@@ -109,6 +118,7 @@ MonoBehaviour:
   animator: {fileID: 3937579588320536603}
   speedParameter: Speed
   state: 0
+  hideHuntStuckTime: 4
 --- !u!114 &6476009958016307193
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -121,15 +131,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 815d8c3192014d340be73f1e4d3e89b1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MonsterAudio
-  breathVolume: 0.8
-  breathDistance: 14
-  stepVolume: 1
-  stepDistance: 35
-  minStepVolume: 0.8
-  strideLength: 1.3
-  growlVolume: 1
-  growlDistance: 30
-  growlCooldown: 6
+  pasVolume: 0.3
+  pasDistance: 15
+  pasVolumeMin: 0.55
+  foulee: 1.3
+  rugissementVolume: 1
+  rugissementDistance: 30
+  rugissementPause: 4
+  rugissementPoursuite: {x: 5, y: 9}
 --- !u!114 &4875587964350160923
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -195,6 +204,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8935832634424422678}
     m_Modifications:
+    - target: {fileID: -9220535743472901431, guid: 4712a139b0ded3f44bc50b09fd8bafe3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4712a139b0ded3f44bc50b09fd8bafe3, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -235,9 +248,33 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7342827349933655436, guid: 4712a139b0ded3f44bc50b09fd8bafe3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -4661846557831017055, guid: 4712a139b0ded3f44bc50b09fd8bafe3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -1368626062732051660, guid: 4712a139b0ded3f44bc50b09fd8bafe3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 4712a139b0ded3f44bc50b09fd8bafe3, type: 3}
       propertyPath: m_Name
       value: Model
+      objectReference: {fileID: 0}
+    - target: {fileID: 1030665873951437422, guid: 4712a139b0ded3f44bc50b09fd8bafe3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2170259439765714602, guid: 4712a139b0ded3f44bc50b09fd8bafe3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2818789738881942718, guid: 4712a139b0ded3f44bc50b09fd8bafe3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

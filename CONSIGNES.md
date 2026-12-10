@@ -298,6 +298,19 @@ Inspire-toi du style graphique de l'image de référence ci-dessous, mais en ver
 
 Image de référence :
 
+## 10 ter. Décisions du 09/12/2026
+
+- Compteur électrique (sous-sol) : 5 lumières allumées en même temps = tout s'éteint jusqu'au réarmement. **Au dernier rituel, plus de limite** (le fusible ne saute jamais).
+- Lampe torche : petites pannes aléatoires, plus fréquentes au fil des rituels.
+- Pièges : se désamorcent en 5 s en les regardant de près, puis vont dans l'inventaire ; ils peuvent être reposés.
+- Joueur à terre (coop) : il rampe à 4 pattes en attendant d'être relevé.
+- Voiture : la clé de voiture (première pièce) ouvre le coffre de la voiture, qui contient la première clé.
+- Armoires, placards, coffre de voiture : s'ouvrent avec une animation et on peut y ranger des objets.
+- Objets à leur taille réelle ; le socle du miroir est plus petit et se porte.
+- **Fin alternative** : le collier rouge (chambre des petites filles), passé au cou du monstre étourdi, le transforme en petit chien.
+- **Chaufferie** : la vieille chaudière brûle encore ; on peut y allumer sa bougie (2e feu, au fond du sous-sol), en plus du feu de camp.
+- Sons : vrais enregistrements libres de droits (CC0) pour les pas, portes, coffres, armoires, pièges, interrupteur, fusible, feu, chiot (Assets/Resources/Sons, crédits dans CREDITS_SONS.txt). Les rugissements, la mort du monstre et le screamer restent synthétisés.
+
 ## 11. Ordre de développement et validation
 
 Construis le jeu dans cet ordre. Ne passe pas à l'étape suivante tant que la validation n'est pas OK.

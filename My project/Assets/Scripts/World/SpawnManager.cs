@@ -20,8 +20,20 @@ public class SpawnManager : MonoBehaviour
 
     [Header("Prefabs")]
     [SerializeField] private GameObject keyPrefab;
+    [Tooltip("Clé de la voiture (09/12/2026) : posée dans l'entrée, elle ouvre le coffre où est la première clé")]
+    [SerializeField] private GameObject carKeyPrefab;
+    [SerializeField] private string carKeyZoneId = "Entree";
+    [Tooltip("Zone dont la clé est rangée dans le coffre de la voiture")]
+    [SerializeField] private string trunkKeyZoneId = "SalleAManger";
+    [Tooltip("CONSIGNES §5 : clé posée sur un meuble. Rayon de recherche (m) d'un dessus de meuble autour du point tiré ; 0 = au sol")]
+    [SerializeField] private float keyFurnitureRadius = 2.5f;
+    [Tooltip("Hauteur min / max (m, au-dessus du sol) d'un dessus de meuble pour une clé : atteignable et visible")]
+    [SerializeField] private Vector2 keyFurnitureHeight = new Vector2(.35f, 1.25f);
+    private bool trunkUsed;
     [SerializeField] private GameObject codeNotePrefab;
     [SerializeField] private GameObject chestPrefab;
+    [Tooltip("Un coffre se colle au mur le plus proche s'il est à moins de cette distance (m)")]
+    [SerializeField] private float chestWallReach = 1.6f;
     [SerializeField] private GameObject codeChestPrefab;
     [Header("Socle et réceptacles (bois et modèle Blender, branchés par AmenagementPieces)")]
     [SerializeField] private Material woodMaterial;
@@ -273,16 +285,21 @@ public class SpawnManager : MonoBehaviour
         }
         else
         {
-            // Une seule clé dehors, bien en vue sur le capot de la voiture ; les autres sont dans la maison
-            var car = z.zoneId == "Abri" ? GameObject.Find("Voiture_Abandonnee_Mesh") : null;
-            if (car != null && car.transform.parent != null)
+            // 09/12/2026 : la première clé est rangée dans le coffre de la voiture ; la clé de la voiture est dans l'entrée
+            var trunk = trunkUsed || z.zoneId != trunkKeyZoneId ? null : Openable.All.Find(o => o.requiredKeyId == CarKeyId);
+            if (trunk != null)
             {
-                SpawnKeyAt(z.keyId, Capitalize(z.keyName), HoodPoint(car.transform.parent), null, z);
+                trunkUsed = true;
+                var k = SpawnKeyAt(z.keyId, Capitalize(z.keyName), trunk.transform.position, null, z);
+                trunk.Store(k.gameObject);
+                var (cp, cz) = FreeOpenPoint(o => o != null && o.zoneId == carKeyZoneId);
+                if (cp == null) (cp, cz) = FreeOpenPoint(o => !IsOutside(o));
+                if (cp != null) SpawnKeyAt(CarKeyId, "Clé de la voiture", KeySpot(cp.position), cz);
                 return;
             }
             var (point, inZone) = FreeOpenPoint(o => !IsOutside(o));
             if (point == null) return;
-            SpawnKeyAt(z.keyId, Capitalize(z.keyName), point.position + Vector3.up * .06f, inZone, z);
+            SpawnKeyAt(z.keyId, Capitalize(z.keyName), KeySpot(point.position), inZone, z);
         }
     }
 
@@ -312,9 +329,55 @@ public class SpawnManager : MonoBehaviour
         return Physics.Raycast(g, Vector3.down, out RaycastHit h, b.size.y + 5f, ~0, QueryTriggerInteraction.Ignore) ? h.point : new Vector3(g.x, b.min.y, g.z);
     }
 
+    public const string CarKeyId = "Cle_Voiture";
+
+    /// <summary>Dessus de meuble proche du point (même pièce, rien au-dessus), tiré au hasard ; sinon au sol.</summary>
+    private Vector3 KeySpot(Vector3 floor)
+    {
+        var spots = new List<Vector3>();
+        float r = keyFurnitureRadius;
+        for (float x = -r; x <= r && r > 0f; x += .25f)
+            for (float z = -r; z <= r; z += .25f)
+            {
+                var top = new Vector3(floor.x + x, floor.y + keyFurnitureHeight.y + .3f, floor.z + z);
+                if (!PremierFixe(top, Vector3.down, keyFurnitureHeight.y + .3f, out RaycastHit h)) continue;
+                float dy = h.point.y - floor.y;
+                if (dy < keyFurnitureHeight.x || dy > keyFurnitureHeight.y || h.normal.y < .95f) continue;
+                if (h.point.y < h.collider.bounds.max.y - .05f) continue;   // le dessus du meuble, pas une étagère intérieure (clé trouvée dans une commode)
+                // pas sur un objet interactif : couvercle de coffre, battant, cachette, autre objet à ramasser
+                if (h.collider.GetComponentInParent<IInteractable>() != null || h.collider.GetComponentInParent<Openable>() != null) continue;
+                if (h.collider.bounds.size.x > 3f || h.collider.bounds.size.z > 3f) continue;   // pas une dalle, un palier
+                string n = h.collider.transform.root.name + "/" + h.collider.name;
+                if (n.Contains("Structure") || n.Contains("Escalier") || n.Contains("Marche") || n.Contains("Fenetre")) continue;
+                Vector3 spot = h.point + Vector3.up * .03f;
+                bool pris = false;   // place libre
+                foreach (var c in Physics.OverlapSphere(spot + Vector3.up * .06f, .05f, ~0, QueryTriggerInteraction.Ignore)) pris |= !Mobile(c);
+                if (pris) continue;
+                // même pièce : rien entre la hauteur d'yeux au-dessus du point tiré et le meuble (pas de mur)
+                Vector3 eye = floor + Vector3.up * 1.1f;
+                Vector3 vers = spot + Vector3.up * .05f - eye;
+                if (PremierFixe(eye, vers.normalized, vers.magnitude, out RaycastHit w) && w.collider != h.collider) continue;
+                spots.Add(spot);
+            }
+        Debug.Log($"[Spawn] clé près de {floor} : {spots.Count} dessus de meuble possibles");
+        int tirage = GameRandom.Range(0, 1 << 30);   // toujours un seul tirage : la suite du hasard reste alignée en coop
+        return spots.Count > 0 ? spots[tirage % spots.Count] : floor + Vector3.up * .06f;
+    }
+
+    // Coop : seul le décor fixe compte (pas les joueurs, objets lâchés, portes en mouvement), sinon les deux PC divergent.
+    private static bool Mobile(Collider c) => c.attachedRigidbody != null || c is CharacterController || c.GetComponentInParent<Door>() != null;
+
+    private static bool PremierFixe(Vector3 o, Vector3 dir, float dist, out RaycastHit premier)
+    {
+        premier = default; float best = float.MaxValue;
+        foreach (var h in Physics.RaycastAll(o, dir, dist, ~0, QueryTriggerInteraction.Ignore))
+            if (!Mobile(h.collider) && h.distance < best) { best = h.distance; premier = h; }
+        return best < float.MaxValue;
+    }
+
     public KeyPickup SpawnKeyAt(string keyId, string name, Vector3 pos, Zone inZone, Zone forZone = null)
     {
-        var k = Instantiate(keyPrefab, pos, Quaternion.Euler(0, GameRandom.Range(0, 360f), 0)).GetComponent<KeyPickup>();
+        var k = Instantiate(keyId == CarKeyId && carKeyPrefab != null ? carKeyPrefab : keyPrefab, pos, Quaternion.Euler(0, GameRandom.Range(0, 360f), 0)).GetComponent<KeyPickup>();
         k.keyId = keyId; k.displayName = name; k.name = "Cle_" + keyId;
         if (forZone == null) foreach (Zone z in zm.AllZones) if (z.keyId == keyId) forZone = z;
         if (inZone == null) inZone = ZoneAt(pos);
@@ -457,9 +520,44 @@ public class SpawnManager : MonoBehaviour
             if (p == null) return;
             var c = Instantiate(chestPrefab, p.position, Quaternion.Euler(0, GameRandom.Range(0, 4) * 90f, 0));
             RandomUtil.Ground(c.transform);
+            AgainstWall(c.transform, chestWallReach);
             Add("coffre", null, z, c);
         }
     }
+
+    /// <summary>
+    /// Coffre dos au mur le plus proche (couvercle côté pièce), s'il y en a un à portée et que la place est libre (09/12/2026).
+    /// </summary>
+    public static bool AgainstWall(Transform t, float reach)
+    {
+        var rs = t.GetComponentsInChildren<Renderer>();
+        if (rs.Length == 0) return false;
+        Bounds b = rs[0].bounds; foreach (var r in rs) b.Encapsulate(r.bounds);
+        Vector3 o = new Vector3(b.center.x, b.min.y + .25f, b.center.z);
+        float best = reach; Vector3 dir = Vector3.zero;
+        foreach (var d in new[] { Vector3.forward, Vector3.back, Vector3.left, Vector3.right })
+            foreach (var h in Physics.RaycastAll(o, d, reach, ~0, QueryTriggerInteraction.Ignore))
+                if (!h.collider.transform.IsChildOf(t) && IsWall(h.collider) && h.distance < best) { best = h.distance; dir = d; }
+        if (dir == Vector3.zero) return false;
+        Vector3 oldPos = t.position; Quaternion oldRot = t.rotation;
+        t.rotation = Quaternion.LookRotation(-dir, Vector3.up);   // l'arrière (-Z, charnière) contre le mur
+        Physics.SyncTransforms();
+        b = rs[0].bounds; foreach (var r in rs) b.Encapsulate(r.bounds);
+        float half = Mathf.Abs(Vector3.Dot(b.extents, new Vector3(Mathf.Abs(dir.x), 0, Mathf.Abs(dir.z))));
+        float centerToWall = 9f;
+        foreach (var h in Physics.RaycastAll(new Vector3(b.center.x, o.y, b.center.z), dir, reach + 1f, ~0, QueryTriggerInteraction.Ignore))
+            if (!h.collider.transform.IsChildOf(t) && IsWall(h.collider)) centerToWall = Mathf.Min(centerToWall, h.distance);
+        if (centerToWall > reach + .9f) { t.SetPositionAndRotation(oldPos, oldRot); return false; }
+        t.position += dir * (centerToWall - half - .02f);
+        Physics.SyncTransforms();
+        b = rs[0].bounds; foreach (var r in rs) b.Encapsulate(r.bounds);
+        foreach (var c in Physics.OverlapBox(b.center + Vector3.up * .05f, b.extents * .9f, Quaternion.identity, ~0, QueryTriggerInteraction.Ignore))
+            if (!c.transform.IsChildOf(t) && !(c is TerrainCollider) && !c.name.StartsWith("Sol") && !c.name.Contains("Plancher"))
+            { t.SetPositionAndRotation(oldPos, oldRot); return false; }   // la place est prise : on garde l'emplacement d'origine
+        return true;
+    }
+
+    private static bool IsWall(Collider c) => c.name.StartsWith("Mur") || c.name.StartsWith("Cloison") || c.name.StartsWith("Allege");
 
     private GameObject SpawnItemOpen(ItemData item, string what)
     {
@@ -501,6 +599,9 @@ public class SpawnManager : MonoBehaviour
             free = zm.GetOpenSpawnPoints().FindAll(t => allow == null || allow(pointZone.TryGetValue(t, out Zone tz) ? tz : null));
             if (free.Count == 0) free = zm.GetOpenSpawnPoints();
             if (free.Count == 0) return (null, null);
+            // de préférence un point dont l'objet a été ramassé ou détruit : jamais deux objets empilés au même endroit
+            var vides = free.FindAll(t => !Records.Exists(r => r.obj != null && (r.obj.transform.position - t.position).sqrMagnitude < .36f));
+            if (vides.Count > 0) free = vides;
         }
         Transform pick = free[GameRandom.Range(0, free.Count)];
         used.Add(pick);

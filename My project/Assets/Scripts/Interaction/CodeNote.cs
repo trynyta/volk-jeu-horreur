@@ -15,6 +15,6 @@ public class CodeNote : MonoBehaviour, IInteractable
     public void Interact(GameObject interactor)
     {
         HUD.Message($"Griffonné à la hâte : « {target} : {code} »", displayDuration);
-        SoundManager.Play(Sfx.Pickup, transform.position, .3f, 4f, .2f);
+        SoundManager.Play(Sfx.PaperPlace, transform.position, .3f, 4f, .1f);
     }
 }

@@ -1,0 +1,1036 @@
+{
+ "voiture": [
+  {
+   "name": "Police Car",
+   "id": "067b53b7-f96f-4270-ad7c-8731afa7435a",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/2062b495-fbc0-4073-9361-32702a236fe7/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/f425baf1-1c94-4570-adee-45f046f98ce8/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/eeaeeb41-937e-4fb3-81bf-593c4d7bb1ac/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/bf9b5577-4102-474f-8d52-30babaf10355/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/d9ece421-0c13-4abf-8580-bb328306a3f6/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/28c68cb7-39ac-49ce-a401-b760b6ba5507/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/e7515c2b-2c70-4c30-ba26-89268497ca74/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/57b22321-3f49-4cdb-86f4-1c61159819fa/"
+   },
+   "license": "royalty_free",
+   "faces": 69335,
+   "author": "Suzanne studio"
+  },
+  {
+   "name": "Police Car",
+   "id": "d5302645-3793-4a00-990a-df5a2857ec50",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/1b8730e2-5f79-484e-aeda-fff48a56924e/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/6112f2de-c6fe-4b30-a254-92b59e0591f7/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/c16ca132-4d4b-4b51-8102-0a744543b971/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/3f35f98c-d256-4dc1-9a73-3614cad1e667/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/b1357562-bb5f-46cc-b433-84b4ee97a30e/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/24ff1544-23f2-42a7-951c-f415ca97babc/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/0fac98cc-9e09-4a7b-a6cc-32058a61b05a/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/fb9390b2-4304-49e9-8662-b750d1df3544/"
+   },
+   "license": "royalty_free",
+   "faces": 69335,
+   "author": "Suzanne studio"
+  },
+  {
+   "name": "Taxi",
+   "id": "222f3511-34c3-4dee-bf5d-298cc0091434",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/69040f61-c8ba-489c-90b0-ddfef016591a/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/be9719c8-7e96-4871-a754-b394809cb008/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/4335e46a-36ea-42bc-b235-34793cda1f53/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/804a0872-1525-46d7-89ac-1ae10dda7996/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/6739c2fa-27fa-4927-b7b9-f6e42439813a/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/f524d9a0-d4da-40d0-a382-9103c501a66b/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/52effff3-12b4-4593-8672-280b1343a816/",
+    "resolution_8K": "https://www.blenderkit.com/api/v1/downloads/2a77810c-d9e6-4ab0-ae52-8d9787645704/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/9ea9aab9-6a56-4fa0-8f70-95d1f23776b2/"
+   },
+   "license": "royalty_free",
+   "faces": 67929,
+   "author": "Suzanne studio"
+  },
+  {
+   "name": "Damage BMW M3",
+   "id": "058cfed3-6e99-46cd-bff9-b39c08b37641",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/0422c79f-6c2f-4348-b84f-f82b055d9204/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/6693d4f3-a5a2-4998-ae9a-9b5216d8880e/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/3fa13ee7-6a2f-476a-8a7c-c8138825e83c/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/8bca2046-a9d1-4a7e-b0e8-13428f7811cd/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/5b0ceb90-eff2-4ec6-8827-539fda1ab266/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/849891ee-f477-48c9-9fb0-9bcb2428ba26/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/fc725d81-5aa0-4d96-a812-0f1d2b1aa368/"
+   },
+   "license": "royalty_free",
+   "faces": 19960,
+   "author": "Sepple "
+  },
+  {
+   "name": "VW Beetle wreck",
+   "id": "ce96377d-5da3-4899-bb25-c94b84bb0de7",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/451aea08-27ac-427a-a030-2d652933286c/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/43e56d0f-3a14-44cf-91f3-d9138b3e3398/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/3321e49d-5e8b-438e-bf2b-9c9304bf496f/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/29c12de3-5756-408d-9212-5338790fef52/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/5a91ddeb-e7bc-4829-9a07-43f9047a65ab/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/e8af7e52-2bdb-496c-988b-e7251450c209/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/41232029-f5c9-4347-9797-cefa2c4606c2/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/415608be-417f-458f-98bf-1625bc7c93cd/"
+   },
+   "license": "royalty_free",
+   "faces": 16510,
+   "author": "Adam Krhanek"
+  },
+  {
+   "name": "Shipping container",
+   "id": "c1a02c03-1c28-4e10-a1a4-9816ebaf80b6",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/f3da8734-52a5-402f-8b88-9595d8253650/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/087a04b7-3e15-48aa-9ee2-58c0330e0abb/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/b8186c97-47e9-4012-8073-fd5ef90576b2/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/10006308-4283-46a4-be2c-9aec0756cf9a/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/cb363ecb-0d95-4837-912c-b5cfa4357840/"
+   },
+   "license": "royalty_free",
+   "faces": 98456,
+   "author": "Cenek Studio"
+  },
+  {
+   "name": "Container",
+   "id": "a544902a-ab54-496e-8ada-08d06c5319fb",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/e116e460-39c2-4d64-a0ac-81810110ecb8/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/9c418d19-3cd9-4472-8c4e-09b66404d85a/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/376fdbc2-591e-4ea9-a829-7abf2f8aee40/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/cf44155c-aa58-431b-9df1-692d61393224/"
+   },
+   "license": "royalty_free",
+   "faces": 7656,
+   "author": "Cenek Studio"
+  },
+  {
+   "name": "Container",
+   "id": "fae62d99-5a80-4775-9435-d496af57203b",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/cea6e504-001a-4ae8-b474-930869053def/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/df5f5f4b-7f74-414b-aca1-2165434138f9/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/5ea8beca-f0dc-45b6-aa17-3d809ac460bc/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/58ea5ec7-b7cd-47e3-a4c6-ae4865081f12/"
+   },
+   "license": "royalty_free",
+   "faces": 7961,
+   "author": "Cenek Studio"
+  }
+ ],
+ "cle_voiture": [
+  {
+   "name": "Volkswagen car key",
+   "id": "25f2351b-5ba2-4509-8d83-c32baa9774e5",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/ffa40abe-bc68-4cd4-9a54-9f01f1f8e486/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/d926d26a-19db-4451-b36d-41f3c6f5822c/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/4a88abd2-d41e-48eb-bb1d-277e1a4dc7fa/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/8f94dd36-8d0b-4d8b-8016-e51cec7bdfb9/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/9e001df4-bf3d-4101-b92e-b0005d1fcfad/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/a6c0169d-ddba-4817-9056-a2806b66d76c/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/981f51e5-7051-42a6-af6c-7629c77b98c4/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/78c740a7-14d6-488c-8899-c82a55f22c5c/"
+   },
+   "license": "royalty_free",
+   "faces": 23218,
+   "author": "Niko "
+  },
+  {
+   "name": "Tesla Key Card",
+   "id": "ed66e97e-3fde-4dc8-9c75-14712f90c74f",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/c21f934f-0acb-4c76-a2bd-aba5bda9e92d/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/7b5fd520-8079-4a0b-9ee3-08c67399066f/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/e277c025-14cd-48ae-bdb4-48b5ccc9eb3b/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/96bf60c2-941e-4b57-a8ca-9dd1147f9dd7/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/63531c57-e0e5-40e2-bb06-26026c5e9b2b/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/284ebc38-a9ad-4cf4-92ee-89e27aa6fc7e/"
+   },
+   "license": "royalty_free",
+   "faces": 1813,
+   "author": "sherhn "
+  },
+  {
+   "name": "Stylized RPG Monster:Infernal Demon",
+   "id": "ac6ccc49-cf6e-4a1c-8aca-cff25eca3dda",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/4a41aedb-b2db-44d1-b503-6a4449023ce6/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/b8c3d52b-cb15-497a-8332-e39d8ad9bcce/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/dd462cd0-c753-4958-89dd-c91b5a4f11d9/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/0ecaa434-e3b9-4802-a9b4-5731b4de3abd/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/c19d8fe5-d034-4c7f-82d0-676c2749331b/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/19665b7c-c929-461b-a375-8d57127cad5d/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/e58e45ba-764a-4d71-9b64-0fd4a3d10bb8/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/a7f5ed29-6abb-4df7-8620-b8279d4c2440/"
+   },
+   "license": "royalty_free",
+   "faces": 43138,
+   "author": "Dr toxic "
+  },
+  {
+   "name": "Robot KUKA AGILUS with Rig animate",
+   "id": "45eeaaf4-55ae-4a19-973f-3eb45fde20aa",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/e72cd2fa-d319-4223-9aab-47b99b911907/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/8e324a64-db7c-4b7e-9258-14ac12da39c6/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/75aa6f80-704c-4a48-8777-c160c1981e1a/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/bd8f0951-c8f2-4fd7-8534-0841bd02be24/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/e34c0b66-0475-4613-8469-32123f6d7803/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/72d7946b-be5a-4eec-8eb0-2875aed32485/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/1f5a2283-d61f-4f50-be89-77854db14b82/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/bf0c4c0a-d007-4ba3-a8eb-e1333d1ab812/"
+   },
+   "license": "royalty_free",
+   "faces": 572852,
+   "author": "Joachim Bornemann"
+  },
+  {
+   "name": "Messerschmitt Kabienenroller",
+   "id": "7e5cfe3f-90e9-446d-9723-52d23047b947",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/cfae6f35-4431-44e6-abce-b2365a76e96d/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/8cb35d38-583d-42b4-baca-60da55ce09d5/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/a164006b-55cd-4295-bd05-85f2167c8b58/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/309eb089-ed53-42e6-abab-69bcb2b39e75/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/f5a519e7-dcad-4cd9-9f99-1f1cbb284bb2/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/bafe7032-083e-45c8-8dd1-915e96472514/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/be6715c0-ca9b-431a-9d78-778fd2a2c900/",
+    "resolution_8K": "https://www.blenderkit.com/api/v1/downloads/c1ebf762-8626-41aa-b8ed-d478fad62777/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/5f7433d9-f1ac-4ecc-b77f-d5bdee481509/"
+   },
+   "license": "royalty_free",
+   "faces": 993340,
+   "author": "Joachim Bornemann"
+  }
+ ],
+ "chien": [
+  {
+   "name": "Balloon Dog Statue",
+   "id": "8ce04d36-6aa6-424e-a7e8-fc5de647cadd",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/ace96074-8d7d-40fa-978c-8365f614eb60/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/716e835c-d393-4ebb-a6a8-f5965140ccf4/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/48cf165e-6b6d-4355-b17d-93e6f610ddaf/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/cccc2081-d441-4496-8d2b-64d2671179fb/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/32075273-6131-446c-aa29-69355a6cae4e/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/9489a2ef-ea6f-4553-8363-fbe3f16875ab/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/7308a66f-b28f-4ed9-84ee-4fc65609c7b7/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/9744aae8-1217-464f-9f8c-b913ea58709f/",
+    "prxc": "https://www.blenderkit.com/api/v1/downloads/f1f48d01-60b7-4bda-8edb-29c7ba695941/"
+   },
+   "license": "royalty_free",
+   "faces": 17896,
+   "author": "Sero tonin"
+  },
+  {
+   "name": "Dog bed with toys",
+   "id": "4618cea0-3c4b-4067-a1db-9a40d82da9c0",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/30d68834-57c4-48ac-a86e-c449314228dc/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/4bbe7e07-e50d-4670-9646-bb661ca40880/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/902631c3-2cd4-4bc9-817c-2f5f746621c3/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/7684bf36-77ad-45c7-8953-3ddd2231b39f/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/27de925f-8dcb-495f-826b-ce9491db6fc5/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/1410ad92-0c66-4847-bce8-fdc69181a2d8/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/14a11fcd-ec5c-43ab-a1ca-a98dcbefdd10/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/36ab7bc8-9b96-40b1-a279-ca8f3f4db155/"
+   },
+   "license": "royalty_free",
+   "faces": 31704,
+   "author": "jhon maycon"
+  },
+  {
+   "name": "Dog sculpture",
+   "id": "3bc8e876-0810-4b44-a3e2-1f0053652306",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/19551514-f630-461d-8664-d0a81cbf9cbd/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/60c27d94-e4c8-412d-aeeb-ea1d60924ed3/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/5636a5be-76e4-4634-8b70-d4002645b66a/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/963654ac-aad7-49b7-b9ae-866f35a30030/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/24a6fbe8-a7b4-4d01-b82a-6cc56201201c/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/da179b5a-1d18-466a-a605-dfa1de3d6832/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/2bae84a3-2774-4622-9303-a97404c160bb/"
+   },
+   "license": "royalty_free",
+   "faces": 13981,
+   "author": "Mic Py"
+  },
+  {
+   "name": "German Shepard",
+   "id": "d45d4039-660e-460d-b6e6-b3c2a4742a6c",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/44963e09-768e-4480-bc66-b72f8aa2a566/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/062cbf6e-d866-435c-bc9a-cda02c259f50/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/258f70ae-c839-47ba-accd-a3e394ba4025/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/cf1d742b-dd1b-4d2f-b180-5e12346338d1/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/173263c5-5db0-4c63-97f8-707282aef463/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/f83590c7-decc-4a65-9483-f0d12d8cf1bc/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/9d5e3357-7250-4663-a7f5-77555a52b53c/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/fc7984aa-954f-4189-b1b9-fc4c50876c81/"
+   },
+   "license": "royalty_free",
+   "faces": 51878,
+   "author": "Pawe\u0142 Wa\u0142asiewicz"
+  },
+  {
+   "name": "Dog water and food rack",
+   "id": "9188fe92-350f-4107-b159-918535408b54",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/63af8285-3fb5-4209-be8c-5e5a71ca72f3/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/012aac36-9275-4e84-9e9d-383a347a182b/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/912e0dfa-d86c-40ec-8461-712266d8aa14/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/db7da97e-ab30-4085-98c0-d7577866acf5/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/b3d67cb4-01cf-4729-983c-da05f3e40066/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/272ec6a8-d629-4a13-bfbc-8608178d4f7f/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/f765a619-6a2e-4c54-9029-512ae059a18d/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/830556a4-2ebc-468c-8984-15bfe15f15b9/"
+   },
+   "license": "royalty_free",
+   "faces": 29255,
+   "author": "jhon maycon"
+  },
+  {
+   "name": "Sheltie dog pet",
+   "id": "41edcc24-ab44-4faa-bd4a-0668f943a7a6",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/44ac2e4c-00af-413a-b6d9-20a7c7d14ae9/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/d40f384f-15ea-4b9b-8511-132f32cad49e/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/73c1508c-25e1-4188-8e5c-1c5f88c7804c/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/0c5cf7f4-9dda-4aab-bdfb-874cb72d30bb/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/fdf769ca-45b9-4ebb-b231-e418e1ccd1f1/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/6777fe44-71aa-447c-b892-7c56204479a0/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/12be187d-4538-46c5-a88d-208156be7eab/"
+   },
+   "license": "royalty_free",
+   "faces": 798,
+   "author": "Pawe\u0142 Wa\u0142asiewicz"
+  },
+  {
+   "name": "German Shepherd Dog",
+   "id": "518ddc83-7dbd-4bae-af66-a984e4b41366",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/d314ef4e-1957-43d0-9506-9f9672182424/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/172f2ec0-c20c-4964-bc96-6ffa3f8ce6e1/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/408f98db-5a7d-46e8-b84a-3a17ffa22ce3/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/12b95a93-b1c1-4506-b900-f010cf038560/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/ab2db3b1-8c74-4ac3-be9f-6bae478d8049/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/1788dc5a-c148-4a43-8687-cc8ad4c42ad5/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/f5291775-a8f0-4a8e-ab41-85a3c8c0a77c/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/7d09411f-f38f-42ce-8a15-33807b05c975/"
+   },
+   "license": "royalty_free",
+   "faces": 79850,
+   "author": "Pawe\u0142 Wa\u0142asiewicz"
+  },
+  {
+   "name": "Schnauzer dog sculpture",
+   "id": "08625a1a-aecf-4ba3-9772-37ab8a5a3bef",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/675f1358-5c10-4431-830d-d7479c7d76e6/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/566de424-e01e-4d6e-b6be-04551d24341c/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/6605b346-758e-403f-92ef-a3ca60bb62bf/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/a1b90700-471a-4304-bbe6-366df60493fd/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/c599a7d0-23b4-4891-8029-b8c04a3e0560/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/1361c3e9-87ed-4db8-8d68-e77f59056830/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/a14d5142-16a2-4c64-b304-945f1cdfb75e/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/53132bb5-bba1-4910-a817-4c579e0c3928/"
+   },
+   "license": "royalty_free",
+   "faces": 565,
+   "author": "Dario Demi"
+  },
+  {
+   "name": "Low poly dog",
+   "id": "3f5a8629-017a-4d8d-9175-d4292d07cb72",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/0032ab09-5b70-47d0-8cd6-872393e45cec/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/43fbde21-f805-4e90-ab5f-77d20dbec9c2/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/23ff0816-75dd-4c67-aa46-7f49f1a0f2b6/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/4fdecf28-afea-42ca-995a-8982216420b7/"
+   },
+   "license": "royalty_free",
+   "faces": 440,
+   "author": "Fasolka 3D"
+  },
+  {
+   "name": "Dog House",
+   "id": "d1a0881e-765f-4867-9354-f507b46a4187",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/cba997f9-45c2-46ba-a9c4-21469358b500/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/c07f9d86-4f75-4c2e-8b1e-daeca889470f/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/cc85f018-d3bd-4b9b-95b2-cf54ef4e874b/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/be7aa98f-493d-4979-86fc-c44865dc1c22/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/1ebf0762-861d-4c62-b3ea-bc3ed75cbd78/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/86eeeada-af97-45b0-831f-703c919e293f/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/13e41d53-28f0-4999-b5e1-69f2427eaf76/"
+   },
+   "license": "royalty_free",
+   "faces": 201996,
+   "author": "Dope Render"
+  },
+  {
+   "name": "Dog Basemesh",
+   "id": "95f309a7-bb9f-4713-b3ca-ee592242a529",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/f0a35502-fd14-4728-a5cd-61c65d380609/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/887ae6c2-a656-4cb4-9226-7dabdb34583d/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/a533364b-7d7b-4bc7-a2d7-5c79a9f9cc9c/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/e2822253-007a-4799-ba39-c19876b23c33/"
+   },
+   "license": "royalty_free",
+   "faces": 311999,
+   "author": "Sebastian Villanueva"
+  },
+  {
+   "name": "Husky dog adult",
+   "id": "21a93326-3d4d-42fa-9bf5-57669e7893cb",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/acb09400-c3e1-408f-8b55-84860fdcc167/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/a3a18c65-7ba1-4bdc-8dfd-aebe701f0273/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/d8393447-89c6-40ee-a209-d72743a60d75/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/bd670c25-0ab0-4af6-a64e-5842054ee8ee/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/325a336d-808a-4eab-9f60-9cd389610e6d/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/2c3515a4-9bd0-485c-907d-b582289f7790/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/d9a22000-ea2d-4e18-9eef-34bfdbdedc8f/"
+   },
+   "license": "royalty_free",
+   "faces": 4318,
+   "author": "diaverx miky"
+  }
+ ],
+ "collier": [
+  {
+   "name": "Funny Squishy Yellow Toy Chicken",
+   "id": "f52d1b9b-e775-420c-be55-e3409df6e535",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/6e628ffe-3f91-47a7-8ce0-18eb5dee4876/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/629cc4e1-beb6-4d8b-90c5-44910d40f03b/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/59985e00-f9fd-4b4c-9e9a-90ac903a2fca/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/58305e72-3ef4-46fd-8994-71e6e866b629/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/c90a8ee1-0aa1-4a51-88ef-b437521fd3ee/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/3cc38b9f-4678-44d2-9e63-e6bb2934866b/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/bceb9c58-1eaf-4465-b21d-99a6ac25fae2/"
+   },
+   "license": "royalty_free",
+   "faces": 2830,
+   "author": "AR3Designs Digital Design Services"
+  }
+ ],
+ "chiot": [
+  {
+   "name": "Robot Puppy",
+   "id": "0574f163-65f5-4ed2-ae4b-e15dc204cbeb",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/5b0ab957-b6e2-4ce3-a34c-705d00e508d5/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/ef449664-64df-499e-85e5-fac26f4b40ec/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/3691fd59-bddc-46e6-b666-22f6d7c239b9/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/49554697-e836-4ad5-8410-717eb58f0de5/"
+   },
+   "license": "royalty_free",
+   "faces": 2670069,
+   "author": "Uladzimir Taranau"
+  },
+  {
+   "name": "Puppy model",
+   "id": "9130dc37-9782-4f97-9508-6217adba6104",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/052c5705-c04c-4d7f-8834-97fc9a593861/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/07adc46c-e577-4ceb-9e4b-82e9953c038e/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/d01ea7e5-f794-4b77-a16e-2327dc93a6ba/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/0b2af1d6-9c57-445e-811b-746a9f4d9bac/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/39da3c78-787a-485b-8827-52e04f9dee33/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/8d5d136a-dad4-4be5-a222-1a135c021bf4/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/4440d5f6-4036-454a-98a1-95c290cacb67/"
+   },
+   "license": "royalty_free",
+   "faces": 6023,
+   "author": "Apichaya Wajanavisit"
+  },
+  {
+   "name": "Vintage Swearing Puppies Coloring Book",
+   "id": "b5556195-7741-4010-8e62-822a2a6cdcdd",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/2a2007e5-a32f-4fbb-8a0a-780f005f2154/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/23c96416-41db-421c-a9cd-25ebdde42b4c/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/3d61bc4d-8d6d-4f75-a64f-54303fc6adaa/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/4ded15c5-8315-4dd2-a43e-ca72caa6edf5/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/58e890d4-cbe8-4e9c-a066-725f9ff56dda/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/991ce456-4aea-483b-893f-37ab2243dfa6/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/dc8c5dfe-e4d6-4948-ba5c-8b3f914090c0/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/deceb849-efd5-424e-92fb-fcf02c5f9b12/",
+    "prxc": "https://www.blenderkit.com/api/v1/downloads/09ff7817-f91b-422c-8e3f-68d086a44ebb/"
+   },
+   "license": "royalty_free",
+   "faces": 17,
+   "author": "Nandu M"
+  },
+  {
+   "name": "Pet Nest",
+   "id": "fb489d93-db8c-4207-9221-57d8c7b1f311",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/8b366e32-a20e-4e75-88d8-cfab0872b31a/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/f20e8cc2-8914-4f21-bd8a-ad0addee775c/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/7767199e-2e2b-4982-beb5-298c5562eda8/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/9f6e03ca-bc46-4dc8-bca5-0c2dbbab3944/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/0a7ce2cf-f9af-4688-84b2-613635bd74b2/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/b004e3eb-9703-4c79-bb01-1f8be1ad16d2/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/d7dd2abb-1243-4467-a18d-a0c74c09229f/"
+   },
+   "license": "royalty_free",
+   "faces": 10124,
+   "author": "Haron Tosh"
+  },
+  {
+   "name": "Pet Bowls on Mat",
+   "id": "cbfd13c0-633a-47f9-88fe-7ed9c496620b",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/95bab176-c1ed-43b4-b888-1588b0ff6ee1/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/35de87f5-cc07-45f7-9b81-813e1149f34b/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/630dace2-7ae9-424f-8d12-eda79b1fef84/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/a9048cb7-5658-41d4-b1cf-c93f114f53ce/"
+   },
+   "license": "royalty_free",
+   "faces": 2282,
+   "author": "FriskyTater "
+  },
+  {
+   "name": "The Creature",
+   "id": "ba69f4fd-9191-4b97-83ca-3b4d66f6f6dd",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/82174b78-b4da-4c5d-b03c-f5caaf65ed0b/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/3b4314b1-cd4b-4204-ad70-1d2f116ed2f2/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/2e896402-42ac-4066-8434-2d7aecb721d4/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/3fa202c9-526e-44fe-aff4-9b46c5d72506/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/0e3b0573-d453-4fc1-962e-b5dc58a841df/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/2c0e43a0-530c-496d-a99b-cfc53de116f8/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/d334f4a8-b9a1-41a9-8cd7-c52ad77866c3/",
+    "prxc": "https://www.blenderkit.com/api/v1/downloads/1f22a277-70c6-4bde-8ffc-2a53238ea80d/"
+   },
+   "license": "royalty_free",
+   "faces": 157270,
+   "author": "Muhammed Ismayil"
+  },
+  {
+   "name": "Balloon Dog Statue",
+   "id": "8ce04d36-6aa6-424e-a7e8-fc5de647cadd",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/ace96074-8d7d-40fa-978c-8365f614eb60/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/716e835c-d393-4ebb-a6a8-f5965140ccf4/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/48cf165e-6b6d-4355-b17d-93e6f610ddaf/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/cccc2081-d441-4496-8d2b-64d2671179fb/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/32075273-6131-446c-aa29-69355a6cae4e/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/9489a2ef-ea6f-4553-8363-fbe3f16875ab/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/7308a66f-b28f-4ed9-84ee-4fc65609c7b7/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/9744aae8-1217-464f-9f8c-b913ea58709f/",
+    "prxc": "https://www.blenderkit.com/api/v1/downloads/f1f48d01-60b7-4bda-8edb-29c7ba695941/"
+   },
+   "license": "royalty_free",
+   "faces": 17896,
+   "author": "Sero tonin"
+  },
+  {
+   "name": "Speedo Robot",
+   "id": "a4ad65ae-9334-4a9b-9ffd-62e3f0062607",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/aad498c8-d6ca-4a63-af8a-a99c56ded50b/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/c98f6157-7434-442e-93ed-9c6d8d77a555/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/a0e4dc80-9c32-4a48-9b8e-7981c2a95949/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/3b509c3d-a17c-4a79-966c-b07263d7bc7d/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/3eddac82-58f4-4108-86fd-7827444133b9/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/86492350-44b6-47c4-97a8-b1be1a81ab55/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/c4322823-f413-4d0d-ac55-51c096089234/"
+   },
+   "license": "royalty_free",
+   "faces": 5820,
+   "author": "3dquads blender"
+  }
+ ],
+ "feu": [
+  {
+   "name": "Stylized Campfire",
+   "id": "0e822e82-4e1b-4c5e-ab88-1cd141f6b58e",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/4c67a13b-3eee-4d77-9034-f695fe6e67ee/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/4ade4011-54ef-4086-ba2e-c98e87bbd776/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/818da5ba-23ac-4e3a-9f18-6ed5aa87a4ca/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/e1efb646-0f43-4b19-95c8-f3557aa3a32f/",
+    "prxc": "https://www.blenderkit.com/api/v1/downloads/66ffea54-5a1a-43ae-9c16-cd7c88a968e4/"
+   },
+   "license": "royalty_free",
+   "faces": 480,
+   "author": "Bipro Fx"
+  },
+  {
+   "name": "3D Scanned Campfire",
+   "id": "6d624fc1-e9a7-47d2-a2a5-3730d4b5ddd0",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/7e8d524f-72d7-45ae-9790-2819721dce35/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/da1410e2-8806-45e5-acb9-534edc3a974c/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/9675c394-52a0-4a17-8d81-427e830a3f4a/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/e92ecaa7-f677-4a29-9529-d4c33493f435/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/e678730f-592b-40ff-8484-f76aee513a00/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/b74978ff-0090-4da3-b063-b3d03d7b43ac/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/7fea01f0-887a-44fc-ac08-1ba4a13b6b46/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/e768eef7-59ee-4c03-bc18-8f877e1eb31c/"
+   },
+   "license": "royalty_free",
+   "faces": 34528,
+   "author": "Nobody "
+  },
+  {
+   "name": "Campfire",
+   "id": "a4cd61ad-b6eb-43fe-903d-68afa8583a6c",
+   "files": {
+    "zip_file": "https://www.blenderkit.com/api/v1/downloads/6d92f21d-ce3c-4d4f-909c-c4252d4fcc58/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/b7902977-b9c7-4964-b0b1-53c08c4d85bb/"
+   },
+   "license": "royalty_free",
+   "faces": 95539,
+   "author": "Dennis Hafemann"
+  },
+  {
+   "name": "Animated Fire Sprite",
+   "id": "8ff79865-5467-43b7-bdb1-8f821f839bb8",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/6ffa2800-c67f-4c3e-83ae-1548bb7b4d47/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/926299c8-a91d-48c3-9a43-11355850de16/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/cc8d86ec-8500-42d5-bcf3-2bae8be90edb/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/fc51e558-8e14-4c07-828a-f0c48cb3103f/"
+   },
+   "license": "royalty_free",
+   "faces": 1,
+   "author": "Matthew Ames"
+  },
+  {
+   "name": "Animated Fire Volume",
+   "id": "d3b7e9d4-cd16-4e4c-9ba5-3f01eaaee670",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/3fb27aad-2379-47bc-a837-251892aab189/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/51d80659-1131-4f36-a4ec-020edd696078/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/4fd6375a-76e4-4e0e-a85c-c8a2b9402bb2/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/5c833667-6af6-4ccd-8fce-757b6ec7d291/"
+   },
+   "license": "royalty_free",
+   "faces": 6,
+   "author": "Matthew Ames"
+  },
+  {
+   "name": "Firewood Log",
+   "id": "38358f62-8c7b-4916-bc46-053f63894b9c",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/20b1c398-d0e3-48fc-b6cc-136a7dc8f96e/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/d0d1fda9-e32a-4d48-baf0-2bc7998e42d2/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/d494540f-7d3f-45e7-bfac-1dd26ff579c5/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/f90aec59-332c-4da9-a33b-42277e47cbef/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/54eb8ec9-6df1-4575-92e0-03e24428bb34/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/28e1804f-4ccb-4b19-b0c0-e88cdc2ec761/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/5716ec01-a003-4534-bb76-ee6772caa0c3/",
+    "resolution_8K": "https://www.blenderkit.com/api/v1/downloads/c0b7fa47-4d00-4cff-8ded-1c94cef4423c/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/36652bff-3ae2-481a-aa9d-21af97c84c19/"
+   },
+   "license": "royalty_free",
+   "faces": 9290,
+   "author": "Matteo Pascale"
+  },
+  {
+   "name": "Rock Firepit on ground photoscan",
+   "id": "b5207948-d983-45ea-8d92-ff6fd6da2e93",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/b6f0da48-f289-460a-a293-76c26073934a/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/e207f4d5-bf9b-4a3c-b1bc-678c6af0bb82/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/968e3e0d-65ce-437e-b2ac-e1705d6e8ae2/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/34fa5612-c12a-4b06-80f4-3b34ab35f94c/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/b8e448da-7225-453f-a0c2-f36e542bfdac/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/0cde590f-9b58-4f91-950f-598c2aa86a15/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/4b7ea82b-57f4-40a7-bba8-cb06927465c1/",
+    "resolution_8K": "https://www.blenderkit.com/api/v1/downloads/d93b7b70-ee64-413e-a689-11a3b4839149/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/895f2712-5de2-4b2d-a706-16c7b05ab2d3/"
+   },
+   "license": "royalty_free",
+   "faces": 499977,
+   "author": "EB Adventure Photoscans"
+  },
+  {
+   "name": "Steady Rising Smoke Looped",
+   "id": "90110eea-dc95-4a14-b517-ef06f50c2d0c",
+   "files": {
+    "zip_file": "https://www.blenderkit.com/api/v1/downloads/1701d2f0-97d5-4cdd-ad9a-156c56b7ecc1/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/7a32b54a-a488-4eab-a682-064b1f8ee054/"
+   },
+   "license": "royalty_free",
+   "faces": 0,
+   "author": "BleachedBroccoli Medve\u0161ek"
+  }
+ ],
+ "buisson": [
+  {
+   "name": "Rose Bush",
+   "id": "fa97cfcb-c209-4a1f-b81c-143b83ead7be",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/e69c744a-5fa4-4f3c-9a08-f40908b6a188/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/2384369e-b062-4c34-b972-dcc00014aa2d/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/3ce4a1c5-50ac-470f-949c-614e3fa32856/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/b8fbf306-b4cb-4715-8c1d-a0688ebd8c96/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/a7d32cef-de7f-4612-ab8f-d8a344653f37/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/2cc7b0ef-5133-4f34-b41b-34da15c985e5/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/d72a1a49-0f41-4d85-9101-0ebde6515057/"
+   },
+   "license": "royalty_free",
+   "faces": 1166049,
+   "author": "Alexander Novgorodtsev"
+  },
+  {
+   "name": "Lemon bush/tree",
+   "id": "9836ddfb-b4f6-4bc5-9f27-e686e7a14f2f",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/d5ff5a2e-cc82-4935-9c31-6c9f4dda6016/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/f5be53b2-c022-4437-ba6e-d9c988323f0c/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/b43e0fff-e262-4706-9a1e-b12b2d481c45/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/0e97efb5-9c06-476a-8bab-418bdfb9bdc8/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/89135991-f03c-4ce7-941a-10e346d22877/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/527901ee-c388-4593-9cd9-0893def94f01/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/532b9448-8ae6-4bf0-b0fc-78d230e98aec/"
+   },
+   "license": "royalty_free",
+   "faces": 93147,
+   "author": "Jernej Kalin"
+  },
+  {
+   "name": "Small bush plant",
+   "id": "09677fbb-b182-4a21-b743-036432fb27dd",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/9ad8dac4-e5d3-48c3-bd12-8fee8f21e40e/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/a6a9d297-1347-44ad-9689-9769fc2b3e7a/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/90b77206-3fb3-40ae-8bdc-a8302491c3eb/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/99458ab9-0b0c-4e8a-b5e4-85b1494d4d34/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/cc8b1324-c298-4ff4-a0ab-0f34911d84d1/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/711e5145-a186-4c3b-8a83-4757587f4ff0/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/8468c764-9d82-45ab-93d6-8f2ea609471d/"
+   },
+   "license": "royalty_free",
+   "faces": 53081,
+   "author": "Soran Mohammadi"
+  },
+  {
+   "name": "Bushe Ficus Concinna Bonsai Pruned22",
+   "id": "965497a9-0a06-4dd2-8ca5-45a07d24746b",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/80fa944c-d0cf-4142-ab5b-18d8c45111f1/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/3cca39ad-65a9-4c67-8453-a32890ecaa1c/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/b746a57b-185b-4664-b378-1ebe5711b193/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/eaea4e77-f88b-4bbb-a143-e1e873c50dee/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/d058c32a-d4f2-44e5-86b9-efe4b0c8bfe1/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/107e57e0-ce33-47c3-8683-58a815f28b8f/"
+   },
+   "license": "royalty_free",
+   "faces": 476525,
+   "author": "Pandora Land"
+  },
+  {
+   "name": "Climbing Roses Bush",
+   "id": "f64a4c19-7801-442b-b100-0e5ffbf5296a",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/037e7da8-9bb1-4587-a31b-fafd8f335ac6/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/a7c27068-14fa-4952-8f40-2f836e2c9fb5/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/dab3d779-75ed-4d4b-848d-dd0d58bee8ef/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/debc93c0-b7d2-48fa-8129-5f34a7dc5b48/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/22082130-b9b2-45e5-bc3f-8440c722da83/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/e471f881-d39e-4423-851a-82829887b985/"
+   },
+   "license": "royalty_free",
+   "faces": 159039,
+   "author": "Pandora Land"
+  },
+  {
+   "name": "Wild Bush with Red Leafs",
+   "id": "1759d69f-296f-4ea7-9be7-b318cdef75a1",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/010eeeab-98d8-489a-8c3b-f76b45b6dc52/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/98524097-c22e-47d7-a85b-c00f1a00fe4b/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/16a6eb18-005c-488f-9083-96ac6a09e108/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/db519a7e-140d-4c5d-91d0-7b2be5fc52f7/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/6bb00118-e01a-4e9f-a57f-af634896d982/"
+   },
+   "license": "royalty_free",
+   "faces": 2829,
+   "author": "EB Adventure Photoscans"
+  },
+  {
+   "name": "Bush",
+   "id": "62cd9549-0bc1-4f72-ae3a-1b21a924bdbe",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/79ea34c5-0812-4c79-be61-e33ccf7ddae9/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/e3239ade-ff54-4755-bd1c-5b53b6762a50/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/9304e601-5437-4582-8276-1184c0e6e052/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/382ef6d1-7fd0-4d65-8ad0-51cf4591b45a/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/623ab269-4c5f-4e1e-9aff-27d9d8c31605/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/51fcd9a2-43d5-4663-abe1-627fd082aae7/"
+   },
+   "license": "royalty_free",
+   "faces": 12835,
+   "author": "SUMIRAM "
+  },
+  {
+   "name": "Bush",
+   "id": "67488170-7db6-4ff2-8bfd-9f9e29828c05",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/744e9731-3b9e-48cc-8e8e-7b84c4dfb26a/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/38421611-3890-424f-8724-331f282ed70d/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/dc91ac0b-5217-41fd-8560-c5f9e0405c7e/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/00491fba-2fc2-4edb-b226-cfd480df5bcf/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/daa6da2b-61b2-4062-a220-e0dbf79b3076/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/bd5e5578-5a2d-43dc-877c-850d4a8408a7/"
+   },
+   "license": "royalty_free",
+   "faces": 10055,
+   "author": "SUMIRAM "
+  },
+  {
+   "name": "Wild Bush with Red Leaf Cluster",
+   "id": "217d5051-d5a2-4e3f-9f69-9fcd582ab666",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/26b202ec-7203-48fa-bcaa-ffca24c45d70/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/5a598c4d-cb4c-4467-852b-f099b2398cf3/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/29e33b71-82be-4861-828a-8da6c60f8094/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/cc5ee92d-92d9-4bc6-951b-84c41378044d/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/98ed99ba-1a37-4309-9776-ef7cad754461/"
+   },
+   "license": "royalty_free",
+   "faces": 7403,
+   "author": "EB Adventure Photoscans"
+  },
+  {
+   "name": "Bush",
+   "id": "493f16d3-8398-4e8f-8ff2-ac901d63faed",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/4e82f53a-a521-4e28-bba4-9f3527023116/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/3fe10e7f-4396-4018-ac24-dab86e72e0ff/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/cb1cecfb-e1f7-4fba-af6b-f7fe7d732d31/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/93e31ecf-95d0-448d-9a3f-de41c4a0c562/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/0bca6d46-ac15-48d9-81b4-a451c925fef9/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/79a286dd-7ff4-40c5-9227-cfd3ac688635/"
+   },
+   "license": "royalty_free",
+   "faces": 10055,
+   "author": "SUMIRAM "
+  }
+ ],
+ "arbuste": [
+  {
+   "name": "Shrub",
+   "id": "2810ce15-1076-44e6-9b95-90487f8d5dc5",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/68d18c8d-f2ba-4340-bdd1-c23311e98ee3/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/bb86c164-2362-49c4-a0af-fd61551890eb/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/9aad2314-4978-494b-9a31-13fa296fabd8/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/3c2db69c-23a0-4a1a-9e26-2f2801b7b4eb/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/d73029f4-4c09-48ff-8f42-6460cd7ff245/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/39a181f3-8675-4364-aee4-fe5f43d274c3/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/c9a929a8-a35c-45d6-a52e-1e94efde42cd/",
+    "prxc": "https://www.blenderkit.com/api/v1/downloads/b3ff9fa3-33bb-4e6d-8cf9-d81cc53f4d3c/"
+   },
+   "license": "cc_zero",
+   "faces": 15980,
+   "author": "Blendkit Community"
+  },
+  {
+   "name": "Shrub",
+   "id": "8d028649-180c-4a40-974d-842bd061fc04",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/90f9c35b-ef15-4769-b4d6-1a065a04cd7e/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/37558251-6380-4e44-9958-66b3f194168b/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/f6a18d43-190b-486e-965c-4cef9daf54dd/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/a50343f2-6b53-433b-ab7b-dee928813249/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/10d57c1d-a116-406a-9494-7f33d8c69be5/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/1ecbf2e4-0bbe-4b4c-b6d4-d4a43ade95e8/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/71ce0840-7898-40fc-8d94-fd6f9c92135d/",
+    "prxc": "https://www.blenderkit.com/api/v1/downloads/d6c58b9f-6d0f-41da-85ef-7a99d97491c7/"
+   },
+   "license": "cc_zero",
+   "faces": 17230,
+   "author": "Blendkit Community"
+  },
+  {
+   "name": "Shrub",
+   "id": "10af40cc-957b-4a24-b108-4d607d337287",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/efd0dc70-2eca-460b-9a12-64b55b9c3923/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/af758876-5dac-4471-8fd1-062f994831ad/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/e858fd51-8840-43a6-9d23-bf8c251122a8/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/f223a17b-2fe3-4a61-b43a-fa6379cf229c/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/452504a2-1076-4f83-8596-55e5281af58d/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/f139fc84-9a26-4642-bb4f-49bdaae7094b/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/89f12c18-6490-4db6-a0a1-a4ec70710f83/"
+   },
+   "license": "royalty_free",
+   "faces": 355744,
+   "author": "Soran Mohammadi"
+  },
+  {
+   "name": "Wild Alpine Shrub Evergreen",
+   "id": "004ed0ef-25e1-438e-8471-c149ca2c95d1",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/91a52fe2-cd7a-4a3d-9c42-6896276a20e1/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/9c490242-b01a-41fe-962a-1243bb632b46/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/4e0c7704-f9e8-4c43-a016-556c2fbe22a7/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/0b7cb4c5-6c55-4266-b99e-4068ce27a517/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/eda72cae-161c-4e60-ab51-5402aa483a48/"
+   },
+   "license": "royalty_free",
+   "faces": 50236,
+   "author": "EB Adventure Photoscans"
+  },
+  {
+   "name": "Small Evergreen Shrub",
+   "id": "955dd00d-43e0-40f0-9245-d8f78279244b",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/378958b2-97a5-4777-abf3-cdd604a96fae/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/0a45b828-da50-4795-9a00-c4f26dd6ddeb/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/04735ecd-d46f-47a3-9a09-fd7df53757c0/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/131fbedb-eddc-4fb2-b5f1-bd59e413c436/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/2778fc37-8d75-488b-8510-1ee433bf730f/"
+   },
+   "license": "royalty_free",
+   "faces": 1036,
+   "author": "EB Adventure Photoscans"
+  },
+  {
+   "name": "Shrub Sorrel 01",
+   "id": "5bf9214c-c4fc-47d1-b672-8b9ae7212958",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/2d2dc4ea-b0ae-47c2-95ab-641caa2bd969/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/f01ad87e-1957-47bc-8f1b-42500ebce32f/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/ee099b28-fb75-4916-be57-16c206763a1c/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/200447bb-1e3b-4b92-9a36-4c3542f21790/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/d5ceee6b-f0d2-4e2b-9c21-07e96e6e27a5/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/f42a6c79-e940-486f-ac43-333204b0cddf/",
+    "resolution_4K": "https://www.blenderkit.com/api/v1/downloads/71f0b3ca-e716-4401-89bd-90a6fab52756/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/b46bcc93-0c69-4ef8-818a-cfe42bb11a2f/"
+   },
+   "license": "cc_zero",
+   "faces": null,
+   "author": "Poly Haven "
+  },
+  {
+   "name": "Shrub 01",
+   "id": "741b5af5-b4bf-42ac-8628-fafc7fbb76b4",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/bd3dec26-2434-425c-b2bc-a5a99e0d2d92/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/ecc82ff4-9d00-456d-9615-8ee2e7408799/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/6d140a56-e869-47de-9c52-75908fbb0f20/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/b17d5f6d-a0be-4c1e-818f-8c8f951aaf5d/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/2326d99a-0315-42fd-bb02-1444a339f82a/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/6661e7c9-1247-4720-86e9-fdb6e19455b5/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/b0973825-fb45-45b1-8c18-1187673732d7/"
+   },
+   "license": "cc_zero",
+   "faces": null,
+   "author": "Poly Haven "
+  },
+  {
+   "name": "Shrub 04",
+   "id": "5e78a415-d52e-438f-8ad2-901f24296f65",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/c7001f2b-09fd-442a-867d-a188040fc6e6/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/c0a6ed08-f38f-43df-a072-d5d11bd985e1/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/38c0d39e-c818-46ee-9994-a41181988aec/",
+    "resolution_0_5K": "https://www.blenderkit.com/api/v1/downloads/ca64e50e-a108-4c7a-8455-982ed655bb3c/",
+    "resolution_1K": "https://www.blenderkit.com/api/v1/downloads/dc9371dd-520f-464a-b4b6-91ce5763735f/",
+    "resolution_2K": "https://www.blenderkit.com/api/v1/downloads/941e45e2-63b2-4285-829e-489f35c31419/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/82688c19-fc3f-4bd3-9526-06996924856d/"
+   },
+   "license": "cc_zero",
+   "faces": null,
+   "author": "Poly Haven "
+  }
+ ],
+ "haie": [
+  {
+   "name": "Hedge Grass Wall",
+   "id": "9a5d307f-d743-4712-a907-f1b4722f66f4",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/f26081f5-8ba9-443e-ae63-0e54829de470/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/7d140fe2-945a-402c-892e-c864a4812c34/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/863aa16c-d94a-4702-8ecd-cfbfe1e4c8f4/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/31976364-ed1f-4995-83fd-ce884ff7ae8b/"
+   },
+   "license": "royalty_free",
+   "faces": 255839,
+   "author": "Ibrohim Toxirov"
+  },
+  {
+   "name": "IB-Hedge Grass Block",
+   "id": "4647c8eb-af9d-4304-b850-7e1a79561ccd",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/74d9a6f0-cabf-460f-ac6f-ad6fa03d3a1d/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/1cfcb357-7e2b-4635-bab0-08c2485c1ab5/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/0af727bb-b3ca-48d4-a2e4-559fdd850160/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/f965b97f-860f-46ca-81cb-0845ba51a760/"
+   },
+   "license": "royalty_free",
+   "faces": 811668,
+   "author": "Ibrohim Toxirov"
+  },
+  {
+   "name": "IB-Hedge Grass Slab",
+   "id": "257a1bde-83d9-4d07-8b0d-f1111a3d7496",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/657f5628-9959-432e-a6c0-0a3b0de3cf3a/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/e762fb91-75c2-44ad-9009-05ae7c5eb5af/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/96ede495-f71d-4428-8349-fa4467e2884e/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/1d116617-625e-40c7-92c0-4a7b8a10f43a/"
+   },
+   "license": "royalty_free",
+   "faces": 444830,
+   "author": "Ibrohim Toxirov"
+  },
+  {
+   "name": "Organic Grass Ring Sculpture Nature",
+   "id": "fad434fd-4d6f-4b6c-94dc-30006ce83066",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/1b6b4f27-8d08-4ca0-8b78-d0c4f13365db/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/b720a8bc-6b65-43e7-af61-b0a54360bfe2/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/842cbed6-f691-4271-9d89-4c820702e536/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/bbbb1ad3-2e34-43c8-abd0-500527db6d43/"
+   },
+   "license": "royalty_free",
+   "faces": 12800,
+   "author": "Ibrohim Toxirov"
+  },
+  {
+   "name": "Nature-Integrated Grass Arches Concept",
+   "id": "2184e935-1007-4937-ba2d-2a795157598c",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/6686c89b-cdb9-4952-b2de-43467012e697/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/20db5051-f4f3-4f07-a8d6-6b57d76de39c/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/642b5978-702a-4ee4-8843-f5f40fe1f4a8/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/c473b4e1-663c-4fc6-8917-d0da0f8c8b96/"
+   },
+   "license": "royalty_free",
+   "faces": 1065372,
+   "author": "Ibrohim Toxirov"
+  },
+  {
+   "name": "IB-Hedge Grass Strip",
+   "id": "939655a1-f6c5-4031-a2f9-c7a6187982e3",
+   "files": {
+    "blend": "https://www.blenderkit.com/api/v1/downloads/8a1bd4a3-c8f8-4256-8e58-466afb0a1767/",
+    "gltf": "https://www.blenderkit.com/api/v1/downloads/899d5f9c-3161-4bc0-baac-3c6cbf4b90dd/",
+    "gltf_godot": "https://www.blenderkit.com/api/v1/downloads/b507281d-1985-49e7-ade2-49ef18b98f24/",
+    "thumbnail": "https://www.blenderkit.com/api/v1/downloads/4426cec9-d4c6-4c07-90e8-a356780416de/"
+   },
+   "license": "royalty_free",
+   "faces": 217400,
+   "author": "Ibrohim Toxirov"
+  }
+ ]
+}

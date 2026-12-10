@@ -31,6 +31,9 @@ public static class MonsterPrefabBuilder
             anim.cullingMode = AnimatorCullingMode.AlwaysAnimate;
             foreach (Transform t in model.GetComponentsInChildren<Transform>(true))
                 if (t.name == "Head") { head = t; break; }
+            // Couteaux du fichier Blender posés à 10-18 m du loup : ils le suivaient en glissant au sol (10/12/2026)
+            foreach (Transform t in model.transform)
+                if (t.name.ToLowerInvariant().Contains("knife")) t.gameObject.SetActive(false);
         }
         else
         {

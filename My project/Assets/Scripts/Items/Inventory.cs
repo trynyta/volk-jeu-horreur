@@ -127,6 +127,18 @@ public class Inventory : MonoBehaviour
         OnChanged?.Invoke();
     }
 
+    /// <summary>Bruit de l'objet lâché ou ramassé selon sa matière (avant : cuir pour tout, même une mine en métal).</summary>
+    public static Sfx DropSound(ItemType t)
+    {
+        switch (t)
+        {
+            case ItemType.WolfTrap: case ItemType.Mine: case ItemType.Cross: return Sfx.MetalClank;
+            case ItemType.SpeedBoost: return Sfx.GlassPlace;
+            case ItemType.Photo: return Sfx.PaperPlace;
+            default: return Sfx.Drop;
+        }
+    }
+
     public void Drop(int index)
     {
         Transform point = dropPoint != null ? dropPoint : transform;
@@ -152,7 +164,7 @@ public class Inventory : MonoBehaviour
             if (Physics.Raycast(position, Vector3.down, out RaycastHit hit, 3f, ~0, QueryTriggerInteraction.Ignore))
                 pos = hit.point + Vector3.up * .01f;
             FamilyPhoto.CreatePickup(item.member, pos, Quaternion.Euler(0f, rotation.eulerAngles.y, 0f));
-            SoundManager.Play(Sfx.Drop, pos, 0.4f, 6f);
+            SoundManager.Play(Sfx.PaperPlace, pos, 0.4f, 6f);
         }
         else if (item.worldPrefab != null)
         {
@@ -160,7 +172,7 @@ public class Inventory : MonoBehaviour
 
             if (dropped.TryGetComponent(out PickupItem pickup)) pickup.Data = item;
             if (dropped.TryGetComponent(out Rigidbody rb)) rb.AddForce(rotation * Vector3.forward * dropForce, ForceMode.VelocityChange);
-            SoundManager.Play(Sfx.Drop, position, 0.6f, 10f);
+            SoundManager.Play(DropSound(item.type), position, 0.6f, 10f);
         }
         else
         {

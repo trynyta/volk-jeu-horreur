@@ -25,9 +25,16 @@ public class VolkMenu : MonoBehaviour
     [SerializeField] private string backdropScene = "MenuFond";
     [SerializeField, Range(0f, 1f)] private float musicVolume = .55f;
 
-    static readonly Color TextColor = new Color(.86f, .83f, .79f);
-    static readonly Color DimColor = new Color(.55f, .53f, .5f);
-    static readonly Color Red = new Color(.78f, .07f, .08f);
+    // tons d'os et de sang séché : plus sombre, plus horreur
+    static readonly Color TextColor = new Color(.7f, .66f, .6f);
+    static readonly Color DimColor = new Color(.42f, .39f, .36f);
+    static readonly Color Red = new Color(.72f, .04f, .04f);
+
+    [Header("Ambiance du menu")]
+    [SerializeField, Range(0f, 1f)] private float veilAlpha = .5f;
+    [SerializeField] private Vector2 flickerInterval = new Vector2(4f, 11f);
+    Image veil;
+    float flickerAt, flickerEnd;
     static readonly Color Green = new Color(.45f, .75f, .4f);
 
     enum Mode { Solo, Host, Guest }
@@ -163,10 +170,27 @@ public class VolkMenu : MonoBehaviour
         var kb = Keyboard.current;
         if (kb != null && kb.escapeKey.wasPressedThisFrame && !mainPanel.gameObject.activeSelf && !starting) Back();
         MoveCamera();
+        Flicker();
         if (lobbyPanel.gameObject.activeSelf) UpdateLobby();
         else if (joinPanel.gameObject.activeSelf) status.text = NetSession.Status;
         // l'invité a rejoint : il passe au salon
         if (joinPanel.gameObject.activeSelf && NetSession.PartnerHere && !NetSession.IsServer) OpenLobby(Mode.Guest);
+    }
+
+    /// <summary>De temps en temps, la nuit « avale » la lumière une fraction de seconde (ampoule qui faiblit).</summary>
+    void Flicker()
+    {
+        if (veil == null) return;
+        float t = Time.time;
+        if (t >= flickerAt)
+        {
+            flickerEnd = t + UnityEngine.Random.Range(.15f, .5f);
+            flickerAt = t + UnityEngine.Random.Range(flickerInterval.x, flickerInterval.y);
+        }
+        float dip = t < flickerEnd ? Mathf.PerlinNoise(t * 30f, 0f) * .4f : 0f;
+        var c = veil.color;
+        c.a = Mathf.Clamp01(veilAlpha + dip);
+        veil.color = c;
     }
 
     void MoveCamera()
@@ -198,8 +222,13 @@ public class VolkMenu : MonoBehaviour
         var root = (RectTransform)cgo.transform;
 
         // assombrit la gauche (lisibilité) et les bords (vignette)
-        var shade = Img(root, "Ombre", Gradient(true), new Color(0, 0, 0, .75f));
-        Stretch(shade.rectTransform, new Vector2(0, 0), new Vector2(.45f, 1));
+        veil = Img(root, "Voile", null, new Color(.03f, 0f, 0f, veilAlpha));   // nuit plus noire, teinte sang
+        Stretch(veil.rectTransform, Vector2.zero, Vector2.one);
+        var vignette = Img(root, "Vignette", Radial(true), new Color(0, 0, 0, .95f));
+        Stretch(vignette.rectTransform, new Vector2(-.15f, -.15f), new Vector2(1.15f, 1.15f));
+        var shade = Img(root, "Ombre", Gradient(true), new Color(0, 0, 0, .9f));
+        Stretch(shade.rectTransform, new Vector2(0, 0), new Vector2(.5f, 1));
+        flickerAt = Time.time + UnityEngine.Random.Range(flickerInterval.x, flickerInterval.y);
 
         logo = BuildLogo(root);
 
@@ -236,7 +265,7 @@ public class VolkMenu : MonoBehaviour
         holder.sizeDelta = new Vector2(600, 220);
 
         // halo pâle : le noir du logo se lit sur la nuit
-        var glow = Img(holder, "Halo", Radial(), new Color(.75f, .7f, .65f, .16f));
+        var glow = Img(holder, "Halo", Radial(), new Color(.55f, .08f, .06f, .2f));   // lueur rouge sombre
         glow.rectTransform.anchorMin = glow.rectTransform.anchorMax = new Vector2(0, 1);
         glow.rectTransform.pivot = new Vector2(.5f, .5f);
         glow.rectTransform.anchoredPosition = new Vector2(190, -105);
@@ -255,6 +284,19 @@ public class VolkMenu : MonoBehaviour
         }
         // « olk » : même jeu de couches que le V (rouge, gris, puis noir devant)
         float x = (tex != null ? vHeight * tex.width / tex.height : 0f) - 18f;
+        // « olk » rendu dans Blender avec les mêmes bords déchirés et couches que le V (VOLK/LOGO/olk_logo.py)
+        var olk = Resources.Load<Texture2D>("Logo/Logo_olk");
+        if (olk != null)
+        {
+            var o = Img(holder, "olk", Sprite.Create(olk, new Rect(0, 0, olk.width, olk.height), new Vector2(.5f, .5f), 100f), Color.white);
+            var rt = o.rectTransform;
+            rt.anchorMin = rt.anchorMax = new Vector2(0, 1);
+            rt.pivot = Vector2.zero;
+            float h = 128f;
+            rt.sizeDelta = new Vector2(h * olk.width / olk.height, h);
+            rt.anchoredPosition = new Vector2(x - 6f, -vHeight + 2f);
+            return holder;
+        }
         var layers = new[] { (new Vector2(9, -3), new Color(.8f, .08f, .09f)), (new Vector2(5, -2), new Color(.7f, .7f, .7f)), (Vector2.zero, new Color(.11f, .11f, .1f)) };
         foreach (var (off, col) in layers)
         {
@@ -665,7 +707,7 @@ public class VolkMenu : MonoBehaviour
         return Sprite.Create(t, new Rect(0, 0, 256, 1), new Vector2(.5f, .5f));
     }
 
-    static Sprite Radial()
+    static Sprite Radial(bool inverted = false)
     {
         const int n = 128;
         var t = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
@@ -673,7 +715,8 @@ public class VolkMenu : MonoBehaviour
             for (int x = 0; x < n; x++)
             {
                 float d = Vector2.Distance(new Vector2(x, y), new Vector2(n / 2f, n / 2f)) / (n / 2f);
-                t.SetPixel(x, y, new Color(1, 1, 1, Mathf.Clamp01(1f - d) * Mathf.Clamp01(1f - d)));
+                float a = Mathf.Clamp01(1f - d) * Mathf.Clamp01(1f - d);
+                t.SetPixel(x, y, new Color(1, 1, 1, inverted ? Mathf.SmoothStep(0f, 1f, (d - .45f) / .55f) : a));
             }
         t.Apply();
         return Sprite.Create(t, new Rect(0, 0, n, n), new Vector2(.5f, .5f));

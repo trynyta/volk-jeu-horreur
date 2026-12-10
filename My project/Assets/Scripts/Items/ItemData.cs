@@ -15,7 +15,8 @@ public enum ItemType
     Mine,         // mine explosive : étourdit le monstre (étape 7)
     Cross,        // croix : étourdit le monstre, brûle après 1 utilisation (étape 7)
     LitCandle,    // bougie allumée : brûle une photo posée sur son réceptacle (rituel, étape 5)
-    Photo         // photo de famille : se pose sur SON réceptacle puis se brûle (rituel du miroir)
+    Photo,        // photo de famille : se pose sur SON réceptacle puis se brûle (rituel du miroir)
+    Collar        // collier rouge (chambre des filles) : passé au loup étourdi, il redevient un petit chien (fin alternative)
 }
 
 /// <summary>

@@ -25,10 +25,19 @@ public class LightSwitch : MonoBehaviour, IInteractable
 
     public void Interact(GameObject interactor)
     {
-        Apply(!IsOn);
         SoundManager.Play(Sfx.LightSwitch, transform.position, .6f, 8f, .1f);
         NoiseSystem.MakeNoise(transform.position, clickNoiseRadius, interactor);
+        if (FuseBox.Tripped && !IsOn)
+        {
+            HUD.Message("Rien. Plus de courant : le compteur a sauté (sous-sol).", 2.5f);
+            return;
+        }
+        Apply(!IsOn);
+        if (IsOn) FuseBox.CheckOverload(transform.position);
     }
+
+    /// <summary>Le compteur a sauté : la pièce s'éteint (il faudra la rallumer à la main).</summary>
+    public void PowerCut() => Apply(false);
 
     private void Apply(bool on)
     {

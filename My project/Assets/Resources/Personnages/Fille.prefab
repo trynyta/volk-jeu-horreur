@@ -48,6 +48,7 @@ MonoBehaviour:
   animator: {fileID: 6657141461269254753}
   speedSmoothing: 8
   AutoSpeed: 1
+  crawlLift: 0.3
 --- !u!1001 &939140480958607344
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -99,6 +100,22 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: d64159800fb1e32408b24ee367457902, type: 3}
       propertyPath: m_Name
       value: Fille
+      objectReference: {fileID: 0}
+    - target: {fileID: 3709471863811880669, guid: d64159800fb1e32408b24ee367457902, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3709471863811880669, guid: d64159800fb1e32408b24ee367457902, type: 3}
+      propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4090818383613097662, guid: d64159800fb1e32408b24ee367457902, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4090818383613097662, guid: d64159800fb1e32408b24ee367457902, type: 3}
+      propertyPath: m_ReceiveShadows
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: d64159800fb1e32408b24ee367457902, type: 3}
       propertyPath: m_Controller

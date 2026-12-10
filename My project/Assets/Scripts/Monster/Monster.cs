@@ -785,14 +785,78 @@ public class Monster : MonoBehaviour
     /// <summary>Tête arrachée : la tête du modèle disparaît et le joueur la tient devant lui.</summary>
     public void DetachHead(Transform playerCamera)
     {
-        if (eyes != null && eyes != transform) eyes.localScale = Vector3.zero;
-        var head = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-        Destroy(head.GetComponent<Collider>());
-        head.name = "TeteDuMonstre";
-        head.transform.SetParent(playerCamera, false);
-        head.transform.localPosition = new Vector3(.15f, -.25f, .55f);
-        head.transform.localScale = new Vector3(.28f, .32f, .3f);
-        head.GetComponent<Renderer>().material = RandomUtil.Lit(new Color(.08f, .07f, .07f));
+        // Vraie tête du modèle (maillage HorrorHead figé tel quel), arrachée vers la main du joueur (09/12/2026)
+        SkinnedMeshRenderer src = null;
+        foreach (var s in GetComponentsInChildren<SkinnedMeshRenderer>()) if (s.name.Contains("Head")) src = s;
+        Vector3 neck = eyes != null ? eyes.position : transform.position + Vector3.up * 1.6f;
+        GameObject head;
+        if (src != null)
+        {
+            var mesh = new Mesh(); src.BakeMesh(mesh, true);
+            head = new GameObject("TeteDuMonstre");
+            head.AddComponent<MeshFilter>().sharedMesh = mesh;
+            head.AddComponent<MeshRenderer>().sharedMaterials = src.sharedMaterials;
+            head.transform.SetPositionAndRotation(src.transform.position, src.transform.rotation);
+            src.enabled = false;
+        }
+        else
+        {
+            head = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            Destroy(head.GetComponent<Collider>());
+            head.name = "TeteDuMonstre";
+            head.transform.position = neck;
+            head.transform.localScale = new Vector3(.28f, .32f, .3f);
+            head.GetComponent<Renderer>().material = RandomUtil.Lit(new Color(.08f, .07f, .07f));
+        }
+        if (eyes != null && eyes != transform) eyes.localScale = Vector3.zero;   // moignon du cou
+        Blood(neck, 220, .55f, transform);     // giclée au cou
+        StartCoroutine(TearHead(head.transform, playerCamera, neck));
+    }
+
+    /// <summary>La tête quitte le corps d'un coup sec, puis vient pendre devant le joueur en gouttant.</summary>
+    private System.Collections.IEnumerator TearHead(Transform head, Transform cam, Vector3 neck)
+    {
+        var b = head.GetComponent<Renderer>().bounds;
+        var pivot = new GameObject("PriseTete").transform;   // pivot au centre de la tête
+        pivot.position = b.center; head.SetParent(pivot, true);
+        Vector3 p0 = pivot.position; Quaternion r0 = pivot.rotation;
+        float size = Mathf.Max(b.size.x, b.size.y, b.size.z);
+        if (size > .3f) pivot.localScale = Vector3.one * (.3f / size);   // tenue à bout de bras, pas plein écran
+        var hold = new Vector3(.14f, -.2f, .75f);
+        for (float t = 0; t < .55f; t += Time.deltaTime)
+        {
+            float k = 1f - Mathf.Pow(1f - t / .55f, 3f);
+            Vector3 target = cam.TransformPoint(hold);
+            pivot.position = Vector3.Lerp(p0, target, k) + Vector3.up * Mathf.Sin(k * Mathf.PI) * .25f;
+            pivot.rotation = Quaternion.Slerp(r0, Quaternion.LookRotation(-cam.forward, Vector3.up) * Quaternion.Euler(-15f, 0, 25f), k);
+            yield return null;
+        }
+        pivot.SetParent(cam, true);
+        Blood(pivot.position + Vector3.down * .12f, 40, .12f, pivot, true);   // gouttes sous la tête
+    }
+
+    /// <summary>Sang en particules (rouge sombre, retombe avec la gravité).</summary>
+    private static void Blood(Vector3 at, int count, float speed, Transform parent, bool drip = false)
+    {
+        var go = new GameObject(drip ? "GouttesSang" : "GiclerSang");
+        go.transform.SetParent(parent, true); go.transform.position = at;
+        go.transform.rotation = Quaternion.LookRotation(Vector3.up);
+        var ps = go.AddComponent<ParticleSystem>();
+        ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        var main = ps.main;
+        main.startColor = new ParticleSystem.MinMaxGradient(new Color(.32f, .01f, .01f), new Color(.12f, 0f, 0f));
+        main.startSize = new ParticleSystem.MinMaxCurve(.012f, drip ? .02f : .035f);
+        main.startSpeed = new ParticleSystem.MinMaxCurve(speed * .4f, speed * 2.5f);
+        main.startLifetime = new ParticleSystem.MinMaxCurve(.6f, 1.4f);
+        main.gravityModifier = 1.4f;
+        main.simulationSpace = ParticleSystemSimulationSpace.World;
+        main.duration = drip ? 6f : .35f; main.loop = false;
+        var em = ps.emission; em.rateOverTime = drip ? count / 6f : 0f;
+        if (!drip) em.SetBursts(new[] { new ParticleSystem.Burst(0f, (short)count) });
+        var sh = ps.shape; sh.shapeType = ParticleSystemShapeType.Cone; sh.angle = drip ? 5f : 40f; sh.radius = .05f;
+        var r = go.GetComponent<ParticleSystemRenderer>();
+        r.material = RandomUtil.Lit(new Color(.3f, .01f, .01f));
+        ps.Play();
     }
 
     /// <summary>Étourdit le monstre (mine, croix) pendant 'seconds' secondes.</summary>

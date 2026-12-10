@@ -382,6 +382,9 @@ public class PlaythroughBot : MonoBehaviour
     }
 
     /// <summary>Va près de l'objet, le vise et appuie sur E. Renvoie vrai si le robot a bien visé l'objet.</summary>
+    // points d'où la visée a déjà échoué, par objet : on en essaie un autre au tour suivant (capot de voiture vu de côté)
+    private readonly Dictionary<GameObject, List<Vector3>> echecsVisee = new Dictionary<GameObject, List<Vector3>>();
+
     private IEnumerator UseObject(GameObject go, Action<bool> done)
     {
         bool aimed = false;
@@ -409,22 +412,46 @@ public class PlaythroughBot : MonoBehaviour
             float baseY = Mathf.Max(b.min.y, go.transform.position.y - .3f);
             // On cherche un point au sol, au même niveau que l'objet (pas sur un meuble ni derrière un mur), atteignable à pied
             float[] angles = { 0, 40, -40, 80, -80, 120, -120, 160, 180 };
-            float bestLen = float.MaxValue;
+            float bestLen = float.MaxValue, bestLenCache = float.MaxValue;
+            Vector3 footCache = foot; bool foundCache = false;
             var pourquoi = new StringBuilder();
             foreach (float a in angles)
             {
                 Vector3 d2 = Quaternion.Euler(0, a, 0) * dir;
-                Vector3 st = b.center + d2 * (doorObj != null ? 1.1f : .9f + attempt * .3f);
+                // gros objet (capot de voiture, 1,8 m) : la distance part de son bord, sinon les essais retombent au même endroit
+                float reach = Mathf.Max(.9f, Mathf.Max(b.extents.x, b.extents.z) + .45f) + attempt * .4f;
+                Vector3 st = b.center + d2 * (doorObj != null ? 1.1f : reach);
                 float refY = doorObj != null ? doorObj.transform.position.y : baseY;
                 st.y = refY;
                 if (!NavMesh.SamplePosition(st, out var hs, 1.5f, qf)) { pourquoi.Append($" {a}:horsNav"); continue; }
                 float dy = refY - hs.position.y;   // objet posé sur un meuble : jusqu'à 1,3 m au-dessus du sol, mais pas un autre étage
                 if (dy < -.5f || dy > 1.3f) { pourquoi.Append($" {a}:dy{dy:F2}"); continue; }
-                if (Occupe(hs.position, go)) { pourquoi.Append($" {a}:occupé"); continue; }   // battant ouvert, meuble... (le NavMesh ignore les portes)
+                if (Occupe(hs.position, go)) { pourquoi.Append($" {a}:occupé"); continue; }
+                if (echecsVisee.TryGetValue(go, out var deja) && deja.Exists(e => (e - hs.position).sqrMagnitude < .36f)) { pourquoi.Append($" {a}:déjà raté"); continue; }   // battant ouvert, meuble... (le NavMesh ignore les portes)
                 float len = PathLength(hs.position);
                 if (len < 0) { pourquoi.Append($" {a}:chemin{hs.position:F1}"); continue; }
-                if (doorObj == null || a == 0 || a == 180) { if (len < bestLen) { bestLen = len; foot = hs.position; found = true; } }
+                if (doorObj == null || a == 0 || a == 180)
+                {
+                    // vue dégagée depuis les yeux (une haie entre le point et l'objet = on ne pourra pas viser)
+                    Vector3 eye = hs.position + Vector3.up * 1.1f, cibleVue = b.center;
+                    // gros objet (capot) : son centre est dans la carrosserie, on vise le point le plus proche de ses collisions
+                    float bestC = float.MaxValue;
+                    foreach (var gc in go.GetComponentsInChildren<Collider>())
+                    {
+                        // ClosestPoint exige une collision convexe : sinon, le coin le plus proche de sa boîte
+                        var cp = gc is MeshCollider mc && !mc.convex ? gc.bounds.ClosestPoint(eye) : gc.ClosestPoint(eye);
+                        float dc = (cp - eye).sqrMagnitude;
+                        if (dc < bestC) { bestC = dc; cibleVue = cp; }
+                    }
+                    Vector3 toObj = cibleVue - eye;
+                    RaycastHit vh = default;
+                    bool cache = doorObj == null && Physics.Raycast(eye, toObj.normalized, out vh, toObj.magnitude - .05f, ~0, QueryTriggerInteraction.Ignore)
+                        && !vh.collider.transform.IsChildOf(go.transform) && !go.transform.IsChildOf(vh.collider.transform);
+                    if (!cache) { if (len < bestLen) { bestLen = len; foot = hs.position; found = true; } }
+                    else { pourquoi.Append($" {a}:caché({(vh.collider != null ? vh.collider.name : "?")})"); if (len < bestLenCache) { bestLenCache = len; footCache = hs.position; foundCache = true; } }
+                }
             }
+            if (!found && foundCache) { foot = footCache; found = true; }   // objet rangé dans un meuble : le meuble lui-même masque, on garde l'ancien choix
             if (!found) { Anomaly($"Aucun point d'approche atteignable pour {go.name} en {b.center:F1} depuis {player.transform.position:F1} (dir {dir:F1} :{pourquoi})"); done(false); yield break; }
             bool ok = false;
             yield return Walk(foot, .3f, r => ok = r);
@@ -442,9 +469,15 @@ public class PlaythroughBot : MonoBehaviour
                     string fh2 = Physics.Raycast(cam.position, cam.forward, out var fhh, 4f, ~0, QueryTriggerInteraction.Collide) ? fhh.collider.name + " " + fhh.distance.ToString("F2") : "rien";
                     Log($"   (aim) vise {go.name} : angle {Vector3.Angle(cam.forward, aimPoint - cam.position):F1}°, distance {Vector3.Distance(cam.position, aimPoint):F2} m, le rayon touche {fh2}, pitch cam {cam.localEulerAngles.x:F0}, interacteur actif={interactor.enabled}");
                 }
-                if (interactor.HasTarget && Physics.Raycast(cam.position, cam.forward, out var hit, 2.6f, ~0, QueryTriggerInteraction.Collide)
+                if (interactor.HasTarget && ReferenceEquals(interactor.Current, go.GetComponentInChildren<IInteractable>())) aimed = true;   // objet rangé dans un meuble ouvert
+                else if (interactor.HasTarget && Physics.Raycast(cam.position, cam.forward, out var hit, 2.6f, ~0, QueryTriggerInteraction.Collide)
                     && (hit.collider.transform.IsChildOf(go.transform) || go.transform.IsChildOf(hit.collider.transform) || hit.collider.GetComponentInParent<IInteractable>() == go.GetComponentInParent<IInteractable>()))
                     aimed = true;
+            }
+            if (!aimed && go != null)
+            {
+                if (!echecsVisee.TryGetValue(go, out var l)) echecsVisee[go] = l = new List<Vector3>();
+                l.Add(player.transform.position);
             }
         }
         if (!aimed)
@@ -681,6 +714,26 @@ public class PlaythroughBot : MonoBehaviour
                 foreach (var k in FindObjectsByType<KeyPickup>()) if (k.keyId == z.keyId) key = k;
                 if (key != null)
                 {
+                    // rangée dans un meuble fermé (coffre de voiture) : sa clé d'abord, puis on l'ouvre
+                    var box = Openable.All.Find(o => o != null && o.Holds(key.gameObject));
+                    if (box != null && !box.IsOpen)
+                    {
+                        if (!string.IsNullOrEmpty(box.requiredKeyId) && !ring.Has(box.requiredKeyId))
+                        {
+                            KeyPickup boxKey = null;
+                            foreach (var k in FindObjectsByType<KeyPickup>()) if (k.keyId == box.requiredKeyId) boxKey = k;
+                            if (boxKey == null) { Anomaly($"Clé de « {box.name} » introuvable"); yield return 3f; yield break; }
+                            bool got = false;
+                            yield return UseObject(boxKey.gameObject, r => got = r);
+                            Log($"Clé « {box.requiredKeyId} » : {(got ? "ramassée" : "ÉCHEC")} en {GameTime - t:F0} s ({distWalked - d0:F0} m)");
+                            yield break;
+                        }
+                        bool opened0 = false;
+                        yield return UseObject(box.gameObject, r => opened0 = r);
+                        Log($"« {box.name} » : {(box.IsOpen ? "ouvert" : "ÉCHEC")} en {GameTime - t:F0} s ({distWalked - d0:F0} m)");
+                        yield return .8f;
+                        yield break;
+                    }
                     bool ok = false;
                     yield return UseObject(key.gameObject, r => ok = r);
                     Log($"Clé « {z.keyName} » ({z.displayName}) : {(ok ? "ramassée" : "ÉCHEC")} en {GameTime - t:F0} s ({distWalked - d0:F0} m)");

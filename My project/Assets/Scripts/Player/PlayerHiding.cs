@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -26,6 +27,10 @@ public class PlayerHiding : MonoBehaviour
     [Header("Vue depuis la cachette (caches noirs du HUD)")]
     [SerializeField] private GameObject wardrobeOverlay;
     [SerializeField] private GameObject bedOverlay;
+    [Tooltip("Armoire : taille max (m) d'un meuble masqué autour des yeux du joueur caché (les murs, plus grands, restent)")]
+    [SerializeField] private float shellMaxSize = 2.6f;
+    // meuble autour des yeux, masqué pour soi seul pendant la cachette (la vue « fente » du HUD fait office de portes)
+    private readonly List<Renderer> hiddenShell = new List<Renderer>();
 
     private PlayerController controller;
     private CharacterController cc;
@@ -62,6 +67,7 @@ public class PlayerHiding : MonoBehaviour
 
     private void OnDestroy()
     {
+        ShowShell();
         All.Remove(this);
         if (Local == this) Local = null;
     }
@@ -102,7 +108,8 @@ public class PlayerHiding : MonoBehaviour
             cam.localRotation = Quaternion.Euler(spot.LookPitch, 0, 0);
         }
         SetOverlays(spot);
-        SoundManager.Play(Sfx.ChestCreak, spot.transform.position + Vector3.up, .6f, 10f);
+        if (Local == this && cam != null) HideShell(spot, cam.position);   // lit : le pied de lit plein cachait la pièce ; le bandeau « Sommier » du HUD le remplace
+        SoundManager.Play(spot.IsBed ? Sfx.ClothRustle : Sfx.CupboardOpen, spot.transform.position + Vector3.up, .6f, 10f);
         NoiseSystem.MakeNoise(spot.transform.position, spot.IsBed ? openNoiseRadius * .5f : openNoiseRadius, gameObject);
 
         // S'il te poursuivait de près, il t'a entendu courir vers cette cachette : il saura où te trouver
@@ -123,7 +130,8 @@ public class PlayerHiding : MonoBehaviour
         cc.enabled = true;
         controller.CanMove = true;
         SetOverlays(null);
-        SoundManager.Play(Sfx.ChestCreak, spot.transform.position + Vector3.up, .6f, 10f);
+        ShowShell();
+        SoundManager.Play(spot.IsBed ? Sfx.ClothRustle : Sfx.CupboardOpen, spot.transform.position + Vector3.up, .6f, 10f);
         NoiseSystem.MakeNoise(spot.transform.position, spot.IsBed ? openNoiseRadius * .5f : openNoiseRadius, gameObject);
     }
 
@@ -163,6 +171,25 @@ public class PlayerHiding : MonoBehaviour
             hunterSent = true;
             monster.HuntHidden(current.transform.position, controller);
         }
+    }
+
+    /// <summary>Sans ça, la fente de l'écran ne montre que l'intérieur de la porte, éclairé par la lampe : on ne voit pas la pièce.</summary>
+    private void HideShell(HidingSpot spot, Vector3 eye)
+    {
+        foreach (var r in FindObjectsByType<MeshRenderer>())
+        {
+            // le modèle de l'armoire (corps + portes, enfants de la cachette) et tout petit meuble autour des yeux
+            if (!r.enabled || !(r.transform.IsChildOf(spot.transform) || r.bounds.Contains(eye))) continue;
+            var sz = r.bounds.size;
+            if (Mathf.Max(sz.x, sz.y, sz.z) > shellMaxSize) continue;
+            r.enabled = false; hiddenShell.Add(r);
+        }
+    }
+
+    private void ShowShell()
+    {
+        foreach (var r in hiddenShell) if (r != null) r.enabled = true;
+        hiddenShell.Clear();
     }
 
     private void SetOverlays(HidingSpot spot)

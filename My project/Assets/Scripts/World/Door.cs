@@ -95,13 +95,13 @@ public class Door : MonoBehaviour, IInteractable
             case LockType.Cle:
                 if (HasKey(interactor))
                 {
-                    SoundManager.Play(Sfx.ItemUse, transform.position, .6f, 8f);
+                    SoundManager.Play(Sfx.Unlock, transform.position, .7f, 8f);
                     Unlock();
                 }
                 else
                 {
                     HUD.Message($"Verrouillée. Il faut {zone.keyName}.");
-                    SoundManager.Play(Sfx.UiClick, transform.position, .8f, 6f, .2f);
+                    SoundManager.Play(Sfx.DoorLocked, transform.position, .8f, 6f, .1f);
                     NoiseSystem.MakeNoise(transform.position, 2f, interactor); // la poignée qui force
                 }
                 break;

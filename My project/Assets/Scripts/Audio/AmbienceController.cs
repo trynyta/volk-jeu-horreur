@@ -2,16 +2,12 @@ using UnityEngine;
 
 /// <summary>
 /// Ambiance de la maison :
-/// - un fond sonore grave en boucle (vent, bourdonnement)
 /// - des grincements au hasard autour du joueur
 /// - un battement de cœur qui accélère quand le monstre est proche
 /// - un coup de musique quand le monstre te repère
 /// </summary>
 public class AmbienceController : MonoBehaviour
 {
-    [Header("Fond sonore")]
-    [SerializeField, Range(0f, 1f)] private float droneVolume = 0.35f;
-
     [Header("Grincements")]
     [SerializeField] private Vector2 creakInterval = new Vector2(6f, 16f);
     [SerializeField] private Vector2 creakDistance = new Vector2(4f, 12f);
@@ -29,7 +25,6 @@ public class AmbienceController : MonoBehaviour
     [SerializeField] private float chaseStingCooldown = 10f;
 
     private Transform listener;
-    private AudioSource drone;
     private float creakTimer;
     private float heartTimer;
     private float stingTimer;
@@ -38,15 +33,12 @@ public class AmbienceController : MonoBehaviour
     private void Start()
     {
         listener = Camera.main != null ? Camera.main.transform : transform;
-        drone = SoundManager.CreateLoop(Sfx.AmbientDrone, gameObject, droneVolume, false);
-        drone.Play();
         creakTimer = Random.Range(creakInterval.x, creakInterval.y);
     }
 
     private void Update()
     {
         bool over = GameManager.Instance != null && GameManager.Instance.IsGameOver;
-        drone.volume = Mathf.MoveTowards(drone.volume, over ? 0f : droneVolume, Time.deltaTime * 0.5f);
         if (over) return;
 
         UpdateCreaks();

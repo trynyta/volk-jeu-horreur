@@ -12,6 +12,8 @@ public class CodePanel : MonoBehaviour
 {
     public static CodePanel Instance { get; private set; }
     public static bool IsOpen => Instance != null && Instance.code != null;
+    /// <summary>Image où le pavé s'est fermé : l'Échap de cette image ne doit pas ouvrir la pause.</summary>
+    public static int ClosedFrame = -1;
 
     [SerializeField] private GameObject panelRoot;
     [SerializeField] private TMP_Text codeText;
@@ -98,6 +100,7 @@ public class CodePanel : MonoBehaviour
 
     private void Close(bool success)
     {
+        ClosedFrame = Time.frameCount;
         var cb = callback;
         code = null;
         callback = null;

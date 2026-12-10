@@ -22,7 +22,17 @@ public enum Sfx
     // Voix du monstre et portes réalistes — ajoutés à la fin
     MonsterVoice, DoorOpen, DoorClose,
     // Feu de camp (07/12/2026) — ajouté à la fin
-    FireCrackle
+    FireCrackle,
+    // 09/12/2026 : meubles ouvrants, croix qui brûle, désamorçage, compteur — ajoutés à la fin
+    CupboardOpen, CupboardClose, DrawerSlide, CrossBurn, TrapDisarm, FuseTrip, CarTrunk, DogWhimper,
+    // 09/12/2026 soir : sons dédiés (Impact servait à tout : verre, explosion, levier, morsures) et pas selon le sol — ajoutés à la fin
+    GlassBreak, Explosion, MetalClank, Chomp, CarTrunkClose, FootstepGrass, FootstepConcrete, KeyJingle, Unlock,
+    // 10/12/2026 : se glisser sous un lit (tissu), poser un morceau de miroir (verre) — ajoutés à la fin
+    ClothRustle, GlassPlace,
+    // porte / meuble verrouillé (loquet secoué), papier posé ou ramassé
+    DoorLocked, PaperPlace,
+    // boire la boisson énergisante (avant : carillon « magique »)
+    Drink
 }
 
 /// <summary>
@@ -41,7 +51,7 @@ public static class SoundSynth
     {
         switch (id)
         {
-            case Sfx.Footstep: return 5;
+            case Sfx.Footstep: case Sfx.FootstepGrass: case Sfx.FootstepConcrete: return 5;
             case Sfx.MonsterStep: return 3;
             case Sfx.AmbientCreak: return 4;
             case Sfx.Impact: return 2;
@@ -67,7 +77,7 @@ public static class SoundSynth
             case Sfx.MonsterGrowl: return 0.7f;
             case Sfx.MonsterVoice: return 0.8f;
             // Bruits « extérieurs » : pas secs et discrets, grincements à peine perceptibles
-            case Sfx.Footstep: return 0.5f;
+            case Sfx.Footstep: case Sfx.FootstepGrass: case Sfx.FootstepConcrete: return 0.5f;
             case Sfx.Land: return 0.6f;
             case Sfx.Jump: return 0.6f;
             case Sfx.AmbientCreak: return 0.35f;
@@ -136,6 +146,26 @@ public static class SoundSynth
             case Sfx.DoorOpen: return DoorOpen(r);
             case Sfx.DoorClose: return DoorClose(r);
             case Sfx.FireCrackle: return FireCrackle(r);
+            // en attendant les vrais enregistrements (Resources/Sons/<Nom>/) : sons proches déjà synthétisés
+            case Sfx.CupboardOpen: case Sfx.CarTrunk: return DoorOpen(r);
+            case Sfx.CupboardClose: return DoorClose(r);
+            case Sfx.DrawerSlide: return BoardCreak(r);
+            case Sfx.CrossBurn: return FireCrackle(r);
+            case Sfx.DogWhimper: return Whimper(r);
+            case Sfx.TrapDisarm: return Click(r);
+            case Sfx.FuseTrip: return Click(r);
+            case Sfx.GlassBreak: return GlassBreak(r);
+            case Sfx.Explosion: return Explosion(r);
+            case Sfx.MetalClank: case Sfx.Unlock: return Click(r);
+            case Sfx.Chomp: return Bite(r);
+            case Sfx.CarTrunkClose: return DoorClose(r);
+            case Sfx.FootstepGrass: case Sfx.FootstepConcrete: return Footstep(r);
+            case Sfx.KeyJingle: return Pickup(r);
+            case Sfx.ClothRustle: return Drop(r);
+            case Sfx.GlassPlace: return Click(r);
+            case Sfx.DoorLocked: return Click(r);
+            case Sfx.PaperPlace: return Drop(r);
+            case Sfx.Drink: return Gulp(r);
             default: return Buf(0.1f);
         }
     }
@@ -156,6 +186,44 @@ public static class SoundSynth
             d[i] = (body.Lp(n) * 3f * Mathf.Exp(-t * 70f)
                     + scuff.Process(n) * 0.5f * Mathf.Exp(-t * 110f)
                     + Mathf.Sin(TwoPi * thumpF * t) * 0.2f * Mathf.Exp(-t * 90f)) * Attack(t, 0.002f);
+        }
+        return d;
+    }
+
+    /// <summary>Trois gorgées : bulle grave qui descend (liquide) + petit bruit de gorge.</summary>
+    private static float[] Gulp(System.Random r)
+    {
+        float[] d = Buf(0.75f);
+        var throat = Biquad.BandPass(500f, 2f);
+        for (int g = 0; g < 3; g++)
+        {
+            float t0 = .05f + g * .22f + Rand(r) * .03f, f0 = 330f + Rand(r) * 60f;
+            float ph = 0f;
+            for (int i = (int)(t0 * SampleRate); i < d.Length; i++)
+            {
+                float t = T(i) - t0; if (t > .14f) break;
+                ph += TwoPi * (f0 - 900f * t) / SampleRate;   // la bulle descend
+                float env = Attack(t, .008f) * Mathf.Exp(-t * 28f);
+                d[i] += (Mathf.Sin(ph) * .55f + throat.Process(N(r)) * .35f) * env;
+            }
+        }
+        return d;
+    }
+
+    /// <summary>Petit gémissement de chiot (repli si pas de vrai son dans Resources/Sons/DogWhimper).</summary>
+    private static float[] Whimper(System.Random r)
+    {
+        float[] d = Buf(1.1f);
+        float ph = 0f;
+        for (int i = 0; i < d.Length; i++)
+        {
+            float t = T(i);
+            // deux petites plaintes montantes puis descendantes
+            float k = t < .5f ? t / .5f : (t - .55f) / .5f;
+            float env = t < .5f ? Mathf.Sin(Mathf.PI * k) : (t > .55f ? Mathf.Sin(Mathf.PI * Mathf.Clamp01(k)) * .8f : 0f);
+            float f = 900f + 500f * Mathf.Sin(Mathf.PI * Mathf.Clamp01(k)) + Mathf.Sin(t * 40f) * 30f;
+            ph += TwoPi * f / 44100f;
+            d[i] = (Mathf.Sin(ph) * .6f + Mathf.Sin(ph * 2f) * .2f + N(r) * .04f) * env * .5f;
         }
         return d;
     }
@@ -190,6 +258,24 @@ public static class SoundSynth
             d[i] = (Mathf.Sin(TwoPi * f * t) * Mathf.Exp(-t * 18f)
                     + lp.Lp(n) * 3f * Mathf.Exp(-t * 22f)
                     + rattle.Process(n) * 0.3f * Mathf.Exp(-t * 40f)) * Attack(t, 0.002f);
+        }
+        return d;
+    }
+
+    /// <summary>Explosion de mine : coup sourd très grave puis souffle de bruit qui retombe.</summary>
+    private static float[] Explosion(System.Random r)
+    {
+        float[] d = Buf(2.2f);
+        var lp = new OnePole(380f);
+        var lp2 = new OnePole(1600f);
+        for (int i = 0; i < d.Length; i++)
+        {
+            float t = T(i);
+            float n = N(r);
+            float f = 38f + 50f * Mathf.Exp(-t * 6f);
+            d[i] = (Mathf.Sin(TwoPi * f * t) * 1.4f * Mathf.Exp(-t * 4f)
+                    + lp.Lp(n) * 6f * Mathf.Exp(-t * 2.2f)
+                    + lp2.Lp(n) * 1.2f * Mathf.Exp(-t * 9f)) * Attack(t, 0.003f);
         }
         return d;
     }

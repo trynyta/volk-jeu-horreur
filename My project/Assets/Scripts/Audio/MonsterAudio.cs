@@ -62,7 +62,10 @@ public class MonsterAudio : MonoBehaviour
         {
             distanceSinceStep = 0f;
             float speed = agent != null ? agent.velocity.magnitude : 2f;
-            SoundManager.Play(Sfx.MonsterStep, transform.position, pasVolume * Mathf.Lerp(pasVolumeMin, 1f, speed / 4.5f), pasDistance);
+            float v = pasVolume * Mathf.Lerp(pasVolumeMin, 1f, speed / 4.5f);
+            // dehors, des coups sourds de plancher sonnaient faux : pas lourds dans l'herbe
+            Sfx sol = SoundManager.StepFor(transform.position);
+            SoundManager.Play(sol == Sfx.FootstepGrass ? Sfx.FootstepGrass : Sfx.MonsterStep, transform.position, sol == Sfx.FootstepGrass ? v * 1.4f : v, pasDistance);
         }
 
         // Rugissements : en passant en alerte ou en poursuite, puis régulièrement pendant la poursuite

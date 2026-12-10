@@ -70,7 +70,7 @@ public class PhotoReceptacle : MonoBehaviour, IInteractable
                     inv.RemoveAt(slot);
                     step = Step.PhotoPosee;
                     if (photoVisual != null) photoVisual.gameObject.SetActive(true);
-                    SoundManager.Play(Sfx.Drop, transform.position + Vector3.up, .5f, 6f);
+                    SoundManager.Play(Sfx.PaperPlace, transform.position + Vector3.up, .5f, 6f);
                     HUD.Message($"Photo {FamilyPhoto.Of(member)} posée. Il faut maintenant la brûler.", 3f);
                 }
                 else if (inv.IndexOf(ItemType.Photo) >= 0)

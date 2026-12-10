@@ -88,10 +88,58 @@ public class SoundManager : MonoBehaviour
         SoundManager m = Instance;
         if (m != null && m.custom.TryGetValue(id, out AudioClip[] clips))
             return clips[UnityEngine.Random.Range(0, clips.Length)];
+        AudioClip[] files = Files(id);
+        if (files.Length > 0) return files[UnityEngine.Random.Range(0, files.Length)];
         return SoundSynth.Get(id, UnityEngine.Random.Range(0, SoundSynth.VariantCount(id)));
     }
 
+    private static readonly Dictionary<Sfx, AudioClip[]> fileCache = new Dictionary<Sfx, AudioClip[]>();
+    private static readonly Dictionary<AudioClip, float> gainCache = new Dictionary<AudioClip, float>();
+
+    /// <summary>
+    /// Un vrai enregistrement est ramené au niveau (RMS) du son synthétisé qu'il remplace :
+    /// le mixage réglé dans SoundSynth reste juste. Boucle en streaming : pas de mesure possible, gain 1.
+    /// </summary>
+    private static float FileGain(Sfx id, AudioClip clip)
+    {
+        if (clip == null || clip.loadType == AudioClipLoadType.Streaming || System.Array.IndexOf(Files(id), clip) < 0) return 1f;
+        if (!gainCache.TryGetValue(clip, out float gain))
+        {
+            float target = Rms(SoundSynth.Get(id, 0)), level = Rms(clip);
+            gainCache[clip] = gain = target > 0f && level > 0f ? Mathf.Clamp(target / level, .25f, 4f) : 1f;
+        }
+        return gain;
+    }
+
+    private static float Rms(AudioClip c)
+    {
+        var data = new float[c.samples * c.channels];
+        if (data.Length == 0 || !c.GetData(data, 0)) return 0f;
+        double sum = 0; foreach (float v in data) sum += v * v;
+        return (float)System.Math.Sqrt(sum / data.Length);
+    }
+
+    /// <summary>Vrais enregistrements : Assets/Resources/Sons/&lt;NomDuSon&gt;/ (plusieurs fichiers = variantes). Sinon : synthèse.</summary>
+    private static AudioClip[] Files(Sfx id)
+    {
+        if (!fileCache.TryGetValue(id, out AudioClip[] clips))
+            fileCache[id] = clips = Resources.LoadAll<AudioClip>("Sons/" + id);
+        return clips;
+    }
+
     /// <summary>Joue un son dans le monde. maxDistance = au-delà, on ne l'entend plus.</summary>
+    /// <summary>Son de pas selon le sol sous ce point : herbe et terre au jardin, béton au sous-sol, plancher ailleurs.</summary>
+    public static Sfx StepFor(Vector3 position)
+    {
+        if (!Physics.Raycast(position + Vector3.up * .4f, Vector3.down, out RaycastHit hit, 2f, ~0, QueryTriggerInteraction.Ignore)) return Sfx.Footstep;
+        for (var t = hit.collider.transform; t != null; t = t.parent)
+        {
+            if (t.name.StartsWith("Zone_Jardin") || t.name.StartsWith("Terrain")) return Sfx.FootstepGrass;
+            if (t.name.StartsWith("Zone_SousSol") || t.name == "Niveau_SousSol") return Sfx.FootstepConcrete;
+        }
+        return Sfx.Footstep;
+    }
+
     public static void Play(Sfx id, Vector3 position, float volume = 1f, float maxDistance = 25f, float pitchJitter = 0.06f)
     {
         if (Net.Relaying) Net.SendSound?.Invoke(id, position, volume, maxDistance);   // coop : son de l'IA du monstre, joué aussi chez l'invité
@@ -122,7 +170,7 @@ public class SoundManager : MonoBehaviour
         src.clip = Clip(id);
         src.loop = true;
         src.playOnAwake = false;
-        src.volume = volume;
+        src.volume = Mathf.Clamp01(volume * FileGain(id, src.clip));
         src.dopplerLevel = 0f;
         src.spatialBlend = spatial ? 1f : 0f;
         if (spatial) Configure3D(src, maxDistance);
@@ -139,7 +187,7 @@ public class SoundManager : MonoBehaviour
     private static void PlayOn(AudioSource src, Sfx id, float volume, float pitch)
     {
         src.clip = Clip(id);
-        src.volume = Mathf.Clamp01(volume);
+        src.volume = Mathf.Clamp01(volume * FileGain(id, src.clip));
         src.pitch = pitch;
         src.loop = false;
         src.Play();

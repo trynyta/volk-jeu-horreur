@@ -392,4 +392,29 @@ def build_all():
     socle_miroir(); miroir_complet(); lampe_uv(); coffre(); coffre('Coffre_Petit', 0.5, 0.32, 0.3)
     papier_code(); interrupteur(); cadenas_code()
 
+
+def cle_voiture():
+    """Clé de voiture des années 70 (09/12/2026) : tête en bakélite noire, lame chromée crantée,
+    anneau et porte-clés en cuir usé avec rivet en laiton. Matériaux BlenderKit du projet."""
+    with Asset('Cle_Voiture', 'Items'):
+        bake = mat('plastic_bakelite', tile=0.05, tint=(0.03, 0.025, 0.02), tint_mix=0.9)
+        chrome = mat('chrome', tile=0.05)
+        g = empty('g', (0, 0, 0.004))
+        # tête : galet aplati, trou pour l'anneau, logo en relief
+        head = cyl('tete', 0.014, 0.006, (-0.012, 0, -0.003), bake, verts=28, bevel=0.0018, parent=g)
+        head.scale = (1.35, 1.0, 1.0)
+        cyl('logo', 0.006, 0.0008, (-0.012, 0, 0.003), mat('brass', tile=0.03), verts=16, bevel=0.0003, parent=g)
+        # lame : plate, crantée d'un côté, rainure, pointe biseautée
+        box('epaulement', (0.006, 0.011, 0.003), (0.008, 0, 0), chrome, bevel=0.0006, parent=g)
+        box('lame', (0.036, 0.0075, 0.0024), (0.029, 0.0005, 0), chrome, bevel=0.0004, parent=g)
+        box('rainure', (0.03, 0.0015, 0.0006), (0.03, 0.0, 0.0013), mat('iron', tile=0.03), bevel=0.0001, parent=g)
+        for k, (x, d) in enumerate(((0.016, 0.0022), (0.022, 0.0014), (0.028, 0.0026), (0.034, 0.0016), (0.040, 0.002))):
+            box(f'cran{k}', (0.0035, d, 0.0025), (x, -0.0038 - d / 2 + 0.0008, 0), chrome, bevel=0.0003, rot=(0, 0, 35 if k % 2 else -35), parent=g)
+        box('pointe', (0.006, 0.0055, 0.0024), (0.0485, 0.0012, 0), chrome, bevel=0.0004, rot=(0, 0, 28), parent=g)
+        # anneau + porte-clés en cuir
+        tube('anneau', [(-0.034 + 0.011 * math.cos(math.radians(t)), 0.011 * math.sin(math.radians(t)), 0) for t in range(0, 360, 15)],
+             0.0011, chrome, closed=True, parent=g)
+        box('cuir', (0.05, 0.016, 0.0025), (-0.068, 0.004, -0.001), mat('leather', tile=0.06, tint=(0.18, 0.09, 0.04), tint_mix=0.6), bevel=0.0012, rot=(0, 0, 8), parent=g)
+        cyl('rivet', 0.0028, 0.0035, (-0.048, 0.0015, -0.0005), mat('brass', tile=0.03), verts=12, bevel=0.0005, parent=g)
+
 BUILDERS = {k: v for k, v in globals().items() if callable(v) and not k.startswith('_') and k not in ('build_all',)}

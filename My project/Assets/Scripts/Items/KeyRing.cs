@@ -51,10 +51,23 @@ public class KeyRing : MonoBehaviour
         float y = r.y + line * .5f;
         GUI.Label(new Rect(r.x, y, w, line), "Mes clés  [K] fermer", style);
         if (keys.Count == 0) GUI.Label(new Rect(r.x, y + line, w, line), "Aucune clé pour l'instant", style);
+        var used = new GUIStyle(style);
+        used.normal.textColor = new Color(.45f, .45f, .45f, .8f);
         foreach (string id in keys)
         {
             y += line;
-            GUI.Label(new Rect(r.x, y, w, line), names[id], style);
+            bool done = IsUsed(id);
+            GUI.Label(new Rect(r.x, y, w, line), done ? names[id] + "  (utilisée)" : names[id], done ? used : style);
         }
+    }
+
+    /// <summary>Clé utilisée = la porte qu'elle ouvre est déjà déverrouillée (affichée en gris).</summary>
+    public static bool IsUsed(string keyId)
+    {
+        var zm = ZoneManager.Instance;
+        if (zm == null) return false;
+        foreach (Zone z in zm.AllZones)
+            if (z != null && z.lockType == LockType.Cle && z.keyId == keyId) return z.IsOpen;
+        return false;
     }
 }

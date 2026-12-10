@@ -16,6 +16,8 @@ public class MirrorSurface : MonoBehaviour
     public static readonly List<MirrorSurface> All = new List<MirrorSurface>();
     private static readonly HashSet<Camera> MirrorCameras = new HashSet<Camera>();
     private static readonly List<Renderer> HiddenRenderers = new List<Renderer>();
+    /// <summary>Rendus visibles seulement dans les miroirs (le corps du joueur local, 09/12/2026).</summary>
+    public static readonly List<Renderer> MirrorOnly = new List<Renderer>();
     private static bool hooked;
 
     [Tooltip("Hauteur de l'image du reflet (pixels). Plus bas = moins coûteux.")]
@@ -82,7 +84,8 @@ public class MirrorSurface : MonoBehaviour
         Camera main = Camera.main;
         // Sans carte graphique (test sans fenêtre), rien n'est « visible » : on ne garde que distance et orientation
         bool noGraphics = SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null;
-        bool active = main != null && (rend.isVisible || noGraphics);
+        // dans le champ de la caméra du joueur (isVisible dépend du dessin de la fenêtre, et compte la vue Scène)
+        bool active = main != null && (noGraphics || GeometryUtility.TestPlanesAABB(GeometryUtility.CalculateFrustumPlanes(main), rend.bounds));
         Vector3 p = transform.position, n = Normal;
         if (active)
         {
@@ -140,6 +143,7 @@ public class MirrorSurface : MonoBehaviour
     private static void OnBeginCamera(ScriptableRenderContext ctx, Camera c)
     {
         if (!MirrorCameras.Contains(c)) return;
+        foreach (var r in MirrorOnly) if (r != null) r.forceRenderingOff = false;
         HiddenRenderers.Clear();
         foreach (var clone in MonsterClone.All)
         {
@@ -152,6 +156,7 @@ public class MirrorSurface : MonoBehaviour
     private static void OnEndCamera(ScriptableRenderContext ctx, Camera c)
     {
         if (!MirrorCameras.Contains(c)) return;
+        foreach (var r in MirrorOnly) if (r != null) r.forceRenderingOff = true;
         foreach (var r in HiddenRenderers) if (r != null) r.enabled = true;
         HiddenRenderers.Clear();
     }

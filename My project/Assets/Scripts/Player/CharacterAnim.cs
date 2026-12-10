@@ -25,6 +25,9 @@ public class CharacterAnim : MonoBehaviour
 
     /// <summary>Calcule la vitesse depuis le déplacement du personnage (coéquipier piloté par le réseau).</summary>
     public bool AutoSpeed = true;
+    [Tooltip("À terre en rampant : le clip (nage couchée) enfonce le corps, on le remonte au ras du sol")]
+    public float crawlLift = .3f;
+    private float lift;
 
     void Awake()
     {
@@ -40,6 +43,13 @@ public class CharacterAnim : MonoBehaviour
         {
             bool hold = animator.GetInteger(PHold) != 0 && !animator.GetBool(PDowned) && !animator.GetBool(PLying);
             animator.SetLayerWeight(1, Mathf.MoveTowards(animator.GetLayerWeight(1), hold ? 1f : 0f, 4f * Time.deltaTime));
+        }
+        float want = animator.GetCurrentAnimatorStateInfo(0).IsName("Ramper") ? crawlLift : 0f;
+        if (!Mathf.Approximately(lift, want))
+        {
+            float next = Mathf.MoveTowards(lift, want, 1.5f * Time.deltaTime);
+            transform.localPosition += Vector3.up * (next - lift);
+            lift = next;
         }
         if (!AutoSpeed) return;
         Vector3 p = transform.position;
@@ -88,6 +98,11 @@ public class CharacterAnim : MonoBehaviour
         var prefab = Resources.Load<GameObject>("Personnages/" + Characters[Mathf.Clamp(index, 0, Characters.Length - 1)]);
         if (prefab == null) return null;
         var go = Instantiate(prefab, parent, false);
+        // lumière et reflets lus à hauteur de poitrine : couché, le centre du corps passait sous le sol (personnage tout noir)
+        var anchor = new GameObject("SondeLumiere").transform;
+        anchor.SetParent(parent, false);
+        anchor.localPosition = Vector3.up * 1.1f;
+        foreach (var r in go.GetComponentsInChildren<Renderer>(true)) r.probeAnchor = anchor;
         return go.GetComponent<CharacterAnim>();
     }
 }

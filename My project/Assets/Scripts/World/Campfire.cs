@@ -13,6 +13,9 @@ public class Campfire : MonoBehaviour, IInteractable
     [SerializeField] private float lightIntensity = 4.6f;
     [SerializeField] private float crackleVolume = .35f;
     [SerializeField] private float crackleDistance = 12f;
+    [Tooltip("Faux pour un feu secondaire (chaudière) : Instance reste le feu de camp du jardin.")]
+    [SerializeField] private bool mainFire = true;
+    [SerializeField] private string fireLabel = "Feu de camp";
 
     private static Inventory playerInventory;
     private AudioSource crackle;
@@ -26,11 +29,16 @@ public class Campfire : MonoBehaviour, IInteractable
         {
             var inv = PlayerInv();
             if (inv != null && inv.IndexOf(ItemType.Candle) >= 0) return "[E] Allumer la bougie au feu";
-            return "Feu de camp (il faut une bougie à allumer)";
+            return fireLabel + " (il faut une bougie à allumer)";
         }
     }
 
-    private void Awake() => Instance = this;
+    public bool IsMainFire => mainFire;
+
+    private void Awake()
+    {
+        if (mainFire) Instance = this;
+    }
 
     private void OnDestroy()
     {

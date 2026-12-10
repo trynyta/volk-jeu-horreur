@@ -7,7 +7,7 @@ using UnityEngine;
 /// - Mine : étourdit le monstre (explosion) ; si le joueur marche dessus : plus de course pendant 20 s.
 /// Durées selon le nombre de livres brûlés (MonsterProgression). Un seul déclenchement.
 /// </summary>
-public class PlacedTrap : MonoBehaviour
+public class PlacedTrap : MonoBehaviour, IHoldInteractable
 {
     public enum Kind { PiegeALoup, Mine }
 
@@ -19,6 +19,12 @@ public class PlacedTrap : MonoBehaviour
     [SerializeField] private float playerMineNoRun = 20f;
     [SerializeField] private float explosionNoise = 30f;
     [SerializeField] private float snapNoise = 10f;
+    [Tooltip("Désamorcer (09/12/2026) : maintenir E, de près")]
+    [SerializeField] private float disarmDuration = 5f;
+    [SerializeField] private float disarmReach = 1.8f;
+
+    /// <summary>Item rendu à qui désamorce le piège (il peut le reposer).</summary>
+    public ItemData item;
 
     private float armTimer;
     private bool triggered;
@@ -39,6 +45,9 @@ public class PlacedTrap : MonoBehaviour
         var t = root.AddComponent<PlacedTrap>();
         t.kind = kind;
         if (!t.BuildModel(itemPrefab)) t.BuildVisual();
+        // visable pour le désamorcer (trigger : on marche dessus sans buter)
+        var box = root.AddComponent<BoxCollider>();
+        box.isTrigger = true; box.center = new Vector3(0, .08f, 0); box.size = new Vector3(.5f, .16f, .5f);
         LastCreated = t;
         return t;
     }
@@ -96,6 +105,34 @@ public class PlacedTrap : MonoBehaviour
         go.transform.localScale = scale;
         go.GetComponent<Renderer>().material = RandomUtil.Lit(color);
         return go;
+    }
+
+    // ------------------------------------------------------------------ Désamorçage (E maintenu)
+
+    public float HoldDuration => disarmDuration;
+
+    public string Prompt
+    {
+        get
+        {
+            var p = PlayerController.Local;
+            if (triggered || item == null || p == null || Flat(p.transform.position - transform.position) > disarmReach) return string.Empty;
+            return kind == Kind.Mine ? "[E maintenu] Désamorcer la mine" : "[E maintenu] Désarmer le piège";
+        }
+    }
+
+    public void OnHoldStart(GameObject interactor) => SoundManager.Play(Sfx.TrapDisarm, transform.position, .5f, 4f, .1f);
+    public void OnHoldCancel(GameObject interactor) { }
+
+    /// <summary>Désamorcé : l'item retourne dans l'inventaire (refusé s'il est plein).</summary>
+    public void Interact(GameObject interactor)
+    {
+        if (triggered || item == null || interactor == null || !interactor.TryGetComponent(out Inventory inv)) return;
+        if (!inv.TryAdd(item)) { HUD.Message("Inventaire plein : lâche un objet avec G"); return; }
+        triggered = true;
+        SoundManager.Play(Sfx.TrapDisarm, transform.position, .8f, 6f);
+        HUD.Message(kind == Kind.Mine ? "Mine désamorcée" : "Piège désarmé");
+        Destroy(gameObject);
     }
 
     private void Update()
@@ -191,8 +228,10 @@ public class PlacedTrap : MonoBehaviour
     private IEnumerator HoldPlayer(PlayerController p)
     {
         p.CanMove = false;
+        p.Rooted = true;   // bloqué sur place, mais la caméra reste libre
         HUD.Message($"Ta jambe est prise dans le piège ! ({playerTrapDuration:0} s pour l'ouvrir)", playerTrapDuration);
         yield return new WaitForSeconds(playerTrapDuration);
+        p.Rooted = false;
         if (GameManager.Instance == null || !GameManager.Instance.IsGameOver) p.CanMove = true;
         Destroy(gameObject);
     }
@@ -207,7 +246,7 @@ public class PlacedTrap : MonoBehaviour
 
     private void Explode()
     {
-        SoundManager.Play(Sfx.Impact, transform.position, 1f, 50f, 0f);
+        SoundManager.Play(Sfx.Explosion, transform.position, 1f, 50f, 0f);
         NoiseSystem.MakeNoise(transform.position, explosionNoise, gameObject);
         foreach (Transform c in transform) c.gameObject.SetActive(false);
         var flash = new GameObject("Explosion").AddComponent<Light>();

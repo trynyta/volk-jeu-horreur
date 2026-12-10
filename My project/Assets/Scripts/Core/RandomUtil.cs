@@ -19,9 +19,9 @@ public static class RandomUtil
     }
 
     /// <summary>
-    /// Grossit un objet à ramasser (jusqu'à x3,5) pour qu'il soit bien visible, sans dépasser maxSize mètres. Le bas reste posé au même endroit.
+    /// Pose un objet à ramasser. Taille réelle depuis le 09/12/2026 (factor = 1) ; factor > 1 le grossit (sans dépasser maxSize mètres).
     /// </summary>
-    public static void Enlarge(Transform t, float factor = 3.5f, float maxSize = .7f)
+    public static void Enlarge(Transform t, float factor = 1f, float maxSize = .7f)
     {
         var renderers = t.GetComponentsInChildren<Renderer>();
         if (renderers.Length == 0) return;

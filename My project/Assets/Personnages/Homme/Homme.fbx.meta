@@ -193,11 +193,11 @@ ModelImporter:
     - boneName: arm_stretch.l
       humanName: LeftUpperArm
       limit:
-        min: {x: 0, y: 0, z: 0}
-        max: {x: 0, y: 0, z: 0}
+        min: {x: -90, y: -90, z: -40}
+        max: {x: 90, y: 90, z: 100}
         value: {x: 0, y: 0, z: 0}
         length: 0
-        modified: 0
+        modified: 1
     - boneName: forearm_stretch.l
       humanName: LeftLowerArm
       limit:
@@ -377,11 +377,11 @@ ModelImporter:
     - boneName: arm_stretch.r
       humanName: RightUpperArm
       limit:
-        min: {x: 0, y: 0, z: 0}
-        max: {x: 0, y: 0, z: 0}
+        min: {x: -90, y: -90, z: -40}
+        max: {x: 90, y: 90, z: 100}
         value: {x: 0, y: 0, z: 0}
         length: 0
-        modified: 0
+        modified: 1
     - boneName: forearm_stretch.r
       humanName: RightLowerArm
       limit:

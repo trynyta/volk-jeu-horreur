@@ -14,14 +14,19 @@ public class HUD : MonoBehaviour
     [SerializeField] private TMP_Text messageText;
     [Tooltip("Objectif en cours (ex. Rituel : 2/5)")]
     [SerializeField] private TMP_Text objectiveText;
+    [Tooltip("Pas de compteur permanent (CONSIGNES 25/11/2026) : l'objectif reste affiché ce temps (s), puis disparaît en fondu")]
+    [SerializeField] private float objectiveShowTime = 5f;
+    [SerializeField] private float objectiveFadeTime = 1.5f;
 
     private float messageTimer;
+    private float objectiveTimer;
 
     private void Awake()
     {
         Instance = this;
         if (promptText != null) promptText.text = string.Empty;
         if (messageText != null) messageText.text = string.Empty;
+        if (objectiveText != null) objectiveText.text = string.Empty;   // rien au départ : il apparaît quand une photo brûle
     }
 
     private void OnDestroy()
@@ -31,6 +36,11 @@ public class HUD : MonoBehaviour
 
     private void Update()
     {
+        if (objectiveTimer > 0f && objectiveText != null)
+        {
+            objectiveTimer -= Time.deltaTime;
+            objectiveText.alpha = Mathf.Clamp01(objectiveTimer / Mathf.Max(.01f, objectiveFadeTime));
+        }
         if (messageTimer > 0f)
         {
             messageTimer -= Time.deltaTime;
@@ -50,6 +60,8 @@ public class HUD : MonoBehaviour
     {
         if (Instance == null || Instance.objectiveText == null) return;
         Instance.objectiveText.text = text;
+        Instance.objectiveText.alpha = 1f;
+        Instance.objectiveTimer = Instance.objectiveShowTime + Instance.objectiveFadeTime;
     }
 
     public static void Message(string text, float duration = 2f)
