@@ -160,7 +160,7 @@ Côté code (24/11/2026) : l'ancien système livres est encore en place dans Uni
 
 ## 8. Monstre et clones
 
-Changé le 25/11/2026 : le monstre apparaît **dès le début de la partie** et est présent en permanence. Il est **inoffensif** mais doit inquiéter (changé le 25/11/2026, soir) : au début il **passe en courant devant le joueur** puis s'éloigne et « fait sa vie » ; il ne reste jamais près de lui (il s'enfuit si le joueur s'approche). Il court plus souvent qu'il ne marche, repasse parfois en travers du champ de vision et s'arrête de temps en temps au loin pour fixer le joueur, sans jamais l'attaquer. Si le joueur reste à moins de **2 m** de lui pendant plus de **3 s**, il déclenche un **screamer violent**. Ses bruits de grincement forts sont supprimés. (Interprétation appliquée, à confirmer : inoffensif tant qu'aucune photo n'est brûlée ; ensuite, règles de chasse ci-dessous.)
+Changé le 25/11/2026 : le monstre apparaît **dès le début de la partie** et est présent en permanence. Il est **inoffensif** mais doit inquiéter (changé le 25/11/2026, soir) : au début il **passe en courant devant le joueur** puis s'éloigne et « fait sa vie » ; il ne reste jamais près de lui (il s'enfuit si le joueur s'approche). Il court plus souvent qu'il ne marche, repasse parfois en travers du champ de vision et s'arrête de temps en temps au loin pour fixer le joueur, sans jamais l'attaquer. Si le joueur reste à moins de **5 m** de lui pendant plus de **8 s**, il déclenche un **screamer violent** (décidé le 10/12/2026, remplace 2 m et 3 s). Ses bruits de grincement forts sont supprimés. (Interprétation appliquée, à confirmer : inoffensif tant qu'aucune photo n'est brûlée ; ensuite, règles de chasse ci-dessous.)
 
 Ancienne règle (remplacée) : il apparaissait au premier rituel.
 
@@ -195,7 +195,7 @@ Progression selon le nombre de rituels accomplis (photos brûlées). Seules les 
 
 | Rituels accomplis | Comportement | Vitesse (proposition) | Clones max (proposition) | Durée de vie d'un clone (proposition) | Stun croix | Stun mine / ralenti piège (proposition) |
 | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Monstre absent |  |  |  |  |  |
+| 0 | Présent, inoffensif (screamer si 8 s à moins de 5 m) |  |  |  |  |  |
 | 1 | Calme, erre, attrape si proche | x0,75 | 3 | 6 s | 30 s | 20 s |
 | 2 | Cherche plus souvent | x0,95 | 6 | 8 s | 24 s | 15 s |
 | 3 | Agressif, suit les bruits | x1,15 | 9 | 10 s | 18 s | 10 s |
@@ -322,7 +322,7 @@ Construis le jeu dans cet ordre. Ne passe pas à l'étape suivante tant que la v
 | 3 | Zones, portes à clé, portes à code 4 chiffres | Une zone ouverte s'ajoute aux zones de spawn |
 | 4 | Spawn aléatoire photos, réceptacles, codes, croix, coffres (à adapter au rituel miroir) | Jamais de code derrière sa propre porte, jamais bloqué |
 | 5 | Rituels : photo sur réceptacle, allumette, bougie, morceau de miroir, socle (à refaire) | 2 photos au départ, 1 nouvelle par rituel, 6 au total ; 6 morceaux assemblent le miroir |
-| 6 | Monstre : déplacement sol, murs, plafond, détection des bruits | Absent avant le premier rituel, suit le joueur au bruit |
+| 6 | Monstre : déplacement sol, murs, plafond, détection des bruits | Présent dès le début, screamer si 8 s à moins de 5 m (décidé le 10/12/2026), suit le joueur au bruit |
 | 7 | Clones, pièges, mines, croix, cachettes | Clone sans ombre, plus rapide, disparaît au contact. Caché plus de 1 min = attrapé |
 | 8 | Progression par rituel (table section 8) | Valeurs chargées depuis un ScriptableObject |
 | 9 | Mort, victoire, menu | Screamer + dévoration + retour menu ; silence + arracher la tête |
